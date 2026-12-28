@@ -183,6 +183,15 @@ main{padding-bottom:0}
 .learn{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:860px}
 .learn li{position:relative;padding:16px 22px 16px 56px;background:var(--paper);border:1px solid var(--line);border-radius:16px;font-size:17.5px;font-weight:600;line-height:1.45}
 .learn li::before{content:"✓";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);display:grid;place-items:center;font-size:13px;font-weight:700}
+.prog-list{max-width:860px}
+.prog-list .prog-part[open]{border-color:#c9c6bc}
+.prog-items{padding:2px 22px 20px;display:grid;gap:0}
+.prog-items ol{margin:0;padding-left:26px;display:grid;gap:10px;font-size:16.5px;line-height:1.5;color:var(--ink-2)}
+.prog-items li{padding-left:6px}
+.prog-items a{color:var(--accent-deep);font-weight:600;text-decoration:none;border-bottom:1px solid transparent}
+.prog-items a:hover{border-bottom-color:currentColor}
+.prog-tag-inline{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:12.5px;font-weight:600;vertical-align:middle}
+.prog-list .faq-a{display:none}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .plan{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px}
 .plan.plan-featured{border-color:var(--ink);box-shadow:0 30px 60px -42px rgba(15,17,22,.55)}
@@ -434,7 +443,7 @@ main{padding-bottom:0}
         </div>
         <dl class="hero-facts">
           <div><dt>8 лет</dt><dd>в веб-дизайне и сайтах</dd></div>
-          <div><dt>45 уроков</dt><dd>в полном курсе по нейросетям</dd></div>
+          <div><dt>46 пунктов</dt><dd>в платной программе курса</dd></div>
         </dl>
       </div>
       <figure class="hero-photo">
@@ -629,7 +638,7 @@ main{padding-bottom:0}
     <div class="wrap">
       <span class="kicker">Нейросети</span>
       <h1>Курс по нейросетям с нуля</h1>
-      <p class="page-lead">Промты, изображения, видео, ИИ-ассистенты и агенты.</p>
+      <p class="page-lead">От первых AI-фотографий до видео, ИИ-ассистентов, агентов и собственных приложений. Вы научитесь выбирать нейросеть под задачу, ставить её понятно и получать нужный результат.</p>
       <div class="page-actions">
         <a class="btn btn-primary btn-lg" href="https://t.me/ii_nachalo" target="_blank" rel="noopener">Начать бесплатно</a>
         <a class="btn btn-quiet btn-lg" href="promty/index.html">Готовые промты <span aria-hidden="true">→</span></a>
@@ -639,33 +648,127 @@ main{padding-bottom:0}
 
   <section class="block">
     <div class="wrap">
-      <h2>Что освоите</h2>
-      <ul class="learn">
-        <li>Писать промты и получать нужный результат.</li>
-        <li>Создавать изображения и видео.</li>
-        <li>Настраивать своих ИИ-ассистентов и агентов.</li>
-      </ul>
+      <h2>Что вы сможете делать</h2>
+      <div class="cards">
+        <article class="card"><h3>Изображения</h3><p>AI-фотографии, баннеры, карточки товаров, карусели, инфографику, своих персонажей.</p></article>
+        <article class="card"><h3>Видео</h3><p>Оживлять картинки, управлять камерой, делать ролики, мультфильмы, клипы, аватары с озвучкой.</p></article>
+        <article class="card"><h3>Тексты</h3><p>Рекламные тексты, идеи и материалы для соцсетей.</p></article>
+        <article class="card"><h3>Ассистенты и агенты</h3><p>Системные промты и skills, задачи агентам, автоматизация, простые программы и приложения.</p></article>
+        <article class="card"><h3>Свои проекты</h3><p>Музыка, презентации, оформление соцсетей, сайты и лендинги, обычные и трансформационные игры.</p></article>
+      </div>
     </div>
   </section>
 
   <section class="block">
     <div class="wrap">
-      <div class="plans">
-        <article class="plan">
-          <span class="plan-tag">Бесплатно</span>
-          <div class="plan-top"><span class="plan-num">9</span><span class="plan-unit">уроков</span></div>
-          <h3>Бесплатная часть</h3>
-          <p>Регистрация, установка приложений, первые картинки, роли для ChatGPT и готовые промты.</p>
-          <a class="btn btn-quiet btn-lg" href="https://t.me/ii_nachalo" target="_blank" rel="noopener">Начать бесплатно</a>
-        </article>
-        <article class="plan plan-featured">
-          <span class="plan-tag">Полный курс</span>
-          <div class="plan-top"><span class="plan-num">45</span><span class="plan-unit">уроков</span></div>
-          <h3>Полный курс</h3>
-          <p>Изображения и видео, уроки в записи, задания и поддержка в Telegram.</p>
-          <div class="plan-price">6 000 ₽</div>
-          <a class="btn btn-primary btn-lg" href="https://t.me/dbazyko" target="_blank" rel="noopener">Спросить про курс</a>
-        </article>
+      <h2>Кому подойдёт</h2>
+      <p class="block-lead">Экспертам, помогающим специалистам, предпринимателям, создателям контента и всем, кто хочет применять нейросети в своём деле. Технические знания не нужны, нужна готовность пробовать и выполнять задания.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Формат</h2>
+      <ul class="learn">
+        <li>9 бесплатных вводных уроков</li>
+        <li>46 пунктов в платной программе, уроки в записи</li>
+        <li>4 прямых эфира</li>
+        <li>Практические задания и общение в Telegram-группе</li>
+        <li>Сертификат по завершении</li>
+      </ul>
+      <p class="price-note">Программа может меняться по мере развития инструментов. Помогаю каждому разобраться и прийти к своему результату.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Программа</h2>
+      <p class="block-lead">Свёрнутые списки — откройте по нажатию.</p>
+      <div class="faq prog-list">
+        <details class="prog-part">
+          <summary>Часть 1. Бесплатные уроки · 9</summary>
+          <div class="prog-items">
+            <ol>
+              <li><a href="https://t.me/ii_nachalo/44/46" target="_blank" rel="noopener">Проверка VPN</a></li>
+              <li><a href="https://t.me/ii_nachalo/51/54" target="_blank" rel="noopener">Установка VPN</a></li>
+              <li><a href="https://t.me/ii_nachalo/56/58" target="_blank" rel="noopener">Регистрация в чате GPT</a></li>
+              <li><a href="https://t.me/ii_nachalo/59/61" target="_blank" rel="noopener">Получение фотографий в ИИ</a></li>
+              <li><a href="https://t.me/ii_nachalo/80/82" target="_blank" rel="noopener">Программа курса «Создание контента с помощью нейросетей»</a></li>
+              <li><a href="https://t.me/ii_nachalo/391/392" target="_blank" rel="noopener">Установка приложений</a></li>
+              <li><a href="https://t.me/ii_nachalo/601/602" target="_blank" rel="noopener">Создаём изображение своей мечты <span class="prog-tag-inline">1 эфир</span></a></li>
+              <li><a href="https://t.me/ii_nachalo/824/825" target="_blank" rel="noopener">35 ролей ChatGPT</a></li>
+              <li><a href="https://t.me/ii_nachalo/985/988" target="_blank" rel="noopener">Где можно брать готовые промты для своих фотографий</a></li>
+            </ol>
+          </div>
+        </details>
+        <details class="prog-part">
+          <summary>Часть 2. Платная программа · 46</summary>
+          <div class="prog-items">
+            <ol>
+              <li>Вступление</li>
+              <li>Запрашиваем рекламный текст</li>
+              <li>Быстрый баннер с анимацией</li>
+              <li>Оживление изображений</li>
+              <li>Рекламный креатив с продуктом</li>
+              <li>Размеры изображений. Замена одежды и фона</li>
+              <li>Баннер своими руками в Adobe Express</li>
+              <li>Карусель в Instagram и карточки товаров на маркетплейсах</li>
+              <li>Композиция. Цвет. Управление вниманием</li>
+              <li>Основы монтажа в CapCut. Делаем «Слайд-шоу»</li>
+              <li>Text to Image PRO-уровень (1 часть) ИИ-модели для генерации изображений</li>
+              <li>Text to Image PRO-уровень (2 часть) Свет, камера, объектив</li>
+              <li>Топовые связки «Камера + объектив»</li>
+              <li>Text to Image PRO-уровень (3 часть) Виды кадров, крупность плана и приёмы, композиция, контраст</li>
+              <li>Text to Image PRO-уровень (4 часть) Цвет, цветокоррекция, эмоции</li>
+              <li>Text to Image PRO-уровень (5 часть) Позы, ракурс и перспектива, атмосфера, контекст</li>
+              <li>Text to Image PRO-уровень (6 часть) Делаем свой промт. JSON — язык описания. Насмотренность</li>
+              <li>Агрегаторы. Стикеры, инфографика и другие идеи для изображений</li>
+              <li>Текстовые модели. Выбираем модель под задачу</li>
+              <li>Создание персонажа (character sheet или карта персонажа)</li>
+              <li>Image to Video PRO-уровень (1 часть) Все бесплатные движки. Простые движения камеры. Как я создаю видео — импровизация</li>
+              <li>Системный промт и skill для ИИ-ассистента <span class="prog-tag-inline">2 эфир</span></li>
+              <li>Придумываем короткий сценарий, делаем сцены и раскадровку</li>
+              <li>Агенты и автоматизация (Учимся писать задачи агенту) <span class="prog-tag-inline">3 эфир</span></li>
+              <li>Делаем простую программу или приложение с помощью агентов. Пример: сессионная комната для МАК-сессий</li>
+              <li>Image to Video PRO-уровень (2 часть) Upscale. Переходы в видео и ритм</li>
+              <li>Шрифт, логотип и фирменный стиль</li>
+              <li>Делаем музыку в SUNO</li>
+              <li>Делаем музыкальное видео (свою снегурочку). Ответы на вопросы</li>
+              <li>Видео с говорящей головой (аватары) и Lip sync</li>
+              <li>Озвучка</li>
+              <li>Мультфильм</li>
+              <li>Псевдодокументалка</li>
+              <li>Image to Video PRO-уровень (3 часть) Видеокамеры и киноформаты</li>
+              <li>Image to Video PRO-уровень (4 часть) Кинематографичные движения камеры, управление скоростью при монтаже</li>
+              <li>Image to Video PRO-уровень (5 часть) Делаем длинное видео. Воркфлоу, ноды и Config UI</li>
+              <li>Быстрый шортс из длинного видео, быстрый монтаж агентом и в сервисах</li>
+              <li>Быстрое видео для рекламы и обучения. Разбор ваших видео и доработка. Ответы на вопросы <span class="prog-tag-inline">4 эфир</span></li>
+              <li>Оформляем соц. сети, VK, YouTube</li>
+              <li>Создание презентации</li>
+              <li>Image to Video PRO-уровень (6 часть) Motion Control, Omni-Reference и другие инструменты и приёмы, модели Kling 3, Flux 3, Runway и Seedance 2,5</li>
+              <li>Выдача сертификатов и поздравления</li>
+              <li>Способы продвижения</li>
+              <li>Делаем свой сайт (лендинг или небольшой корпоративный)</li>
+              <li>Музыка для медитаций в SUNO</li>
+              <li>Делаем свою игру</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Стоимость</h2>
+      <div class="price-card price-card-single" role="list">
+        <div class="price-row" role="listitem"><span class="pl">Полный курс «Создание контента с помощью нейросетей»</span><span class="pv">6 000 ₽</span></div>
+      </div>
+      <p class="price-note">Бесплатная часть — 9 уроков.</p>
+      <div class="page-actions">
+        <a class="btn btn-primary btn-lg" href="https://t.me/ii_nachalo" target="_blank" rel="noopener">Начать бесплатно</a>
+        <a class="btn btn-quiet btn-lg" href="https://payform.ru/qiaQ4hu/" target="_blank" rel="noopener">Оплатить (не из России)</a>
+        <a class="btn btn-quiet btn-lg" href="https://t.me/dbazyko" target="_blank" rel="noopener">Оплатить из России или спросить про курс</a>
       </div>
     </div>
   </section>
@@ -691,7 +794,7 @@ main{padding-bottom:0}
       <h2>Частые вопросы</h2>
       <div class="faq">
         <details><summary>Я ни разу не открывал нейросеть. Справлюсь?</summary><p class="faq-a">Первые уроки как раз про это: доступ, регистрация, установка.</p></details>
-        <details><summary>Нужно быть в определённое время?</summary><p class="faq-a">Нет, уроки в записи.</p></details>
+        <details><summary>Нужно быть в определённое время?</summary><p class="faq-a">Уроки в записи, их можно проходить когда удобно.</p></details>
       </div>
     </div>
   </section>
