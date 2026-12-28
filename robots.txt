@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bazykov1-ship-it.github.io/dbazyko/sitemap.xml
