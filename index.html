@@ -192,18 +192,6 @@ main{padding-bottom:0}
 .prog-items a:hover{border-bottom-color:currentColor}
 .prog-tag-inline{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);font-size:12.5px;font-weight:600;vertical-align:middle}
 .prog-list .faq-a{display:none}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.plan{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px}
-.plan.plan-featured{border-color:var(--ink);box-shadow:0 30px 60px -42px rgba(15,17,22,.55)}
-.plan-tag{display:inline-flex;align-self:flex-start;padding:5px 13px;border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:0;background:var(--accent-soft);color:var(--accent-deep)}
-.plan-featured .plan-tag{background:var(--ink);color:#f6f4ee}
-.plan-top{display:flex;align-items:baseline;gap:10px}
-.plan-num{font-family:var(--font-display);font-weight:600;font-size:66px;line-height:.9;letter-spacing:-.03em;color:var(--accent)}
-.plan-unit{font-size:17px;font-weight:600;color:var(--ink-2)}
-.plan h3{font-size:26px;letter-spacing:-.02em}
-.plan p{color:var(--ink-2);font-size:16.5px;line-height:1.55}
-.plan-price{font-family:var(--font-display);font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
-.plan .btn{margin-top:auto;align-self:flex-start}
 .band-dark{position:relative;overflow:clip;background:var(--dark);color:#f3f2ee;border-radius:28px;padding:36px 38px;display:flex;flex-wrap:wrap;gap:22px 34px;justify-content:space-between;align-items:center}
 .band-dark::after{content:"";position:absolute;inset:auto -80px -120px auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(36,80,216,.5),transparent 68%);pointer-events:none}
 .band-copy{position:relative;z-index:1;max-width:560px}
@@ -370,7 +358,6 @@ main{padding-bottom:0}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .social-grid{grid-template-columns:minmax(0,1fr)}
   .foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .plans{grid-template-columns:minmax(0,1fr)}
   .faq details{font-size:16px}
 }
 @media (max-width:640px){
@@ -1579,7 +1566,7 @@ main{padding-bottom:0}
   /* ---------- появление блоков при прокрутке ---------- */
   if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     var revealEls = [].slice.call(document.querySelectorAll(
-      '.hero-copy, .hero-photo, .dirs, .about-grid, .block > .wrap > h2, .cards, .note, .steps, .faq, .cta-panel, .learn, .plans, .band-dark, .social-grid, .works, .price-card, .edu-list, .prose, .brief-card'
+      '.hero-copy, .hero-photo, .dirs, .about-grid, .block > .wrap > h2, .cards, .note, .steps, .faq, .cta-panel, .learn, .band-dark, .social-grid, .works, .price-card, .edu-list, .prose, .brief-card'
     ));
     if (revealEls.length) {
       document.documentElement.classList.add('anim');
