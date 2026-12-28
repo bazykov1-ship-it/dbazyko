@@ -167,9 +167,10 @@ a:hover{text-decoration:underline}
 .shots{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .shots.g1{grid-template-columns:minmax(0,1fr);max-width:600px}
 .shots.g16{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.shot{display:block;border-radius:var(--radius-m);overflow:hidden;background:var(--bg-sunken);box-shadow:var(--shadow)}
+.shot{display:block;width:100%;padding:0;border:0;cursor:zoom-in;border-radius:var(--radius-m);overflow:hidden;background:var(--bg-sunken);box-shadow:var(--shadow);text-align:left}
 .shot img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.shot:hover img{transform:scale(1.03)}
+.shot:hover img,.shot:focus-visible img{transform:scale(1.03)}
+.shot:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
 .promt-side{position:sticky;top:108px;min-width:0}
 .promt-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
 .promt-side h1{margin:0 0 16px;font-family:var(--font-display);font-weight:600;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1.05;overflow-wrap:break-word}
@@ -195,7 +196,7 @@ a:hover{text-decoration:underline}
 <main class="wrap wrap-promt promt-main">
 <nav class="crumbs" aria-label="Навигация по каталогу"><a class="crumb-home" href="index.html">Все промты</a><a href="feed.html#promt-125">В ленте</a></nav>
 <article class="promt-art">
-<div class="promt-media"><div class="shots g2"><a class="shot" href="images/124-1.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение 1 к промту № 125 в полном размере"><img src="images/124-1.jpg" alt="Пример изображения 1 к промту № 125" decoding="async"></a><a class="shot" href="images/124-2.jpg" target="_blank" rel="noopener" aria-label="Открыть изображение 2 к промту № 125 в полном размере"><img src="images/124-2.jpg" alt="Пример изображения 2 к промту № 125" decoding="async"></a></div></div>
+<div class="promt-media"><div class="shots g2"><button class="shot" type="button" data-full="images/124-1.jpg" aria-label="Открыть изображение 1 к промту № 125"><img src="thumbs/124-1.jpg" alt="Пример изображения 1 к промту № 125" decoding="async" loading="lazy"></button><button class="shot" type="button" data-full="images/124-2.jpg" aria-label="Открыть изображение 2 к промту № 125"><img src="thumbs/124-2.jpg" alt="Пример изображения 2 к промту № 125" decoding="async" loading="lazy"></button></div></div>
 <div class="promt-side">
 <p class="promt-meta"><span>31.05.2026</span><span>2 изображения</span></p>
 <h1>Промт № 125</h1>
@@ -219,7 +220,8 @@ a:hover{text-decoration:underline}
 </article>
 <nav class="promt-pager" aria-label="Соседние промты"><a href="promt-124.html">← Промт № 124</a><a href="promt-126.html">Промт № 126 →</a></nav>
 </main>
-<footer class="site-foot"><div class="wrap cta-in"><div><h2>Напишите мне</h2><p>Расскажите в двух словах, что нужно.</p></div><a class="btn btn-light btn-lg" href="https://t.me/dbazyko" target="_blank" rel="noopener">Написать в Telegram</a></div><div class="wrap foot-main"><div class="foot-grid"><div class="foot-col"><h3>Соцсети</h3><ul class="foot-links"><li><a href="https://t.me/dbazyko" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://vk.ru/dbazyko" target="_blank" rel="noopener">ВКонтакте</a></li><li><a href="https://www.youtube.com/@dbazyko" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/dbazyko/" target="_blank" rel="noopener">Instagram*</a></li></ul></div><div class="foot-col"><h3>Поддержка и реквизиты</h3><p><a class="btn btn-light btn-sm" href="https://pro.selfwork.ru/to/16301241" target="_blank" rel="noopener">Поддержать меня</a></p><p>ИНН: 631921083907<br>Почта: <a href="mailto:dmitrij-bazykov@yandex.ru">dmitrij-bazykov@yandex.ru</a></p><p><a href="https://npd.nalog.ru/check-status/" target="_blank" rel="noopener">Проверить статус самозанятого</a></p></div><div class="foot-col"><h3>Разделы</h3><ul class="foot-links"><li><a href="../index.html">Главная</a></li><li><a href="../index.html#sites">Сайты</a></li><li><a href="../index.html#ai">Нейросети</a></li><li><a href="../index.html#social">Социальная работа</a></li><li><a href="../index.html#brief">Заполнить бриф</a></li><li><a href="index.html">Промты</a></li></ul></div></div></div><div class="wrap foot-note"><p>Источник промтов — открытая лента <a href="https://t.me/ii_nachalo" target="_blank" rel="noopener">t.me/ii_nachalo</a>, сообщения 985–2025, и <a href="https://vk.ru/neiro_dima" target="_blank" rel="noopener">сообщество ВКонтакте</a>. 310 промтов, 584 изображения. Собрано 28.12.2026. Дубликаты публикаций и повторяющиеся изображения объединены; пропущенные в телеграм-ленте промты добавлены по постам ВКонтакте, часть текстов восстановлена по версиям из ВК. Фотографии — в исходном качестве (папка <code>images/</code>).</p></div><div class="wrap foot-bottom"><span>© 2026 Дмитрий Базыков · <a href="../index.html#privacy">Политика конфиденциальности</a> · Сайт не является публичной офертой.</span><span>*Instagram принадлежит Meta, деятельность которой признана экстремистской и запрещена в РФ.</span></div></footer>
+<footer class="site-foot"><div class="wrap cta-in"><div><h2>Напишите мне</h2><p>Расскажите в двух словах, что нужно.</p></div><a class="btn btn-light btn-lg" href="https://t.me/dbazyko" target="_blank" rel="noopener">Написать в Telegram</a></div><div class="wrap foot-main"><div class="foot-grid"><div class="foot-col"><h3>Соцсети</h3><ul class="foot-links"><li><a href="https://t.me/dbazyko" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://vk.ru/dbazyko" target="_blank" rel="noopener">ВКонтакте</a></li><li><a href="https://max.ru/u/f9LHodD0cOLvmjaSiJptqkhVcxCd-f0HJ2_TsLQ-nZlv9qADCaOQpK-h8qE" target="_blank" rel="noopener">MAX</a></li><li><a href="https://www.youtube.com/@dbazyko" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/dbazyko/" target="_blank" rel="noopener">Instagram*</a></li></ul></div><div class="foot-col"><h3>Поддержка и реквизиты</h3><p><a class="btn btn-light btn-sm" href="https://pro.selfwork.ru/to/16301241" target="_blank" rel="noopener">Поддержать меня</a></p><p>ИНН: 631921083907<br>Почта: <a href="mailto:dmitrij-bazykov@yandex.ru">dmitrij-bazykov@yandex.ru</a></p><p><a href="https://npd.nalog.ru/check-status/" target="_blank" rel="noopener">Проверить статус самозанятого</a></p></div><div class="foot-col"><h3>Разделы</h3><ul class="foot-links"><li><a href="../index.html">Главная</a></li><li><a href="../index.html#sites">Сайты</a></li><li><a href="../index.html#ai">Нейросети</a></li><li><a href="../index.html#social">Социальная работа</a></li><li><a href="../index.html#brief">Заполнить бриф</a></li><li><a href="index.html">Промты</a></li></ul></div></div></div><div class="wrap foot-note"><p>Источник промтов — открытая лента <a href="https://t.me/ii_nachalo" target="_blank" rel="noopener">t.me/ii_nachalo</a>, сообщения 985–2025, и <a href="https://vk.ru/neiro_dima" target="_blank" rel="noopener">сообщество ВКонтакте</a>. 310 промтов, 584 изображения. Собрано 28.12.2026. Дубликаты публикаций и повторяющиеся изображения объединены; пропущенные в телеграм-ленте промты добавлены по постам ВКонтакте, часть текстов восстановлена по версиям из ВК. Фотографии — в исходном качестве (папка <code>images/</code>).</p></div><div class="wrap foot-bottom"><span>© 2026 Дмитрий Базыков · <a href="../index.html#privacy">Политика конфиденциальности</a> · Сайт не является публичной офертой.</span><span>*Instagram принадлежит Meta, деятельность которой признана экстремистской и запрещена в РФ.</span></div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения"><button class="lb-close" type="button" aria-label="Закрыть">×</button><img alt=""></div>
 <div class="cookie" id="cookie" role="region" aria-label="Уведомление о файлах cookie" hidden><div class="cookie-in"><div class="cookie-copy"><p class="cookie-title">Мы используем cookie</p><p class="cookie-text">Файлы cookie помогают сайту работать корректно. Продолжая пользоваться сайтом, вы соглашаетесь с их использованием. <a href="../index.html#privacy">Политика конфиденциальности</a>.</p></div><div class="cookie-actions"><button class="btn btn-primary btn-sm" type="button" id="cookieOk">Принять</button></div></div></div>
 <script>
 (function(){
@@ -234,6 +236,44 @@ a:hover{text-decoration:underline}
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function(){ done(b); }, function(){ fb(text, b); }); }
     else fb(text, b);
   });
+  var lb = document.getElementById('lightbox');
+  var lbImg = null;
+  var lastFocus = null;
+  if (lb) {
+    lbImg = lb.querySelector('img');
+    if (!lbImg) { lbImg = document.createElement('img'); lbImg.alt = ''; lbImg.decoding = 'async'; lb.appendChild(lbImg); }
+    document.querySelectorAll('.shot').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        lastFocus = btn;
+        lbImg.setAttribute('data-thumb', btn.querySelector('img') ? btn.querySelector('img').src : '');
+        lbImg.setAttribute('data-fb', '0');
+        lbImg.src = btn.getAttribute('data-full');
+        lbImg.alt = btn.getAttribute('aria-label') || '';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        var close = lb.querySelector('.lb-close'); if (close) close.focus();
+      });
+    });
+    lb.addEventListener('click', function(ev){
+      if (ev.target === lb || ev.target.classList.contains('lb-close')) closeLb();
+    });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+    lbImg.addEventListener('error', function(){
+      if (lbImg.getAttribute('data-fb') !== '1' && lbImg.getAttribute('data-thumb')) {
+        lbImg.setAttribute('data-fb', '1');
+        lbImg.src = lbImg.getAttribute('data-thumb');
+      }
+    });
+  }
+  function closeLb(){
+    if (!lb) return;
+    lb.classList.remove('open');
+    if (lbImg) { lbImg.removeAttribute('src'); }
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
   if (/^(about|data|blob):$/.test(location.protocol)) {
     var en = document.getElementById('embedNote'); if (en) en.hidden = false;
     var shots = document.querySelectorAll('.shot'); for (var i = 0; i < shots.length; i++) shots[i].style.display = 'none';
