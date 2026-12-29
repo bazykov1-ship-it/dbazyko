@@ -235,6 +235,7 @@ main{padding-bottom:0}
 .price-row:last-child{border-bottom:0}
 .price-row .pl{font-size:16.5px;font-weight:600;line-height:1.4;color:var(--ink)}
 .price-row .pv{font-family:var(--font-display);font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2;color:var(--ink);white-space:nowrap}
+.price-row .pv-old{font-family:var(--font-display);font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px;margin-right:8px;white-space:nowrap}
 .block-lead{color:var(--muted);font-size:16.5px;margin:-6px 0 16px}
 .edu-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;max-width:960px}
 .edu-list li{position:relative;padding:11px 14px 11px 34px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:15.5px;font-weight:500;line-height:1.4}
@@ -782,7 +783,7 @@ main{padding-bottom:0}
     <div class="wrap">
       <h2>Стоимость</h2>
       <div class="price-card price-card-single" role="list">
-        <div class="price-row" role="listitem"><span class="pl">Полный курс «Создание контента с помощью нейросетей»</span><span class="pv">6 000 ₽</span></div>
+        <div class="price-row" role="listitem"><span class="pl">Полный курс «Создание контента с помощью нейросетей»</span><span class="pv"><s class="pv-old">30 000 ₽</s> 6 000 ₽</span></div>
       </div>
       <p class="price-note">Бесплатная часть — 9 уроков.</p>
       <div class="page-actions">
@@ -885,7 +886,7 @@ main{padding-bottom:0}
     <div class="wrap">
       <h2>Стоимость</h2>
       <div class="price-card price-card-single" role="list">
-        <div class="price-row" role="listitem"><span class="pl">Сессия с МАК, 1 час</span><span class="pv">1 000 ₽</span></div>
+        <div class="price-row" role="listitem"><span class="pl">Сессия с МАК, 1 час</span><span class="pv"><s class="pv-old">4 000 ₽</s> 1 000 ₽</span></div>
       </div>
       <p class="price-note">Держу такую цену, чтобы помощь была доступна.</p>
     </div>
