@@ -183,6 +183,7 @@ main{padding-bottom:0}
 .learn{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:860px}
 .learn li{position:relative;padding:16px 22px 16px 56px;background:var(--paper);border:1px solid var(--line);border-radius:16px;font-size:17.5px;font-weight:600;line-height:1.45}
 .learn li::before{content:"✓";position:absolute;left:18px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);display:grid;place-items:center;font-size:13px;font-weight:700}
+#program{scroll-margin-top:96px}
 .prog-list{max-width:860px}
 .prog-list .prog-part[open]{border-color:#c9c6bc}
 .prog-items{padding:2px 22px 20px;display:grid;gap:0}
@@ -627,8 +628,8 @@ main{padding-bottom:0}
       <h1>Курс по нейросетям с нуля</h1>
       <p class="page-lead">От первых AI-фотографий до видео, ИИ-ассистентов, агентов и собственных приложений. Вы научитесь выбирать нейросеть под задачу, ставить её понятно и получать нужный результат.</p>
       <div class="page-actions">
-        <a class="btn btn-primary btn-lg" href="https://t.me/ii_nachalo" target="_blank" rel="noopener">Начать бесплатно</a>
-        <a class="btn btn-quiet btn-lg" href="https://vk.ru/neiro_dima" target="_blank" rel="noopener">Смотреть во ВКонтакте <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-lg" href="#program">Программа курса</a>
+        <a class="btn btn-quiet btn-lg" href="https://t.me/dbazyko" target="_blank" rel="noopener">Написать мне</a>
       </div>
     </div>
   </section>
@@ -667,7 +668,7 @@ main{padding-bottom:0}
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="program">
     <div class="wrap">
       <h2>Программа</h2>
       <p class="block-lead">Свёрнутые списки — откройте по нажатию.</p>
@@ -1291,7 +1292,13 @@ main{padding-bottom:0}
     var href = a.getAttribute('href') || '';
     if (href.charAt(0) === '#') {
       var r = href.replace(/^#\/?/, '').replace(/\/+$/, '');
-      if (ROUTES[r]) { ev.preventDefault(); navigate(r); }
+      if (ROUTES[r]) { ev.preventDefault(); navigate(r); return; }
+      var target = document.getElementById(r);
+      if (target) {
+        ev.preventDefault();
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        catch (e) { target.scrollIntoView(); }
+      }
       return;
     }
     if (EMBED) { ev.preventDefault(); toast('Это предпросмотр: ссылка откроется в браузере — нажмите «Открыть» у файла сайта.'); }
