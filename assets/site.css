@@ -390,6 +390,8 @@ ul,ol{margin:0;padding:0}
   font-family:var(--font-script);font-weight:400;font-size:clamp(26px,2.2vw,32px);line-height:1;color:var(--accent-deep);
 }
 .review figcaption::before{content:"";flex:0 0 auto;width:26px;height:1px;background:var(--accent)}
+.review figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.review figcaption a:hover{color:var(--accent)}
 .review-photo{
   grid-area:photo;position:relative;overflow:hidden;
   background:var(--accent-soft);border-left:1px solid var(--line);
