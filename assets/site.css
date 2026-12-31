@@ -154,6 +154,7 @@ ul,ol{margin:0;padding:0}
 }
 .kicker::before{content:"";width:34px;height:1px;background:currentColor;flex:0 0 auto}
 .block{padding:64px 0;border-bottom:1px solid var(--line)}
+.block[id]{scroll-margin-top:88px}
 .block > .wrap > h2::before{
   counter-increment:sec;
   content:counter(sec,decimal-leading-zero);
@@ -243,6 +244,32 @@ ul,ol{margin:0;padding:0}
 .page-photo{margin:0;justify-self:end;width:min(100%,380px);position:relative;isolation:isolate}
 .page-photo img{width:100%;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper)}
 .page-photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--accent);z-index:-1}
+
+/* Коллажи в первых экранах «Сайтов» и «Нейросетей» */
+.hero-media{justify-self:end;width:min(100%,440px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.hero-media-link{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding-bottom:2px;
+  border-bottom:1px solid currentColor;color:var(--accent-deep);
+  font-size:14px;font-weight:600;line-height:1.4;text-decoration:none;
+  transition:color .18s var(--ease);
+}
+.hero-media-link:hover{color:var(--accent);text-decoration:none}
+.page[data-page="ai"] .hero-media-link{color:var(--accent-light)}
+.page[data-page="ai"] .hero-media-link:hover{color:#fff}
+.hero-works{display:grid;gap:12px;min-width:0}
+.hero-works-main{margin:0;position:relative;isolation:isolate}
+.hero-works-main::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--accent);z-index:-1}
+.hero-works img{display:block;width:100%;height:auto;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper-2)}
+.hero-works-row{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
+.hero-works-row figure{margin:0}
+.ai-collage{
+  display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:10px;
+  aspect-ratio:440/420;position:relative;isolation:isolate;min-width:0;
+}
+.ai-collage::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--accent-light);z-index:-1}
+.ai-collage figure{margin:0;overflow:hidden;border:1px solid rgba(232,236,242,.34);border-radius:var(--radius);background:#14191f}
+.ai-collage img{display:block;width:100%;height:100%;object-fit:cover}
+.ai-collage .ai-main{grid-column:1;grid-row:1 / span 2}
 
 /* Глава «Нейросети» — тёмная */
 .page[data-page="ai"] .page-hero{background:var(--dark);border-bottom-color:var(--dark);color:var(--on-dark)}
@@ -612,6 +639,7 @@ ul,ol{margin:0;padding:0}
   .hero-grid,.page-hero-grid,.about-grid{gap:40px}
   .hero-photo{width:min(100%,340px)}
   .page-photo{width:min(100%,320px)}
+  .hero-media{width:min(100%,410px)}
   .about-photo{width:min(100%,260px)}
   .band-dark{padding:38px 34px;gap:26px 32px}
 }
@@ -640,6 +668,7 @@ ul,ol{margin:0;padding:0}
   .page-hero{padding:44px 0 40px}
   .page-hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}
   .page-photo{justify-self:start;width:min(100%,300px)}
+  .hero-media{justify-self:start;width:min(100%,380px)}
   .about-grid{grid-template-columns:minmax(0,1fr);gap:32px}
   .about-grid > div{grid-column:auto;grid-row:auto}
   .about-photo{grid-column:auto;grid-row:auto;justify-self:start;width:min(100%,240px)}
@@ -679,7 +708,10 @@ ul,ol{margin:0;padding:0}
   .hero-facts dt{font-size:clamp(18px,5.4vw,26px)}
   .hero-facts dd{font-size:12px}
   .hero-photo::after{font-size:36px;left:-8px;bottom:-10px}
-  .hero-photo::before,.page-photo::before{inset:10px -10px -10px 10px}
+  .hero-photo::before,.page-photo::before,.hero-works-main::before,.ai-collage::before{inset:10px -10px -10px 10px}
+  .hero-media{width:min(100%,360px);gap:12px}
+  .hero-works,.hero-works-row{gap:10px}
+  .ai-collage{gap:8px}
   .about-photo::before{inset:10px 10px -10px -10px}
   .page-hero h1{font-size:clamp(32px,9vw,44px)}
   .cards{grid-template-columns:minmax(0,1fr)}
