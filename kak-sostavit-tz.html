@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://bazykov1-ship-it.github.io/dbazyko/kak-sostavit-tz.html#article","headline":"Как составить ТЗ на сайт","name":"Как составить ТЗ на сайт: шаблон и пример","description":"Чем ТЗ отличается от брифа и что в нём написать: конкретные задачи, страницы и блоки, функции, скриншоты и примеры. Шаблон ТЗ и примеры для копирования.","url":"https://bazykov1-ship-it.github.io/dbazyko/kak-sostavit-tz.html","mainEntityOfPage":"https://bazykov1-ship-it.github.io/dbazyko/kak-sostavit-tz.html","inLanguage":"ru-RU","image":["https://bazykov1-ship-it.github.io/dbazyko/og-cover.jpg"],"datePublished":"2026-12-31","dateModified":"2027-01-01","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"publisher":{"@id":"https://bazykov1-ship-it.github.io/dbazyko/#person"},"isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/kak-sostavit-tz.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Как составить ТЗ на сайт","item":"https://bazykov1-ship-it.github.io/dbazyko/kak-sostavit-tz.html"}]},{"@type":"FAQPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/kak-sostavit-tz.html#faq","mainEntity":[{"@type":"Question","name":"Чем ТЗ отличается от брифа?","acceptedAnswer":{"@type":"Answer","text":"Бриф — это анкета о вас и вашем деле: кто вы, что продаёте, кто клиенты. ТЗ — конкретное задание: что сделать на сайте, какие страницы, блоки и функции, с примерами и скриншотами. Можно заполнить бриф, а к нему приложить ТЗ."}},{"@type":"Question","name":"Не знаю, как описать задачу. Что делать?","acceptedAnswer":{"@type":"Answer","text":"Напишите своими словами, что не нравится и что должно получиться, и приложите скриншот. Или заполните бриф — я задам вопросы и помогу составить ТЗ."}}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=b3494424">
+<link rel="stylesheet" href="assets/site.css?v=db596fad">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -105,7 +105,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   <section class="page-hero">
     <div class="wrap wrap-narrow">
       <span class="kicker">Сайты</span>
-      <h1>Как составить ТЗ на сайт</h1>
+      <h1>Как <span class="scribble">составить ТЗ<svg class="scribble-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M5 16 C 52 5, 96 21, 148 12 S 238 7, 295 15"/></svg></span> на сайт</h1>
       <p class="page-lead">ТЗ — это не анкета о вашем бизнесе, а конкретный список того, что нужно сделать на сайте: какие страницы, блоки и функции, что исправить и что уже есть. К такому списку прикладывают скриншоты и ссылки на примеры. Ниже — что написать, шаблон и примеры.</p>
     </div>
   </section>
@@ -554,10 +554,27 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   onScroll();
 
   /* ---------- появление блоков при прокрутке ---------- */
-  if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    var revealEls = [].slice.call(document.querySelectorAll(
-      '.hero-copy, .hero-photo, .dirs, .about-grid, .block > .wrap > h2, .cards, .note, .steps, .faq, .cta-panel, .learn, .band-dark, .social-grid, .works, .price-card, .edu-list, .prose, .brief-card'
-    ));
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var revealSelectors = [
+      '.hero-copy', '.hero-photo', '.page-hero .wrap', '.about-grid', '.section-head',
+      '.block > .wrap > h2', '.note', '.cta-panel', '.learn', '.band-dark',
+      '.social-grid', '.price-card', '.edu-list', '.brief-card'
+    ];
+    var revealEls = [].slice.call(document.querySelectorAll(revealSelectors.join(',')));
+    // длинные статьи раскрываем по блокам, а не целиком
+    var proseBlocks = [].slice.call(document.querySelectorAll('.prose > *'));
+    // карточки и пункты внутри групп — с небольшой задержкой по очереди
+    var groups = [].slice.call(document.querySelectorAll('.dirs, .cards, .steps, .works, .kwork-reviews, .reviews, .faq'));
+    var groupItems = [];
+    for (var gi = 0; gi < groups.length; gi++) {
+      var kids = [].slice.call(groups[gi].children);
+      for (var ki = 0; ki < kids.length; ki++) {
+        kids[ki].style.setProperty('--d', (Math.min(ki, 5) * 65) + 'ms');
+        groupItems.push(kids[ki]);
+      }
+    }
+    revealEls = revealEls.concat(proseBlocks, groupItems);
     if (revealEls.length) {
       document.documentElement.classList.add('anim');
       var revealIO = new IntersectionObserver(function(entries){
@@ -569,10 +586,179 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         }
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
       for (var ri = 0; ri < revealEls.length; ri++) {
+        if (revealEls[ri].classList.contains('reveal')) continue;
         revealEls[ri].classList.add('reveal');
         revealIO.observe(revealEls[ri]);
       }
     }
+  }
+
+  /* ---------- оживающие цифры в первом экране ---------- */
+  var counters = [].slice.call(document.querySelectorAll('.hero-facts [data-count]'));
+  if (counters.length && !reducedMotion) {
+    var fmtNum = function(v, dec){
+      return (dec ? v.toFixed(dec) : String(Math.round(v))).replace('.', ',');
+    };
+    var runCounter = function(el){
+      if (el.getAttribute('data-count-state') === 'run') return;
+      el.setAttribute('data-count-state', 'run');
+      var end = parseFloat(el.getAttribute('data-count')) || 0;
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var dur = 1400, start = null;
+      var tick = function(ts){
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtNum(end * eased, dec);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = fmtNum(end, dec);
+      };
+      el.textContent = fmtNum(0, dec);
+      requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      var countIO = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { runCounter(entries[i].target); countIO.unobserve(entries[i].target); }
+        }
+      }, { threshold: 0.35 });
+      for (var ci = 0; ci < counters.length; ci++) countIO.observe(counters[ci]);
+    } else {
+      for (var cj = 0; cj < counters.length; cj++) runCounter(counters[cj]);
+    }
+  }
+
+  /* ---------- лёгкий параллакс фото в hero ---------- */
+  var heroEl = document.querySelector('.hero');
+  if (heroEl && !reducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var rafId = 0, lastX = 0, lastY = 0;
+    var applyPar = function(){
+      rafId = 0;
+      heroEl.style.setProperty('--px', lastX.toFixed(3));
+      heroEl.style.setProperty('--py', lastY.toFixed(3));
+    };
+    heroEl.addEventListener('pointermove', function(ev){
+      var r = heroEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      lastX = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
+      lastY = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', function(){
+      lastX = 0; lastY = 0;
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  /* ---------- шапка при прокрутке ---------- */
+  var headEl = document.querySelector('.site-head');
+  function onScroll(){
+    if (!headEl) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    headEl.classList.toggle('scrolled', y > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- появление блоков при прокрутке ---------- */
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var revealSelectors = [
+      '.hero-copy', '.hero-photo', '.page-hero .wrap', '.about-grid', '.section-head',
+      '.block > .wrap > h2', '.note', '.cta-panel', '.learn', '.band-dark',
+      '.social-grid', '.price-card', '.edu-list', '.brief-card'
+    ];
+    var revealEls = [].slice.call(document.querySelectorAll(revealSelectors.join(',')));
+    // длинные статьи раскрываем по блокам, а не целиком
+    var proseBlocks = [].slice.call(document.querySelectorAll('.prose > *'));
+    // карточки и пункты внутри групп — с небольшой задержкой по очереди
+    var groups = [].slice.call(document.querySelectorAll('.dirs, .cards, .steps, .works, .kwork-reviews, .reviews, .faq'));
+    var groupItems = [];
+    for (var gi = 0; gi < groups.length; gi++) {
+      var kids = [].slice.call(groups[gi].children);
+      for (var ki = 0; ki < kids.length; ki++) {
+        kids[ki].style.setProperty('--d', (Math.min(ki, 5) * 65) + 'ms');
+        groupItems.push(kids[ki]);
+      }
+    }
+    revealEls = revealEls.concat(proseBlocks, groupItems);
+    if (revealEls.length) {
+      document.documentElement.classList.add('anim');
+      var revealIO = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('in');
+            revealIO.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      for (var ri = 0; ri < revealEls.length; ri++) {
+        if (revealEls[ri].classList.contains('reveal')) continue;
+        revealEls[ri].classList.add('reveal');
+        revealIO.observe(revealEls[ri]);
+      }
+    }
+  }
+
+  /* ---------- оживающие цифры в первом экране ---------- */
+  var counters = [].slice.call(document.querySelectorAll('.hero-facts [data-count]'));
+  if (counters.length && !reducedMotion) {
+    var fmtNum = function(v, dec){
+      return (dec ? v.toFixed(dec) : String(Math.round(v))).replace('.', ',');
+    };
+    var runCounter = function(el){
+      if (el.getAttribute('data-count-state') === 'run') return;
+      el.setAttribute('data-count-state', 'run');
+      var end = parseFloat(el.getAttribute('data-count')) || 0;
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var dur = 1400, start = null;
+      var tick = function(ts){
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtNum(end * eased, dec);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = fmtNum(end, dec);
+      };
+      el.textContent = fmtNum(0, dec);
+      requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      var countIO = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { runCounter(entries[i].target); countIO.unobserve(entries[i].target); }
+        }
+      }, { threshold: 0.35 });
+      for (var ci = 0; ci < counters.length; ci++) countIO.observe(counters[ci]);
+    } else {
+      for (var cj = 0; cj < counters.length; cj++) runCounter(counters[cj]);
+    }
+  }
+
+  /* ---------- лёгкий параллакс фото в hero ---------- */
+  var heroEl = document.querySelector('.hero');
+  if (heroEl && !reducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var rafId = 0, lastX = 0, lastY = 0;
+    var applyPar = function(){
+      rafId = 0;
+      heroEl.style.setProperty('--px', lastX.toFixed(3));
+      heroEl.style.setProperty('--py', lastY.toFixed(3));
+    };
+    heroEl.addEventListener('pointermove', function(ev){
+      var r = heroEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      lastX = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
+      lastY = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', function(){
+      lastX = 0; lastY = 0;
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    });
   }
 })();
 </script>
