@@ -933,6 +933,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var el = ev.target && ev.target.closest ? ev.target.closest('a[href], button') : null;
     if (!el) return;
     if (el.tagName === 'A') {
+      if (el.id === 'doneTg') { goal('brief_open_tg'); return; }
       var href = el.getAttribute('href') || '';
       var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (txt.indexOf('Начать бесплатно') !== -1) { goal('click_start_free'); return; }
@@ -952,6 +953,18 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     new MutationObserver(function(){
       if (!bd.hidden && !sent) { sent = true; goal('brief_submit'); }
     }).observe(bd, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  if (location.pathname.indexOf('brief.html') !== -1) goal('brief_view');
+  var sn = document.getElementById('stepNow');
+  if (sn && window.MutationObserver) {
+    var lastStep = (sn.textContent || '').trim();
+    new MutationObserver(function(){
+      var v = (sn.textContent || '').trim();
+      if (v === lastStep) return;
+      lastStep = v;
+      if (v === '2') goal('brief_step_2');
+      if (v === '8') goal('brief_step_8');
+    }).observe(sn, { childList: true, characterData: true, subtree: true });
   }
 })();
 </script>
