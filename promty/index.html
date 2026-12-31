@@ -289,7 +289,7 @@ a:hover{color:var(--accent)}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/promty/","name":"Промты для нейросетей — 310 готовых промтов с примерами","description":"Готовые промты для нейросетей и ИИ из открытой ленты t.me/ii_nachalo и сообщества ВКонтакте: 310 промтов для фото, видео и текста, 584 примера изображений.","inLanguage":"ru-RU","isPartOf":{"@id":"https://bazykov1-ship-it.github.io/dbazyko/#website"},"about":{"@type":"Thing","name":"Промты для нейросетей"},"breadcrumb":{"@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Промты","item":"https://bazykov1-ship-it.github.io/dbazyko/promty/"}]}]}</script>
 </head>
 <body>
-<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><nav class="nav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Промты</a></nav><a class="btn btn-primary btn-sm head-cta" href="../brief.html">Заполнить бриф</a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html" aria-current="page">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
+<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><nav class="nav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Промты</a></nav><a class="btn btn-primary btn-sm head-cta" href="../brief.html">Заполнить бриф</a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html" aria-current="page">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
 <p class="embed-note" id="embedNote" hidden>Предпросмотр показывает уменьшенные копии. Фото в полном размере и ссылки на страницы откроются в браузере — кнопка «Открыть» у файла.</p>
 <main>
 <section class="hero"><div class="wrap"><div class="hero-in">
@@ -299,7 +299,7 @@ a:hover{color:var(--accent)}
 <div class="hero-actions"><a class="btn btn-primary" href="https://t.me/ii_nachalo" target="_blank" rel="noopener">Читать в Telegram</a><a class="btn btn-quiet" href="https://vk.ru/neiro_dima" target="_blank" rel="noopener">Читать во ВКонтакте</a></div>
 <p class="hero-meta"><span>310 промтов</span><span>584 изображения</span><span>19.04.2026 — 23.10.2026</span></p>
 </div>
-<div class="hero-art" aria-hidden="true"><figure><img src="images/219-1.jpg" alt="Пример изображения к промту № 219" width="644" height="800" decoding="async"></figure><figure><img src="images/306-1.jpg" alt="Пример изображения к промту № 306" width="928" height="1152" decoding="async"></figure></div>
+<div class="hero-art" aria-hidden="true"><figure><img src="thumbs/219-1.jpg" alt="Пример изображения к промту № 219" width="644" height="800" decoding="async"></figure><figure><img src="thumbs/306-1.jpg" alt="Пример изображения к промту № 306" width="928" height="1152" decoding="async"></figure></div>
 </div></div></section>
 <section class="catalog" id="catalog"><div class="wrap">
 <div class="catalog-head"><h2>Каталог</h2><p class="catalog-note">Первое изображение каждого промта. Нажмите на обложку, чтобы открыть промт.</p></div>
@@ -351,7 +351,7 @@ a:hover{color:var(--accent)}
     var media;
     if (idxs.length) {
       var ci = idxs[0];
-      media = '<span class="tile-media"><img src="' + imgSrc(ci) + '" data-i="' + ci + '" alt="Пример изображения к промту № ' + n + '" decoding="async" loading="lazy" fetchpriority="low"></span>';
+      media = '<span class="tile-media"><img src="' + imgSrc(ci) + '" width="180" height="240" data-i="' + ci + '" alt="Пример изображения к промту № ' + n + '" decoding="async" loading="lazy" fetchpriority="low"></span>';
     } else {
       var snip = e[4].replace(/\s+/g, ' ').slice(0, 130);
       media = '<span class="tile-media tile-none"><span class="tile-quote">' + esc(snip) + '…</span><span class="tile-none-tag">без изображения</span></span>';
@@ -400,7 +400,7 @@ a:hover{color:var(--accent)}
     var g = '';
     for (var k = 0; k < idxs.length; k++) {
       var ci = idxs[k];
-      g += '<img src="' + imgSrc(ci) + '" data-i="' + ci + '" alt="Пример изображения ' + (k + 1) + ' к промту № ' + e[0] + '" decoding="async">';
+      g += '<img src="' + imgSrc(ci) + '" width="240" height="320" data-i="' + ci + '" alt="Пример изображения ' + (k + 1) + ' к промту № ' + e[0] + '" decoding="async">';
     }
     mGallery.innerHTML = g;
     mGallery.className = 'modal-gallery' + (idxs.length === 1 ? ' single' : '');
