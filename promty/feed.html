@@ -3,7 +3,7 @@
 <head>
 <meta name="google-site-verification" content="Fs-eD9XW0rJfRZ1hHsmxayfuo8ChORkItwt2hoRhFm4">
 <!-- Meta Pixel Code -->
-<script>
+<script type="text/plain" data-lazy-analytics="1">
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -20,7 +20,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <!-- VK Pixel / Top.Mail.Ru counter -->
-<script type="text/javascript">
+<script type="text/plain" data-lazy-analytics="1">
 var _tmr = window._tmr || (window._tmr = []);
 _tmr.push({id: "3832877", type: "pageView", start: (new Date()).getTime()});
 (function (d, w, id) {
@@ -34,7 +34,7 @@ _tmr.push({id: "3832877", type: "pageView", start: (new Date()).getTime()});
 <noscript><div><img src="https://top-fwz1.mail.ru/counter?id=3832877;js=na" style="position:absolute;left:-9999px;" alt="Top.Mail.Ru" /></div></noscript>
 <!-- /VK Pixel -->
 <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
+<script type="text/plain" data-lazy-analytics="1">
    (function(m,e,t,r,i,k,a){
       m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
       m[i].l=1*new Date();
@@ -68,6 +68,9 @@ _tmr.push({id: "3832877", type: "pageView", start: (new Date()).getTime()});
 <meta name="twitter:title" content="Лента промтов с примерами изображений — Дмитрий Базыков">
 <meta name="twitter:description" content="Все 310 промтов из ленты t.me/ii_nachalo и сообщества ВКонтакте по порядку: поиск по тексту, примеры изображений и копирование.">
 <meta name="twitter:image" content="https://bazykov1-ship-it.github.io/dbazyko/promty/og-cover.jpg">
+<link rel="preload" href="fonts/Literata_cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GolosText_cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/GolosText_latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Literata";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/Literata_cyrillic.woff2") format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:"Literata";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/Literata_latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -627,6 +630,26 @@ button{font:inherit;cursor:pointer}
       if (!bd.hidden && !sent) { sent = true; goal('brief_submit'); }
     }).observe(bd, { attributes: true, attributeFilter: ['hidden'] });
   }
+})();
+</script>
+<script>
+(function(){
+  var q = document.querySelectorAll('script[data-lazy-analytics]');
+  if (!q.length) return;
+  function run(){
+    for (var i = 0; i < q.length; i++) {
+      var o = q[i];
+      if (o.getAttribute('data-lazy-state') === 'done') continue;
+      o.setAttribute('data-lazy-state', 'done');
+      var s = document.createElement('script');
+      s.type = 'text/javascript';
+      s.text = o.textContent;
+      document.body.appendChild(s);
+    }
+  }
+  function go(){ setTimeout(run, 2500); }
+  if (document.readyState === 'complete') go();
+  else window.addEventListener('load', go, { once: true });
 })();
 </script>
 </body>
