@@ -94,7 +94,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       <a href="social.html" aria-current="page">Социальная работа</a>
       <a href="promty/index.html">Промты</a>
     </nav>
-    <a class="btn btn-primary btn-sm head-cta" href="https://t.me/dbazyko" target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="btn btn-primary btn-sm head-cta" href="https://t.me/dbazyko" target="_blank" rel="noopener"><span class="cta-lg">Написать в Telegram</span><span class="cta-sm">Чат</span></a>
   </div>
 </header>
 <p class="embed-note" id="embedNote" hidden>Предпросмотр: разделы переключаются, а внешние ссылки откроются в браузере — кнопка «Открыть» у файла.</p>
@@ -132,7 +132,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         </article>
         <article class="social-card">
           <h2>Безопасное пространство</h2>
-          <p>Моя задача — создать обстановку, в которой можно говорить без осуждения и спешки. То, что с вами происходит, — реально: я не буду обесценивать ваши чувства и говорить «ерунда».</p>
+          <p class="social-quote">Моя задача — создать обстановку, в которой можно говорить без осуждения и спешки. То, что с вами происходит, — реально: я не буду обесценивать ваши чувства и говорить «ерунда».</p>
           <p>Всё, что вы рассказываете, остаётся между нами. Когда есть опора и ресурс, можно спокойно посмотреть на то, на что давно не хотелось смотреть.</p>
         </article>
         <article class="social-card">
@@ -142,7 +142,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         <article class="social-card">
           <h2>Как</h2>
           <p>С помощью метафорических ассоциативных карт и творческих практик: рисунок, образ, метафора помогают говорить о том, что трудно сформулировать словами. Рисовать красиво не нужно — важен сам процесс.</p>
-          <p>Творчество помогает проявить и признать то, что раньше приходилось держать в себе, а разговор — увидеть ситуацию со стороны и найти опору. Разговор и творчество здесь работают вместе.</p>
+          <p>Творчество помогает проявить и признать то, что раньше приходилось держать в себе, а разговор — увидеть ситуацию со стороны и найти опору.</p>
+          <p class="social-note">Разговор и творчество здесь работают вместе.</p>
           <p>Мне важно, чтобы вы уходили с разговора не с чужим советом, а со своим пониманием, что делать дальше.</p>
         </article>
         <article class="social-card">
@@ -952,7 +953,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   var box = document.getElementById('cookie');
   if (!box) return;
   function sync(){
-    if (box.hidden) document.documentElement.style.removeProperty('--cookie-h');
+    if (box.hidden || window.innerWidth > 640) document.documentElement.style.removeProperty('--cookie-h');
     else document.documentElement.style.setProperty('--cookie-h', box.offsetHeight + 'px');
   }
   if ('MutationObserver' in window) {

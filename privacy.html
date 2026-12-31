@@ -95,7 +95,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       <a href="social.html">Социальная работа</a>
       <a href="promty/index.html">Промты</a>
     </nav>
-    <a class="btn btn-primary btn-sm head-cta" href="brief.html">Заполнить бриф</a>
+    <a class="btn btn-primary btn-sm head-cta" href="brief.html"><span class="cta-lg">Заполнить бриф</span><span class="cta-sm">Бриф</span></a>
   </div>
 </header>
 <p class="embed-note" id="embedNote" hidden>Предпросмотр: разделы переключаются, а внешние ссылки откроются в браузере — кнопка «Открыть» у файла.</p>
@@ -703,7 +703,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   var box = document.getElementById('cookie');
   if (!box) return;
   function sync(){
-    if (box.hidden) document.documentElement.style.removeProperty('--cookie-h');
+    if (box.hidden || window.innerWidth > 640) document.documentElement.style.removeProperty('--cookie-h');
     else document.documentElement.style.setProperty('--cookie-h', box.offsetHeight + 'px');
   }
   if ('MutationObserver' in window) {

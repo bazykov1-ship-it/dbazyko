@@ -132,6 +132,8 @@ a:hover{color:var(--accent)}
 .nav a[aria-current="page"]{color:var(--ink)}
 .nav a[aria-current="page"]::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--accent)}
 .head-cta{flex:0 0 auto}
+.btn.btn-sm.head-cta{min-height:44px}
+.cta-sm{display:none}
 .promt-tabs{background:var(--head-bg);border-top:1px solid var(--line)}
 .promt-tabs .wrap{display:flex;align-items:center;gap:20px;padding-top:0;padding-bottom:0;overflow-x:auto;scrollbar-width:none}
 .promt-tabs .wrap::-webkit-scrollbar{display:none}
@@ -156,7 +158,7 @@ a:hover{color:var(--accent)}
 .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--ink)}
 .search input:focus-visible{outline:none}
 .search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.count{font-size:13.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.count{font-size:13.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto}
 .foot-main{padding-top:40px;padding-bottom:34px}
 .site-foot{background:var(--dark);color:var(--on-dark);margin-top:0}
 .cta-in{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;padding-top:56px;padding-bottom:42px;border-bottom:1px solid rgba(232,236,242,.2)}
@@ -177,15 +179,15 @@ a:hover{color:var(--accent)}
 .foot-bottom a:hover{color:var(--accent-light)}
 .toast{position:fixed;left:50%;bottom:24px;z-index:130;transform:translate(-50%,12px);max-width:calc(100% - 32px);padding:12px 18px;border-radius:var(--radius-s);background:var(--toast-bg);color:var(--toast-ink);font-size:14.5px;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.cookie{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;justify-content:center;padding:0 16px 16px;pointer-events:none}
+.cookie{position:fixed;left:0;right:0;bottom:0;z-index:95;display:flex;justify-content:flex-end;padding:0 24px 24px;pointer-events:none}
 .cookie[hidden]{display:none}
-.cookie-in{pointer-events:auto;display:flex;align-items:center;gap:18px;width:min(100%,860px);padding:14px 18px;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-s);box-shadow:0 18px 40px -24px rgba(15,18,22,.55);animation:cookieIn .35s cubic-bezier(.2,.7,.2,1) both}
+.cookie-in{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;width:min(100%,420px);padding:16px 18px;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-s);box-shadow:0 18px 40px -24px rgba(15,18,22,.55);animation:cookieIn .35s cubic-bezier(.2,.7,.2,1) both}
 @keyframes cookieIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cookie-copy{flex:1;min-width:0}
 .cookie-title{margin:0 0 2px;font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.25;color:var(--ink)}
 .cookie-text{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-soft)}
 .cookie-text a{color:var(--accent-deep)}
-.cookie-actions{flex:0 0 auto}
+.cookie-actions{flex:0 0 auto;display:flex;justify-content:flex-end}
 .cookie .btn{box-shadow:none}
 .lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:28px;background:var(--shade);cursor:zoom-out}
 .lightbox.open{display:flex}
@@ -206,19 +208,31 @@ a:hover{color:var(--accent)}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
+  .head-in{min-height:0;padding-top:8px;padding-bottom:4px;row-gap:4px}
   .brand-name{font-size:16px}
-  .head-cta{padding:0 14px}
+  .head-cta{padding:0 13px}
+  .head-cta .cta-lg{display:none}
+  .head-cta .cta-sm{display:inline}
   .nav{gap:0}
   .nav a{padding:7px 9px;font-size:13.5px}
-  .cookie{padding:0 10px calc(10px + env(safe-area-inset-bottom))}
-  .cookie-in{flex-direction:column;align-items:stretch;gap:10px;padding:14px}
-  .cookie .btn{width:100%}
+  .cookie{justify-content:center;padding:0}
+  .cookie-in{flex-direction:row;align-items:center;gap:10px;width:100%;padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-radius:0;border-left:0;border-right:0;border-bottom:0}
+  .cookie-title{display:none}
+  .cookie-text{font-size:12.5px;line-height:1.3}
+  .cookie .btn{width:auto;min-height:44px;padding:0 14px;font-size:13.5px}
+  .head-cta{min-height:44px}
 }
 @media (max-width:760px){
-  .foot-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+  .foot-col:nth-child(1){grid-column:1;grid-row:1}
+  .foot-col:nth-child(3){grid-column:2;grid-row:1}
+  .foot-col:nth-child(2){grid-column:1 / -1;grid-row:2;padding-top:22px;border-top:1px solid rgba(232,236,242,.16)}
+  .foot-links{gap:0}
+  .foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+  .foot-col .btn{min-height:44px;padding:0 18px}
   .cta-in{padding-top:40px;padding-bottom:34px}
 }
-@media (max-width:380px){.brand-name{display:none}.brand-mark{font-size:40px}}
+@media (max-width:350px){.brand-name{display:none}.brand-mark{font-size:32px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .wrap-promt{max-width:1160px}
@@ -257,7 +271,7 @@ a:hover{color:var(--accent)}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-096.html#article","headline":"Промт № 96: Объятия с розовым пушистым великаном в летнем парке","name":"Промт № 96: Объятия с розовым пушистым великаном в летнем","description":"Промт № 96: Объятия с розовым пушистым великаном в летнем парке. Готовый промт для нейросетей: текст и примеры изображений.","url":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-096.html","mainEntityOfPage":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-096.html","inLanguage":"ru-RU","image":["https://bazykov1-ship-it.github.io/dbazyko/promty/images/096-1.jpg"],"datePublished":"2026-05-11","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"isPartOf":{"@type":"CollectionPage","name":"Промты","url":"https://bazykov1-ship-it.github.io/dbazyko/promty/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-096.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Промты","item":"https://bazykov1-ship-it.github.io/dbazyko/promty/"},{"@type":"ListItem","position":3,"name":"Промт № 96","item":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-096.html"}]}]}</script>
 </head>
 <body>
-<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><nav class="nav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Промты</a></nav><a class="btn btn-primary btn-sm head-cta" href="../brief.html">Заполнить бриф</a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
+<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><nav class="nav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Промты</a></nav><a class="btn btn-primary btn-sm head-cta" href="../brief.html"><span class="cta-lg">Заполнить бриф</span><span class="cta-sm">Бриф</span></a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
 <p class="embed-note" id="embedNote" hidden>Файл открыт в предпросмотре: фотографии и ссылки доступны в браузере — кнопка «Открыть» у файла.</p>
 <main class="wrap wrap-promt promt-main">
 <nav class="crumbs" aria-label="Навигация по каталогу"><a class="crumb-home" href="index.html">Все промты</a><a href="feed.html#promt-96">В ленте</a></nav>
