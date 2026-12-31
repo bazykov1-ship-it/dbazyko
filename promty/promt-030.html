@@ -414,5 +414,34 @@ no unrealistic hair behavior</div>
   });
 })();
 </script>
+<script>
+(function(){
+  function goal(n){ try { if (window.ym) ym(116582484, 'reachGoal', n); } catch (e) {} }
+  document.addEventListener('click', function(ev){
+    var el = ev.target && ev.target.closest ? ev.target.closest('a[href], button') : null;
+    if (!el) return;
+    if (el.tagName === 'A') {
+      var href = el.getAttribute('href') || '';
+      var txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt.indexOf('Начать бесплатно') !== -1) { goal('click_start_free'); return; }
+      if (href.indexOf('kwork.ru') !== -1) { goal('click_kwork'); return; }
+      if (href.indexOf('mailto:') === 0) { goal('click_email'); return; }
+      if (href.indexOf('t.me/') !== -1) { goal('click_telegram'); return; }
+      if (href.indexOf('brief.html') !== -1 && location.pathname.indexOf('brief.html') === -1) { goal('click_brief'); return; }
+      return;
+    }
+    if (el.id === 'doneCopy') { goal('brief_copy'); return; }
+    if (el.id === 'doneDownload') { goal('brief_download'); return; }
+    if (el.getAttribute('data-target') === 'prompt-text') { goal('promt_copy'); return; }
+  }, true);
+  var bd = document.getElementById('briefDone');
+  if (bd && window.MutationObserver) {
+    var sent = false;
+    new MutationObserver(function(){
+      if (!bd.hidden && !sent) { sent = true; goal('brief_submit'); }
+    }).observe(bd, { attributes: true, attributeFilter: ['hidden'] });
+  }
+})();
+</script>
 </body>
 </html>
