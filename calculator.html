@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=0a21ce0b">
+<link rel="stylesheet" href="assets/site.css?v=e27c25ee">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -114,8 +114,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       <form class="calc-form" id="calcForm" novalidate>
         <div class="calc-block">
           <div class="calc-step">Площадка</div>
-          <h2>Где делаем сайт</h2>
-          <p class="calc-help">Tilda — конструктор: сайт можно собрать без программиста и самим управлять контентом. На Tilda легко создать и вести интернет-магазин или онлайн-школу, подключить личный кабинет и оплату; платформа обеспечивает безопасность и работу сайта. HTML — индивидуальная вёрстка и код: полный контроль над сайтом и статичный каталог без оплаты. Магазин и онлайн-школа делаются только на Tilda.</p>
+          <h2>На какой площадке сайт</h2>
+          <p class="calc-help">Tilda — конструктор: сайт можно собрать без программиста и самим управлять контентом. На Tilda легко создать и вести интернет-магазин или онлайн-школу, подключить личный кабинет и оплату; платформа обеспечивает безопасность и работу сайта. HTML — индивидуальная вёрстка и код: полный контроль над сайтом и статичный каталог без оплаты. Магазин и онлайн-школа делаются только на Tilda. Если сайт уже есть на другой площадке или не знаете, на чём он сделан, выберите «Сайт уже есть / не знаю площадку» — для доработки это подойдёт.</p>
           <div class="calc-options" role="radiogroup" aria-label="Площадка">
             <label class="calc-option">
               <input type="radio" name="calc_platform" value="tilda" checked>
@@ -124,6 +124,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
             <label class="calc-option">
               <input type="radio" name="calc_platform" value="html">
               <span class="calc-option-body"><span class="calc-option-title">HTML / кастомный сайт</span><span class="calc-option-note">Индивидуальная вёрстка и код: полный контроль над сайтом; статичный каталог без оплаты можно, магазин и онлайн-школа — нет</span></span>
+            </label>
+            <label class="calc-option calc-option-wide">
+              <input type="radio" name="calc_platform" value="existing">
+              <span class="calc-option-body"><span class="calc-option-title">Сайт уже есть / не знаю площадку</span><span class="calc-option-note">Если сайт на другой CMS или не знаете, на чём он сделан — посмотрим, что можно сделать, и уточним цены на услуги после осмотра</span></span>
             </label>
           </div>
         </div>
@@ -291,12 +295,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     semantics: { tilda: 3000, html: 3000 },
     articles: { tilda: 2000, html: 2000 },
     prototype: { tilda: 6000, html: 6000 },
-    webmaster: { tilda: 0, html: 2000 },
+    webmaster: { tilda: 0, html: 2000, existing: 2000 },
     metrika: { tilda: 2000, html: 2000 },
     pixels: { tilda: 2000, html: 2000 },
-    hosting: { tilda: 1500, html: 2000 },
-    payment: { tilda: 1500, html: 0 },
-    delivery: { tilda: 1500, html: 0 },
+    hosting: { tilda: 1500, html: 2000, existing: 2000 },
+    payment: { tilda: 1500, html: 0, existing: 0 },
+    delivery: { tilda: 1500, html: 0, existing: 0 },
     animBasePage: { tilda: 500, html: 500 },
     animComplexBlock: { tilda: 3000, html: 3000 }
   };
@@ -310,7 +314,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     'calc-articles': 'articles', 'calc-anim-base-pages': 'animBasePage', 'calc-anim-complex-blocks': 'animComplexBlock'
   };
   function rub(n){ return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
-  function priceOf(key, platform){ var p = PRICES[key]; return typeof p === 'number' ? p : (p[platform] || p.tilda); }
+  function priceOf(key, platform){ var p = PRICES[key]; return typeof p === 'number' ? p : (p[platform] !== undefined ? p[platform] : p.tilda); }
   function num(name, max){ var el = form.elements[name]; if (!el) return 0; var v = parseInt(el.value, 10); return isNaN(v) ? 0 : Math.min(max, Math.max(0, v)); }
   function platform(){ var r = form.querySelector('input[name="calc_platform"]:checked'); return r ? r.value : 'tilda'; }
   function saveCompositionFields(){
@@ -380,7 +384,9 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       rows.push(['Простые правки: телефон, текст, контакты', 'от 500 ₽']);
       rows.push(['Итого основа «' + title + '»', priceText, true]);
       field('extra_blocks', 'Создать новый блок', '+1 500 ₽ / шт.', 50, 'calc-refine-blocks');
-      note = 'Простые правки — от 500 ₽. Новый блок — 1 500 ₽. Дополнительно в шагах 2–4 можно выбрать Метрику, Вебмастер и Google Search Console, тексты, SEO, помощь с доменом и анимацию — цены зависят от площадки.';
+      note = plat === 'existing'
+        ? 'Сайт уже есть — посмотрим его и уточним объём работ. Простые правки — от 500 ₽, новый блок — 1 500 ₽. Метрика, Вебмастер и Google Search Console, тексты, SEO, помощь с доменом и анимация выбираются в следующих шагах.'
+        : 'Простые правки — от 500 ₽. Новый блок — 1 500 ₽. Дополнительно в шагах 2–4 можно выбрать Метрику, Вебмастер и Google Search Console, тексты, SEO, помощь с доменом и анимацию — цены зависят от площадки.';
     } else if (base.value === 'copy') {
       rows.push(['Копия сайта, на который у вас есть права', priceText]);
       note = 'Срок и объём согласуем после просмотра исходного сайта.';
@@ -404,12 +410,13 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   }
   function updateLabels(platform){
     var isHtml = platform === 'html';
+    var isExisting = platform === 'existing';
     var bases = form.querySelectorAll('input[name="calc_base"]');
     for (var i = 0; i < bases.length; i++) {
       var b = bases[i];
       var isOnlyTilda = b.dataset.platforms === 'tilda';
       var label = b.closest('.calc-option');
-      if (label) label.hidden = (isHtml && isOnlyTilda);
+      if (label) label.hidden = (isHtml && isOnlyTilda) || (isExisting && b.value !== 'refine');
       var price = parseInt(isHtml && b.dataset.priceHtml ? b.dataset.priceHtml : b.dataset.price, 10) || 0;
       var pEl = label ? label.querySelector('.calc-option-price') : null;
       if (pEl && price) pEl.textContent = (b.hasAttribute('data-prefix') ? b.dataset.prefix : 'от ') + rub(price);
@@ -417,11 +424,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var onlyTilda = form.querySelectorAll('[data-only-tilda]');
     for (var j = 0; j < onlyTilda.length; j++) {
       var box = onlyTilda[j];
-      box.hidden = isHtml;
+      var hideTilda = platform !== 'tilda';
+      box.hidden = hideTilda;
       var inp = box.querySelector('input');
       if (inp) {
-        inp.disabled = isHtml;
-        if (isHtml) {
+        inp.disabled = hideTilda;
+        if (hideTilda) {
           if (inp.type === 'checkbox') inp.checked = false;
           else inp.value = '0';
         }
@@ -446,6 +454,9 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       if (isHtml) {
         hostTitle.textContent = 'Помощь с доменом и хостингом';
         hostDesc.textContent = 'нужен доступ к регистратору/хостингу: ждём делегирование домена и выпуск SSL-сертификата, настраиваю публикацию';
+      } else if (isExisting) {
+        hostTitle.textContent = 'Помощь с доменом и хостингом';
+        hostDesc.textContent = 'уточним после осмотра площадки: нужен доступ к регистратору/хостингу, ждём делегирование домена и выпуск SSL-сертификата, настраиваю публикацию';
       } else {
         hostTitle.textContent = 'Помощь с доменом';
         hostDesc.textContent = 'на Tilda хостинг уже включён; нужен доступ к регистратору, ждём делегирование домена и выпуск SSL-сертификата, настраиваю публикацию';
@@ -474,6 +485,9 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       var catalog = form.querySelector('input[name="calc_base"][value="catalog"]');
       var fallback = catalog || form.querySelector('input[name="calc_base"][value="landing"]');
       if (fallback) { fallback.checked = true; base = fallback; }
+    } else if (plat === 'existing' && base.value !== 'refine') {
+      var refineBase = form.querySelector('input[name="calc_base"][value="refine"]');
+      if (refineBase) { refineBase.checked = true; base = refineBase; }
     }
     var compKey = plat + ':' + base.value;
     if (compositionEl && compKey !== lastCompositionKey) {
@@ -551,7 +565,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     for (var k = 0; k < keys.length; k++) {
       var cb = form.elements[keys[k]];
       if (!cb || !cb.checked || cb.disabled) continue;
-      var labels = { need_semantics: 'Семантическое ядро', need_seo: 'Базовое SEO', need_prototype: 'Тексты для прототипа (HTML)', need_webmaster: 'Яндекс.Вебмастер и Google Search Console', need_metrika: 'Яндекс Метрика и цели', need_pixels: 'Пиксели VK и Meta', need_hosting: plat === 'html' ? 'Помощь с доменом и хостингом' : 'Помощь с доменом', need_payment: 'Подключение онлайн-оплаты', need_delivery: 'Модуль доставки' };
+      var labels = { need_semantics: 'Семантическое ядро', need_seo: 'Базовое SEO', need_prototype: 'Тексты для прототипа (HTML)', need_webmaster: 'Яндекс.Вебмастер и Google Search Console', need_metrika: 'Яндекс Метрика и цели', need_pixels: 'Пиксели VK и Meta', need_hosting: plat === 'tilda' ? 'Помощь с доменом' : 'Помощь с доменом и хостингом', need_payment: 'Подключение онлайн-оплаты', need_delivery: 'Модуль доставки' };
       items.push({ label: labels[keys[k]], amount: priceOf(CHECKBOX_KEYS[keys[k]], plat) });
     }
     var subtotal = items.reduce(function(s, x){ return s + x.amount; }, 0);
@@ -564,7 +578,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     breakdownEl.innerHTML = items.map(function(x){
       return '<li><span>' + x.label + '</span><strong>' + rub(x.amount) + '</strong></li>';
     }).join('');
-    var lines = ['Расчёт стоимости сайта (ориентир)', 'Площадка: ' + (plat === 'html' ? 'HTML / кастомный сайт' : 'Tilda')];
+    var lines = ['Расчёт стоимости сайта (ориентир)', 'Площадка: ' + (plat === 'html' ? 'HTML / кастомный сайт' : plat === 'existing' ? 'Сайт уже есть / не знаю площадку' : 'Tilda')];
     items.forEach(function(x){ lines.push(x.label + ' — ' + rub(x.amount)); });
     lines.push('ИТОГО: ' + rub(total));
     lines.push('Оплата: 100% предоплата. Итоговая стоимость — после брифа и согласования объёма.');
