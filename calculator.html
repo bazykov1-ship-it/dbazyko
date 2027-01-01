@@ -115,7 +115,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         <div class="calc-block">
           <div class="calc-step">Площадка</div>
           <h2>Где делаем сайт</h2>
-          <p class="calc-help">На Tilda сайт можно собрать быстрее и дешевле, а вы сможете сами редактировать контент и управлять сайтом без программиста. HTML — индивидуальная вёрстка и код: дороже. Каталог без оплаты можно сделать статичным на любой площадке, а интернет-магазин с оплатой — только на Tilda.</p>
+          <p class="calc-help">На Tilda сайт можно собрать быстрее и дешевле, а вы сможете сами редактировать контент и управлять сайтом без программиста. HTML — индивидуальная вёрстка и код: дороже. Каталог без оплаты можно сделать статичным на любой площадке; интернет-магазин и онлайн-школа — только на Tilda.</p>
           <div class="calc-options" role="radiogroup" aria-label="Площадка">
             <label class="calc-option">
               <input type="radio" name="calc_platform" value="tilda" checked>
@@ -123,7 +123,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
             </label>
             <label class="calc-option">
               <input type="radio" name="calc_platform" value="html">
-              <span class="calc-option-body"><span class="calc-option-title">HTML / кастомный сайт</span><span class="calc-option-note">Индивидуальная вёрстка и код: дороже; каталог без оплаты можно, интернет-магазин — нет</span></span>
+              <span class="calc-option-body"><span class="calc-option-title">HTML / кастомный сайт</span><span class="calc-option-note">Индивидуальная вёрстка и код: дороже; каталог без оплаты можно, магазин и онлайн-школа — нет</span></span>
             </label>
           </div>
         </div>
@@ -148,6 +148,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
             <label class="calc-option">
               <input type="radio" name="calc_base" value="shop" data-price="45000" data-platforms="tilda" data-title="Интернет-магазин" data-includes="структура каталога, витрина, карточки товаров, корзина и оформление заказа, общие шапка и подвал; онлайн-оплата и доставка — отдельно. Магазины делаю только на Tilda.">
               <span class="calc-option-body"><span class="calc-option-title">Интернет-магазин</span><span class="calc-option-note">витрина, карточки, корзина и оформление заказа; только на Tilda</span><span class="calc-option-price">от 45 000 ₽</span></span>
+            </label>
+            <label class="calc-option">
+              <input type="radio" name="calc_base" value="school" data-price="45000" data-platforms="tilda" data-title="Онлайн-школа" data-includes="шапка и подвал с кнопкой «Личный кабинет», 5 страниц: главная, каталог курсов, страница курса, о школе, контакты и документы; подключение и базовая настройка Личного кабинета и курсов Tilda. Лекции, тесты и домашние задания создаются внутри кабинета. Онлайн-оплата — отдельно. Онлайн-школа делается только на Tilda.">
+              <span class="calc-option-body"><span class="calc-option-title">Онлайн-школа</span><span class="calc-option-note">5 страниц + личный кабинет и курсы Tilda; лекции внутри кабинета; только на Tilda</span><span class="calc-option-price">от 45 000 ₽</span></span>
             </label>
             <label class="calc-option">
               <input type="radio" name="calc_base" value="refine" data-price="4000" data-title="Доработка существующего сайта" data-includes="правки и доработка по объёму задачи; точный объём согласуем после просмотра сайта">
@@ -184,14 +188,14 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         <div class="calc-block">
           <div class="calc-step">Шаг 3</div>
           <h2>Поиск, аналитика, запуск и оплата</h2>
-          <p class="calc-help">На Tilda Яндекс.Вебмастер, Google Search Console и Вордстат подключаются в один клик: нужно, чтобы вы сами авторизовались, — покажу куда. В HTML кабинеты подключаются вручную. Онлайн-оплата и доставка — только для интернет-магазина на Tilda; каталог без оплаты можно сделать статичным на Tilda или HTML.</p>
+          <p class="calc-help">На Tilda Яндекс.Вебмастер, Google Search Console и Вордстат подключаются в один клик: нужно, чтобы вы сами авторизовались, — покажу куда. В HTML кабинеты подключаются вручную. Онлайн-оплата — для интернет-магазина и онлайн-школы на Tilda; доставка — только для магазина. Каталог без оплаты можно сделать статичным на Tilda или HTML.</p>
           <div class="calc-checks">
             <label class="calc-check"><input type="checkbox" name="need_webmaster"><span><b>Яндекс.Вебмастер, Google Search Console и Вордстат</b> — на Tilda в один клик: авторизуйтесь сами, покажу куда; в HTML — ручная настройка <em>0 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_metrika"><span><b>Яндекс Метрика и цели</b> — установка счётчика и целей на заявку <em>+2 000 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_pixels"><span><b>Пиксели VK и Meta</b> — установка и проверка событий <em>+2 000 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_hosting"><span><b id="calcHostTitle">Помощь с доменом и хостингом</b> — <span id="calcHostDesc">нужен доступ к регистратору/хостингу: ждём делегирование домена и выпуск SSL-сертификата, настраиваю публикацию</span> <em>+2 000 ₽</em></span></label>
-            <label class="calc-check" data-only-tilda data-shop-only><input type="checkbox" name="need_payment"><span><b>Подключение онлайн-оплаты</b> — на Tilda: настройка платёжной системы и проверка оплаты <em>+1 500 ₽</em></span></label>
-            <label class="calc-check" data-only-tilda data-shop-only><input type="checkbox" name="need_delivery"><span><b>Модуль доставки</b> — на Tilda: настройка способов, зон и стоимости доставки <em>+1 500 ₽</em></span></label>
+            <label class="calc-check" data-only-tilda data-sale-only><input type="checkbox" name="need_payment"><span><b>Подключение онлайн-оплаты</b> — на Tilda: настройка платёжной системы и проверка оплаты для магазина или школы <em>+1 500 ₽</em></span></label>
+            <label class="calc-check" data-only-tilda data-shop-only><input type="checkbox" name="need_delivery"><span><b>Модуль доставки</b> — на Tilda: настройка способов, зон и стоимости доставки для интернет-магазина <em>+1 500 ₽</em></span></label>
           </div>
         </div>
 
@@ -241,7 +245,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         </div>
       </form>
 
-      <p class="note">Калькулятор даёт ориентир, а не окончательную смету. Сложные функции, нестандартный дизайн, интеграции, большой объём контента и текстов оцениваются отдельно после брифа. Домен, хостинг, платные подписки и сторонние сервисы оплачиваются отдельно; помощь с их настройкой входит в расчёт только если отмечена галочкой. Каталог без оплаты можно сделать статичным — на Tilda или HTML. Интернет-магазин с оплатой — только на Tilda; в HTML-режиме магазин, товары, оплата и доставка недоступны.</p>
+      <p class="note">Калькулятор даёт ориентир, а не окончательную смету. Сложные функции, нестандартный дизайн, интеграции, большой объём контента и текстов оцениваются отдельно после брифа. Домен, хостинг, платные подписки и сторонние сервисы оплачиваются отдельно; помощь с их настройкой входит в расчёт только если отмечена галочкой. Каталог без оплаты можно сделать статичным — на Tilda или HTML. Интернет-магазин и онлайн-школа с личным кабинетом — только на Tilda; в HTML-режиме магазин, онлайн-школа, оплата и доставка недоступны.</p>
       <p class="small"><a href="sites.html">← Создание сайтов под ключ</a> · <a href="skolko-stoit-sait.html">Сколько стоит сайт под ключ</a> · <a href="brief.html">Заполнить бриф</a></p>
     </div>
   </section>
@@ -343,6 +347,14 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       field('typical_pages', 'Типовые страницы с заменой текста', '+1 500 ₽ / шт.', 50, 'calc-typical-pages');
       field('products', 'Добавить товаров в каталог', '+300 ₽ / шт.', 500, 'calc-products');
       note = 'Интернет-магазин делаем только на Tilda. Онлайн-оплата и доставка подключаются отдельно в шаге 3; товары в каталог — 300 ₽/шт.';
+    } else if (base.value === 'school') {
+      rows.push(['Шапка и подвал с кнопкой «Личный кабинет»', 'включено в базу']);
+      rows.push(['5 страниц: главная, каталог курсов, страница курса, о школе, контакты и документы', 'включено в базу']);
+      rows.push(['Личный кабинет и курсы Tilda: подключение и базовая настройка', 'включено в базу']);
+      rows.push(['Итого основа «' + title + '»', priceText, true]);
+      field('extra_blocks', 'Новые уникальные блоки', '+1 500 ₽ / шт.', 50, 'calc-blocks');
+      field('typical_pages', 'Дополнительные внутренние страницы (типовые)', '+1 500 ₽ / шт.', 50, 'calc-typical-pages');
+      note = 'Онлайн-школа делается только на Tilda. Лекции, тесты и домашние задания создаются внутри Личного кабинета и отдельных страниц сайта не требуют; отдельные страницы уроков с дизайном считаются как типовые или уникальные. Онлайн-оплата подключается отдельно в шаге 3.';
     } else if (base.value === 'markup') {
       rows.push(['Вёрстка по вашему макету', priceText]);
       field('extra_blocks', 'Дополнительные блоки сверх макета', '+1 500 ₽ / шт.', 50, 'calc-blocks');
@@ -465,6 +477,17 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       if (sinp) {
         sinp.disabled = !showShopOnly;
         if (!showShopOnly && sinp.type === 'checkbox') sinp.checked = false;
+      }
+    }
+    var saleOnly = form.querySelectorAll('[data-sale-only]');
+    var showSaleOnly = plat === 'tilda' && (base.value === 'shop' || base.value === 'school');
+    for (var sl = 0; sl < saleOnly.length; sl++) {
+      var slbox = saleOnly[sl];
+      slbox.hidden = !showSaleOnly;
+      var slinp = slbox.querySelector('input');
+      if (slinp) {
+        slinp.disabled = !showSaleOnly;
+        if (!showSaleOnly && slinp.type === 'checkbox') slinp.checked = false;
       }
     }
     var includesBasicAnim = base.value === 'card';
