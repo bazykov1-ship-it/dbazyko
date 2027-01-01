@@ -291,6 +291,10 @@ ul,ol{margin:0;padding:0}
 .article-collage--prompts .article-collage-cap{margin-top:24px}
 .article-collage-cap{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .article-collage-cap a{color:var(--accent-deep)}
+.article-links{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;max-width:920px}
+.article-links li{border-top:1px solid var(--line);padding:12px 0}
+.article-links a{font-family:var(--font-display);font-size:18px;line-height:1.3;color:var(--ink);text-decoration:none}
+.article-links a:hover{color:var(--accent-deep);text-decoration:underline}
 .works-collage{display:grid;gap:12px;min-width:0}
 .works-collage-main{margin:0;position:relative;isolation:isolate}
 .works-collage-main::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--accent);z-index:-1}
@@ -329,7 +333,7 @@ ul,ol{margin:0;padding:0}
 
 /* ---------- карточки «Что делаю» / «Что вы сможете» ---------- */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:8px}
-.card{padding:20px 0 22px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);transition:border-top-color .2s var(--ease)}
+.card{padding:20px 0 22px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);transition:border-top-color .2s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
 .card:hover{border-top-color:var(--accent)}
 .card h3{font-family:var(--font-display);font-weight:600;font-size:21px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em;transition:color .2s var(--ease)}
 .card:hover h3{color:var(--accent-deep)}
@@ -345,9 +349,14 @@ ul,ol{margin:0;padding:0}
 
 /* ---------- работы ---------- */
 .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:8px}
-.work{display:flex;flex-direction:column;align-items:flex-start}
-.work-shot{width:100%;aspect-ratio:800/560;object-fit:cover;border:1px solid var(--line-strong);border-radius:var(--radius);margin-bottom:18px;background:var(--paper-2);transition:border-color .2s var(--ease)}
+.work{display:flex;flex-direction:column;align-items:flex-start;transition:transform .25s var(--ease)}
+.work-shot{width:100%;aspect-ratio:800/560;object-fit:cover;border:1px solid var(--line-strong);border-radius:var(--radius);margin-bottom:18px;background:var(--paper-2);transition:border-color .2s var(--ease),transform .35s var(--ease)}
 .work:hover .work-shot{border-color:var(--accent)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 26px -22px rgba(15,18,22,.5)}
+  .work:hover{transform:translateY(-4px)}
+  .work:hover .work-shot{transform:scale(1.015)}
+}
 .work h3{font-family:var(--font-display);font-weight:600;font-size:23px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em;transition:color .2s var(--ease)}
 .work:hover h3{color:var(--accent-deep)}
 .work p{margin:0 0 16px;color:var(--ink-2);font-size:16px;line-height:1.5}
@@ -427,6 +436,19 @@ ul,ol{margin:0;padding:0}
 .prog-items ol{margin:0;padding-left:24px;columns:2;column-gap:48px}
 .prog-items li{break-inside:avoid;padding:4px 0;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
 .prog-items li a{color:var(--accent-deep)}
+.prog-timeline{padding:12px 0 24px}
+.prog-timeline ol{list-style:none;padding:0;margin:0;columns:1;position:relative}
+.prog-timeline ol::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:2px;background:var(--line-strong)}
+.prog-timeline li{position:relative;min-height:32px;padding:8px 0 8px 46px;font-size:16px;line-height:1.45}
+.prog-timeline li::before{content:"";position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;border:1px solid var(--accent);background:var(--paper-2);box-shadow:0 0 0 4px var(--bg)}
+.prog-timeline li::after{content:"";position:absolute;left:8px;top:15px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg) scale(1);transform-origin:center}
+.prog-timeline li a{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  details[open] .prog-timeline li{animation:tlItem .35s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+  details[open] .prog-timeline li::after{animation:checkIn .28s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms + 160ms)}
+  @keyframes tlItem{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes checkIn{from{transform:rotate(-45deg) scale(0)}to{transform:rotate(-45deg) scale(1)}}
+}
 .prog-tag-inline{display:inline-block;margin-left:6px;padding:1px 7px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent-deep);vertical-align:1px;white-space:nowrap}
 
 /* ---------- тёмный блок «ИИ. Начало» ---------- */
@@ -482,13 +504,19 @@ ul,ol{margin:0;padding:0}
 }
 
 /* ---------- отзывы заказчиков на Kwork ---------- */
-.kwork-reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:8px 0 22px}
-.kwork-review{margin:0;display:flex;flex-direction:column;gap:10px;padding:22px 26px 18px;background:var(--paper-2);border:1px solid var(--line-strong);border-radius:var(--radius);transition:border-color .2s var(--ease)}
+.kwork-slider{margin:8px 0 22px;min-width:0}
+.kwork-reviews{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+.kwork-reviews::-webkit-scrollbar{display:none}
+.kwork-review{flex:0 0 calc((100% - 20px)/2);min-width:0;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:10px;padding:22px 26px 18px;background:var(--paper-2);border:1px solid var(--line-strong);border-radius:var(--radius);transition:border-color .2s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
 .kwork-review:hover{border-color:var(--accent)}
 .kwork-review .review-mark{padding:0;font-size:44px;line-height:.5}
 .kwork-review blockquote{margin:0;font-family:var(--font-display);font-weight:400;font-size:17px;line-height:1.5;color:var(--ink);text-wrap:pretty;overflow-wrap:anywhere}
 .kwork-review figcaption{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:14px;line-height:1.4;color:var(--muted)}
 .kwork-review .kr-author{font-weight:600;font-size:15px;color:var(--ink)}
+.kwork-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.kwork-arrow{width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;color:var(--ink);font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:border-color .2s var(--ease),color .2s var(--ease),background-color .2s var(--ease)}
+.kwork-arrow:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:var(--paper-2)}
+.kwork-arrow:disabled{opacity:.35;cursor:default}
 
 /* ---------- «Формат» ---------- */
 .learn{list-style:none;margin:8px 0 16px;padding:0;max-width:880px;border-top:1px solid var(--line-strong)}
@@ -537,8 +565,14 @@ ul,ol{margin:0;padding:0}
 .brief-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--muted);font-weight:500;margin-bottom:10px}
 .brief-top b{color:var(--ink);font-weight:600}
 .bar{height:6px;background:#d2dcf7;overflow:hidden;margin-bottom:24px;border-radius:2px}
-.bar i{display:block;height:100%;width:12.5%;background:var(--accent);border-radius:2px;transition:width .25s var(--ease)}
+.bar i{display:block;height:100%;width:12.5%;background:var(--accent);border-radius:2px;transition:width .35s var(--ease)}
 .step{border:0;margin:0;padding:0;min-width:0}
+@media (prefers-reduced-motion:no-preference){
+  .step:not([hidden]){animation:stepIn .32s var(--ease)}
+  .step[data-dir="back"]:not([hidden]){animation-name:stepBack}
+  @keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  @keyframes stepBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+}
 .step legend{font-family:var(--font-display);font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.015em;padding:0;margin:0 0 22px}
 .field{margin:0 0 20px}
 .field > label,.field .q{display:block;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--ink);margin:0 0 8px}
@@ -729,7 +763,7 @@ ul,ol{margin:0;padding:0}
 @media (max-width:760px){
   .works{grid-template-columns:minmax(0,1fr);gap:32px}
   .reviews{grid-template-columns:minmax(0,1fr)}
-  .kwork-reviews{grid-template-columns:minmax(0,1fr)}
+  .kwork-review{flex-basis:86%}
   .social-grid{grid-template-columns:minmax(0,1fr);gap:0}
   .band-list{grid-template-columns:minmax(0,1fr);gap:10px}
   .section{padding:52px 0}
@@ -753,6 +787,7 @@ ul,ol{margin:0;padding:0}
   .hero-photo::after{font-size:36px;left:-8px;bottom:-10px}
   .hero-photo::before,.page-photo::before{inset:10px -10px -10px 10px}
   .article-collage{margin:22px auto 20px}
+  .article-links{grid-template-columns:minmax(0,1fr);gap:6px}
   .works-collage,.works-collage-row{gap:10px}
   .prompt-collage{gap:8px;grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}
   .prompt-side{display:contents}

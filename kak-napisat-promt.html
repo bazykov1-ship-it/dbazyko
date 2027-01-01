@@ -73,7 +73,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://bazykov1-ship-it.github.io/dbazyko/kak-napisat-promt.html#article","headline":"Как написать промт для нейросети","name":"Как написать промт для нейросети: 13 вопросов и секретные слова","description":"Разбор из бесплатного эфира: 13 вопросов, из которых складывается промт для нейросети, «секретные слова» про свет, композицию и текстуры, пример и чек-лист.","url":"https://bazykov1-ship-it.github.io/dbazyko/kak-napisat-promt.html","mainEntityOfPage":"https://bazykov1-ship-it.github.io/dbazyko/kak-napisat-promt.html","inLanguage":"ru-RU","image":["https://bazykov1-ship-it.github.io/dbazyko/og-cover.jpg"],"datePublished":"2026-12-31","dateModified":"2027-01-01","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"publisher":{"@id":"https://bazykov1-ship-it.github.io/dbazyko/#person"},"isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/kak-napisat-promt.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Как написать промт для нейросети","item":"https://bazykov1-ship-it.github.io/dbazyko/kak-napisat-promt.html"}]},{"@type":"FAQPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/kak-napisat-promt.html#faq","mainEntity":[{"@type":"Question","name":"Сколько слов нужно в промте?","acceptedAnswer":{"@type":"Answer","text":"Обычно хватает 20–60 слов. Главное — конкретика: объект, свет, стиль и формат."}},{"@type":"Question","name":"Можно писать промты на русском?","acceptedAnswer":{"@type":"Answer","text":"Да, современные нейросети понимают русский. Но отдельные термины вроде «golden hour» или «close-up» могут звучать привычнее для модели."}},{"@type":"Question","name":"Почему результат не совпадает с задумкой?","acceptedAnswer":{"@type":"Answer","text":"Чаще всего в промте не хватает деталей или в нём есть противоречия. Проверьте описание по чек-листу и попробуйте поменять один параметр за раз."}}]}]}</script>
 
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="assets/site.css?v=5db23782">
+<link rel="stylesheet" href="assets/site.css?v=20caf87f">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -254,7 +254,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="https://dbazyko.payform.ru/rest/school/getPublicOffer?offerId=81577" target="_blank" rel="nofollow noopener">Публичная оферта</a></span>
+    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="offer.html">Публичная оферта</a> · <a href="https://dbazyko.payform.ru/rest/school/getPublicOffer?offerId=81577" target="_blank" rel="nofollow noopener">Оферта на оплату курса</a></span>
     <span>*Instagram принадлежит Meta, деятельность которой признана экстремистской и запрещена в РФ.</span>
   </div>
 </footer>
@@ -343,8 +343,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   function goStep(n, doScroll){
     if (n < 1) n = 1;
     if (n > TOTAL) n = TOTAL;
+    var dir = n >= step ? 'fwd' : 'back';
     step = n;
     for (var i = 0; i < steps.length; i++) steps[i].hidden = (i + 1) !== n;
+    if (steps[n - 1]) steps[n - 1].setAttribute('data-dir', dir);
     if (stepNowEl) stepNowEl.textContent = String(n);
     var lg = steps[n - 1].querySelector('legend');
     if (stepNameEl) stepNameEl.textContent = lg ? lg.textContent : '';
@@ -942,6 +944,39 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   window.addEventListener('resize', sync);
   window.addEventListener('load', sync);
   sync();
+})();
+</script>
+<script>
+(function(){
+  var slider = document.querySelector('[data-kwork-slider]');
+  if (!slider) return;
+  var track = slider.querySelector('.kwork-reviews');
+  var prev = slider.querySelector('[data-kwork-prev]');
+  var next = slider.querySelector('[data-kwork-next]');
+  if (!track || !prev || !next) return;
+  function maxScroll(){ return Math.max(0, track.scrollWidth - track.clientWidth); }
+  function update(){
+    prev.disabled = track.scrollLeft < 6;
+    next.disabled = track.scrollLeft > maxScroll() - 6;
+  }
+  function step(){
+    var card = track.querySelector('.kwork-review');
+    if (!card) return 340;
+    var cs = window.getComputedStyle(track);
+    var gap = parseFloat(cs.columnGap || cs.gap || '20') || 20;
+    return card.getBoundingClientRect().width + gap;
+  }
+  prev.addEventListener('click', function(){ track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function(){ track.scrollBy({ left: step(), behavior: 'smooth' }); });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+(function(){
+  var items = [].slice.call(document.querySelectorAll('.prog-timeline li'));
+  for (var i = 0; i < items.length; i++) items[i].style.setProperty('--i', i);
 })();
 </script>
 
