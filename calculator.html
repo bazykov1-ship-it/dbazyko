@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=cb8ce760">
+<link rel="stylesheet" href="assets/site.css?v=67c3a29a">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -229,18 +229,33 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         <div class="calc-block">
           <div class="calc-step">Шаг 4</div>
           <h2>Анимация и сроки</h2>
-          <p class="calc-help">Базовая анимация — +500 ₽ за каждую страницу, кроме страниц каталога на Tilda. В пакете «Сайт-визитка» базовая анимация уже входит. Сложная анимация — +3 000 ₽ за блок.</p>
+          <p class="calc-help">Базовая анимация — +500 ₽ за каждую страницу, кроме страниц каталога на Tilda. В пакете «Сайт-визитка» базовая анимация уже входит. Анимация отдельного блока зависит от сложности — лёгкая, средняя или сложная.</p>
           <div class="calc-two">
             <div class="calc-field">
               <label for="calc-anim-base-pages">Страниц с базовой анимацией <span class="calc-price-hint">+500 ₽ / стр.</span></label>
               <input id="calc-anim-base-pages" name="anim_base_pages" type="number" min="0" max="30" step="1" value="0" inputmode="numeric">
+            </div>
+          </div>
+          <p class="calc-help calc-help-tight">Страницы каталога на Tilda в количество страниц с базовой анимацией не включайте.</p>
+          <ul class="calc-anim-levels">
+            <li><b>Лёгкая — +1 000 ₽ / блок.</b> Плавное появление блока и его элементов при прокрутке: fade, сдвиг, лёгкое увеличение.</li>
+            <li><b>Средняя — +2 000 ₽ / блок.</b> Поэтапное появление элементов с задержкой, счётчики, hover-эффекты, лёгкий параллакс фона.</li>
+            <li><b>Сложная — +3 000 ₽ / блок.</b> Сценарий по скроллу с закреплением блока, анимированная графика или SVG, 3D-повороты и нестандартные переходы.</li>
+          </ul>
+          <div class="calc-three">
+            <div class="calc-field">
+              <label for="calc-anim-light-blocks">Блоков с лёгкой анимацией <span class="calc-price-hint">+1 000 ₽ / блок</span></label>
+              <input id="calc-anim-light-blocks" name="anim_light_blocks" type="number" min="0" max="50" step="1" value="0" inputmode="numeric">
+            </div>
+            <div class="calc-field">
+              <label for="calc-anim-medium-blocks">Блоков со средней анимацией <span class="calc-price-hint">+2 000 ₽ / блок</span></label>
+              <input id="calc-anim-medium-blocks" name="anim_medium_blocks" type="number" min="0" max="50" step="1" value="0" inputmode="numeric">
             </div>
             <div class="calc-field">
               <label for="calc-anim-complex-blocks">Блоков со сложной анимацией <span class="calc-price-hint">+3 000 ₽ / блок</span></label>
               <input id="calc-anim-complex-blocks" name="anim_complex_blocks" type="number" min="0" max="50" step="1" value="0" inputmode="numeric">
             </div>
           </div>
-          <p class="calc-help calc-help-tight">Страницы каталога на Tilda в количество страниц с базовой анимацией не включайте.</p>
           <div class="calc-checks">
             <label class="calc-check"><input type="checkbox" name="need_urgent"><span><b>Срочно</b> — работа в приоритете <em>+30% к стоимости работ</em></span></label>
           </div>
@@ -315,6 +330,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     payment: { tilda: 1500, html: 0, existing: 0 },
     delivery: { tilda: 1500, html: 0, existing: 0 },
     animBasePage: { tilda: 500, html: 500 },
+    animLightBlock: { tilda: 1000, html: 1000 },
+    animMediumBlock: { tilda: 2000, html: 2000 },
     animComplexBlock: { tilda: 3000, html: 3000 }
   };
   var CHECKBOX_KEYS = {
@@ -324,7 +341,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   };
   var HINT_KEYS = {
     'calc-blocks': 'block', 'calc-typical-pages': 'typicalPage', 'calc-products': 'product',
-    'calc-articles': 'articles', 'calc-anim-base-pages': 'animBasePage', 'calc-anim-complex-blocks': 'animComplexBlock'
+    'calc-articles': 'articles', 'calc-anim-base-pages': 'animBasePage', 'calc-anim-light-blocks': 'animLightBlock', 'calc-anim-medium-blocks': 'animMediumBlock', 'calc-anim-complex-blocks': 'animComplexBlock'
   };
   function rub(n){ return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
   function priceOf(key, platform){ var p = PRICES[key]; return typeof p === 'number' ? p : (p[platform] !== undefined ? p[platform] : p.tilda); }
@@ -624,6 +641,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var products = num('products', 500);
     var articles = num('articles', 100);
     var animBasePages = num('anim_base_pages', 30);
+    var animLightBlocks = num('anim_light_blocks', 50);
+    var animMediumBlocks = num('anim_medium_blocks', 50);
     var animComplexBlocks = num('anim_complex_blocks', 50);
     var blockPrice = priceOf(base.value === 'markup' ? 'markupBlock' : base.value === 'copy' ? 'copyBlock' : 'block', plat);
     if (base.value === 'refine') {
@@ -639,7 +658,9 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     if (products) items.push({ label: 'Товары в каталог: ' + products + ' × ' + rub(priceOf('product', plat)), amount: products * priceOf('product', plat) });
     if (articles) items.push({ label: 'Лонгриды и SEO-статьи: ' + articles + ' × ' + rub(priceOf('articles', plat)), amount: articles * priceOf('articles', plat) });
     if (animBasePages) items.push({ label: 'Базовая анимация: ' + animBasePages + ' × ' + rub(priceOf('animBasePage', plat)), amount: animBasePages * priceOf('animBasePage', plat) });
-    if (animComplexBlocks) items.push({ label: 'Сложная анимация: ' + animComplexBlocks + ' × ' + rub(priceOf('animComplexBlock', plat)), amount: animComplexBlocks * priceOf('animComplexBlock', plat) });
+    if (animLightBlocks) items.push({ label: 'Лёгкая анимация блока: ' + animLightBlocks + ' × ' + rub(priceOf('animLightBlock', plat)), amount: animLightBlocks * priceOf('animLightBlock', plat) });
+    if (animMediumBlocks) items.push({ label: 'Средняя анимация блока: ' + animMediumBlocks + ' × ' + rub(priceOf('animMediumBlock', plat)), amount: animMediumBlocks * priceOf('animMediumBlock', plat) });
+    if (animComplexBlocks) items.push({ label: 'Сложная анимация блока: ' + animComplexBlocks + ' × ' + rub(priceOf('animComplexBlock', plat)), amount: animComplexBlocks * priceOf('animComplexBlock', plat) });
     var keys = Object.keys(CHECKBOX_KEYS);
     for (var k = 0; k < keys.length; k++) {
       var cb = form.elements[keys[k]];
