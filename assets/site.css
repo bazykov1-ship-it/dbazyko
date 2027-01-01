@@ -753,6 +753,18 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   opacity:var(--plate-sheen,.55);
   will-change:background-position,opacity,transform;
 }
+.plate-flare{
+  position:absolute;left:50%;top:50%;width:118%;height:118%;border-radius:50%;
+  pointer-events:none;opacity:0;mix-blend-mode:screen;
+  transform:translate(-50%,-50%) scale(.84);
+  background:
+    radial-gradient(ellipse 25% 31% at 50% 50%,rgba(255,255,255,.82) 0%,rgba(var(--plate-core,190,215,255),.5) 28%,rgba(var(--plate-core,190,215,255),.14) 50%,rgba(var(--plate-core,190,215,255),0) 72%),
+    radial-gradient(ellipse 60% 8% at 50% 50%,rgba(var(--plate-core,190,215,255),.4) 0%,rgba(var(--plate-core,190,215,255),0) 72%),
+    radial-gradient(ellipse 6% 48% at 50% 50%,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 70%);
+  background-repeat:no-repeat;
+  filter:blur(12px);
+  will-change:transform,opacity,filter;
+}
 .plate-orb{
   position:absolute;left:var(--orb-left,20%);bottom:-22%;
   width:var(--orb-w,40px);height:var(--orb-w,40px);border-radius:50%;
@@ -783,6 +795,7 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   --plate-core:255,170,86;
   --orb-a:126,170,255;--orb-b:255,150,90;--orb-c:188,132,255;
   --plate-anim:platePlasmaA;--plate-dur:15s;--plate-sheen-dur:17s;--plate-heat-dur:7s;--orb-motion:plateOrbRiseA;
+  --flare-dur:23s;--flare-delay:-4s;
 }
 .plate-liquid--sites{
   --plate-bg:
@@ -797,6 +810,7 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   --plate-core:90,215,255;
   --orb-a:94,196,255;--orb-b:58,232,214;--orb-c:255,190,91;
   --plate-anim:platePlasmaB;--plate-dur:18s;--plate-sheen-dur:20s;--plate-heat-dur:8s;--orb-motion:plateOrbRiseB;
+  --flare-dur:27s;--flare-delay:-13s;
 }
 .plate-liquid--ai{
   --plate-bg:
@@ -811,6 +825,7 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   --plate-core:150,145,255;
   --orb-a:120,160,255;--orb-b:224,108,255;--orb-c:76,226,255;
   --plate-anim:platePlasmaC;--plate-dur:12s;--plate-sheen-dur:15s;--plate-heat-dur:5.5s;--orb-motion:plateOrbRiseC;
+  --flare-dur:18s;--flare-delay:-2s;
   border-color:rgba(232,236,242,.34);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 24px 54px -26px rgba(72,90,255,.65);
 }
@@ -827,6 +842,7 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   --plate-core:255,170,112;
   --orb-a:255,138,170;--orb-b:255,196,112;--orb-c:166,142,255;
   --plate-anim:platePlasmaD;--plate-dur:17s;--plate-sheen-dur:22s;--plate-heat-dur:8.5s;--orb-motion:plateOrbRiseA;
+  --flare-dur:25s;--flare-delay:-9s;
 }
 .plate-liquid--elena{
   --plate-bg:
@@ -841,6 +857,7 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   --plate-core:255,174,116;
   --orb-a:148,140,255;--orb-b:255,142,160;--orb-c:255,198,112;
   --plate-anim:platePlasmaE;--plate-dur:14s;--plate-sheen-dur:16s;--plate-heat-dur:6.5s;--orb-motion:plateOrbRiseB;
+  --flare-dur:24s;--flare-delay:-3s;
   --plate-delay:-3s;--heat-delay:-2s;--sheen-delay:-1s;
   --orb-dur-a:11.5s;--orb-dur-b:7.2s;--orb-dur-c:14.5s;
   --orb-delay-a:-1.6s;--orb-delay-b:-4.9s;--orb-delay-c:-10.7s;
@@ -858,9 +875,24 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   --plate-core:84,226,208;
   --orb-a:80,232,214;--orb-b:108,160,255;--orb-c:190,144,255;
   --plate-anim:platePlasmaF;--plate-dur:16s;--plate-sheen-dur:19s;--plate-heat-dur:7.5s;--orb-motion:plateOrbRiseC;
+  --flare-dur:24s;--flare-delay:-15s;
   --plate-delay:-9s;--heat-delay:-4.5s;--sheen-delay:-6s;
   --orb-dur-a:9.1s;--orb-dur-b:10.8s;--orb-dur-c:12.2s;
   --orb-delay-a:-5.8s;--orb-delay-b:-1.2s;--orb-delay-c:-7.4s;
+}
+.plate-liquid.plate-liquid--elena::after,.plate-liquid.plate-liquid--vera::after{
+  background-image:
+    radial-gradient(42% 46% at 50% 94%,rgba(var(--plate-core,255,170,86),.78) 0%,rgba(var(--plate-core,255,170,86),0) 70%),
+    radial-gradient(24% 28% at 50% 98%,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 70%);
+  background-size:100% 100%,100% 100%;
+  background-position:50% 50%,50% 50%;
+  background-repeat:no-repeat;
+  animation-name:plateLampHeat;
+  animation-duration:var(--plate-heat-dur,7s);
+  animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+  animation-direction:alternate;
+  animation-delay:var(--heat-delay,0s);
 }
 .plate-over{
   position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;
@@ -912,6 +944,7 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   .plate-orb{animation:var(--orb-motion,plateOrbRiseA) var(--orb-anim-dur,10s) cubic-bezier(.35,.05,.35,1) infinite;animation-delay:var(--orb-anim-delay,-2s)}
   .plate-haze{animation:plateHaze var(--haze-dur,19s) ease-in-out var(--haze-delay,0s) infinite alternate}
   .plate-bubble{animation:var(--bub-motion,plateBubbleA) var(--bub-anim-dur,15s) linear infinite;animation-delay:var(--bub-anim-delay,-3s)}
+  .plate-flare{animation:plateFlare var(--flare-dur,22s) ease-in-out var(--flare-delay,0s) infinite}
   @keyframes platePlasmaA{0%{transform:translate3d(-9%,-6%,0) rotate(-14deg) scale(1.04)}45%{transform:translate3d(6%,3%,0) rotate(8deg) scale(1.16)}100%{transform:translate3d(-3%,7%,0) rotate(18deg) scale(1.08)}}
   @keyframes platePlasmaB{0%{transform:translate3d(8%,-5%,0) rotate(12deg) scale(1.1)}50%{transform:translate3d(-6%,4%,0) rotate(-8deg) scale(1.18)}100%{transform:translate3d(3%,6%,0) rotate(-16deg) scale(1.06)}}
   @keyframes platePlasmaC{0%{transform:translate3d(-6%,5%,0) rotate(-10deg) scale(1.08)}50%{transform:translate3d(7%,-5%,0) rotate(10deg) scale(1.22)}100%{transform:translate3d(-4%,-7%,0) rotate(18deg) scale(1.1)}}
@@ -919,6 +952,13 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   @keyframes platePlasmaE{0%{transform:translate3d(-7%,3%,0) rotate(8deg) scale(1.08)}50%{transform:translate3d(4%,-6%,0) rotate(-10deg) scale(1.2)}100%{transform:translate3d(6%,6%,0) rotate(7deg) scale(1.06)}}
   @keyframes platePlasmaF{0%{transform:translate3d(6%,-4%,0) rotate(-12deg) scale(1.1)}50%{transform:translate3d(-5%,5%,0) rotate(7deg) scale(1.05)}100%{transform:translate3d(-7%,-5%,0) rotate(15deg) scale(1.2)}}
   @keyframes plateSheen{0%,10%{background-position:50% 50%,50% 50%,150% 50%;opacity:.2}45%{opacity:.52}65%,100%{background-position:50% 50%,50% 50%,-55% 50%;opacity:.2}}
+  @keyframes plateFlare{
+    0%,34%{opacity:0;transform:translate(-50%,-50%) scale(.84);filter:blur(10px)}
+    46%{opacity:.62;transform:translate(-50%,-50%) scale(1);filter:blur(12px)}
+    56%{opacity:.48;transform:translate(-50%,-50%) scale(1.04);filter:blur(13px)}
+    70%{opacity:.16;transform:translate(-50%,-50%) scale(1.07);filter:blur(14px)}
+    80%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.1);filter:blur(15px)}
+  }
   @keyframes plateLampHeat{0%,100%{transform:scale(.96)}50%{transform:scale(1.06)}}
   @keyframes plateOrbRiseA{
     0%{bottom:-22%;opacity:0;transform:translate3d(0,0,0) scale(.55);filter:blur(8px) saturate(1.12) hue-rotate(-8deg)}
