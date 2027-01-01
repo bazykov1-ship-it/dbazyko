@@ -154,8 +154,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
               <span class="calc-option-body"><span class="calc-option-title">Интернет-магазин</span><span class="calc-option-note">шапка и подвал (2), корзина (1), 26 блоков витрины и типовая страница карточки товара — по 1 500 ₽; товары — 300 ₽/шт.; только на Tilda</span><span class="calc-option-price">от 45 000 ₽</span></span>
             </label>
             <label class="calc-option">
-              <input type="radio" name="calc_base" value="school" data-price="45000" data-platforms="tilda" data-title="Онлайн-школа" data-includes="Онлайн-школа — от 45 000 ₽: 30 блоков × 1 500 ₽ = 45 000 ₽: шапка и подвал с кнопкой «Личный кабинет» (2 блока) и 28 уникальных блоков на 5 страницах (главная, каталог курсов, страница курса, о школе, контакты и документы); подключение и базовая настройка Личного кабинета и курсов Tilda. Дополнительная внутренняя страница (1 уникальный блок) — 1 500 ₽/шт.; каждый следующий блок на странице — 1 500 ₽/шт. Лекции, тесты и домашние задания создаются внутри кабинета. Онлайн-оплата — отдельно. Онлайн-школа делается только на Tilda.">
-              <span class="calc-option-body"><span class="calc-option-title">Онлайн-школа</span><span class="calc-option-note">от 45 000 ₽: 30 блоков — шапка и подвал (2 блока) + 28 уникальных блоков на 5 страницах по 1 500 ₽ + личный кабинет и курсы Tilda</span><span class="calc-option-price">от 45 000 ₽</span></span>
+              <input type="radio" name="calc_base" value="school" data-price="45000" data-platforms="tilda" data-title="Онлайн-школа" data-includes="Онлайн-школа — от 45 000 ₽: 30 блоков × 1 500 ₽ = 45 000 ₽: шапка (1 блок) — 1 500 ₽, подвал с кнопкой «Личный кабинет» (1 блок) — 1 500 ₽ и 28 уникальных блоков — 42 000 ₽; подключение и базовая настройка Личного кабинета и курсов Tilda. Количество страниц не фиксировано — страницы собираются из этих блоков; дополнительные уникальные блоки — 1 500 ₽/шт., типовые страницы с заменой текста — 1 500 ₽/шт. Лекции, тесты и домашние задания создаются внутри кабинета. Онлайн-оплата — отдельно. Онлайн-школа делается только на Tilda.">
+              <span class="calc-option-body"><span class="calc-option-title">Онлайн-школа</span><span class="calc-option-note">от 45 000 ₽: 30 блоков — шапка и подвал (2 блока) + 28 уникальных блоков по 1 500 ₽ + личный кабинет и курсы Tilda; страницы — по блокам</span><span class="calc-option-price">от 45 000 ₽</span></span>
             </label>
             <label class="calc-option">
               <input type="radio" name="calc_base" value="refine" data-price="0" data-title="Доработка и дополнительные услуги" data-includes="услуги, не вошедшие в другие разделы: правки, блоки, виджеты, тексты, SEO, аналитика и подключение сервисов. Простые правки — 500 ₽ за 1–2 замены: телефон, контакты, картинки, текст; шапка — 1 500 ₽; подвал — 1 500 ₽; уникальный блок — 1 500 ₽/шт.; виджет — 1 000 ₽. Точный объём согласуем после просмотра сайта.">
@@ -449,12 +449,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     } else if (base.value === 'school') {
       rows.push(['Шапка (1 блок)', '1 500 ₽']);
       rows.push(['Подвал с кнопкой «Личный кабинет» (1 блок)', '1 500 ₽']);
-      rows.push(['5 страниц (главная, каталог курсов, страница курса, о школе, контакты и документы): 28 уникальных блоков × 1 500 ₽', '42 000 ₽']);
+      rows.push(['28 уникальных блоков × 1 500 ₽', '42 000 ₽']);
       rows.push(['Личный кабинет и курсы Tilda: подключение и базовая настройка', 'включено']);
       rows.push(['Итого основа «' + title + '»: 30 блоков', rub(basePrice), true]);
-      field('typical_pages', 'Дополнительные внутренние страницы (типовые, в каждой 1 уникальный блок)', '+1 500 ₽ / шт.', 50, 'calc-typical-pages');
-      field('extra_blocks', 'Дополнительные уникальные блоки сверх первого на странице', '+1 500 ₽ / шт.', 50, 'calc-blocks');
-      note = 'Онлайн-школа делается только на Tilda. 30 блоков × 1 500 ₽ = 45 000 ₽: шапка и подвал (2 блока) + 28 уникальных блоков на 5 страницах. Дополнительная внутренняя страница включает один уникальный блок; каждый следующий блок на ней — +1 500 ₽. Пример: 1 страница с 3 уникальными блоками = 1 500 ₽ за страницу + 2 × 1 500 ₽ = 4 500 ₽. Личный кабинет и курсы Tilda подключаются и настраиваются в базе; лекции, тесты и домашние задания создаются внутри кабинета. Онлайн-оплата подключается отдельно в шаге 3.';
+      field('extra_blocks', 'Дополнительные уникальные блоки', '+1 500 ₽ / шт.', 50, 'calc-blocks');
+      field('typical_pages', 'Типовые страницы с заменой текста', '+1 500 ₽ / шт.', 50, 'calc-typical-pages');
+      note = 'Онлайн-школа делается только на Tilda. В базе 45 000 ₽: шапка (1 блок) и подвал с кнопкой «Личный кабинет» (1 блок) — 3 000 ₽ + 28 уникальных блоков × 1 500 ₽ = 42 000 ₽; страниц в базе нет — страницы собираются из этих блоков. Дополнительные уникальные блоки — 1 500 ₽/шт., типовые страницы с заменой текста — 1 500 ₽/шт. Личный кабинет и курсы Tilda подключаются и настраиваются в базе; лекции, тесты и домашние задания создаются внутри кабинета. Онлайн-оплата подключается отдельно в шаге 3.';
     } else if (base.value === 'markup') {
       rows.push(['Шапка (1 блок)', '1 000 ₽']);
       rows.push(['Подвал (1 блок)', '1 000 ₽']);
@@ -667,8 +667,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       if (topEl && topEl.checked) items.push({ label: 'Шапка', amount: priceOf('refineTop', plat) });
       if (bottomEl && bottomEl.checked) items.push({ label: 'Подвал', amount: priceOf('refineBottom', plat) });
     }
-    if (blocks) items.push({ label: (base.value === 'school' ? 'Дополнительные уникальные блоки сверх первого на странице' : base.value === 'markup' ? 'Дополнительные блоки вёрстки' : base.value === 'copy' ? 'Дополнительные блоки копии' : 'Уникальные блоки') + ': ' + blocks + ' × ' + rub(blockPrice), amount: blocks * blockPrice });
-    if (typicalPages) items.push({ label: (base.value === 'school' ? 'Дополнительные внутренние страницы (типовые)' : 'Типовые страницы с заменой текста') + ': ' + typicalPages + ' × ' + rub(priceOf('typicalPage', plat)), amount: typicalPages * priceOf('typicalPage', plat) });
+    if (blocks) items.push({ label: (base.value === 'school' ? 'Дополнительные уникальные блоки' : base.value === 'markup' ? 'Дополнительные блоки вёрстки' : base.value === 'copy' ? 'Дополнительные блоки копии' : 'Уникальные блоки') + ': ' + blocks + ' × ' + rub(blockPrice), amount: blocks * blockPrice });
+    if (typicalPages) items.push({ label: 'Типовые страницы с заменой текста: ' + typicalPages + ' × ' + rub(priceOf('typicalPage', plat)), amount: typicalPages * priceOf('typicalPage', plat) });
     if (products) items.push({ label: 'Товары в каталог: ' + products + ' × ' + rub(priceOf('product', plat)), amount: products * priceOf('product', plat) });
     if (articles) items.push({ label: 'Лонгриды и SEO-статьи: ' + articles + ' × ' + rub(priceOf('articles', plat)), amount: articles * priceOf('articles', plat) });
     if (animBasePages) items.push({ label: 'Базовая анимация: ' + animBasePages + ' × ' + rub(priceOf('animBasePage', plat)), amount: animBasePages * priceOf('animBasePage', plat) });
