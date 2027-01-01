@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=95a93157">
+<link rel="stylesheet" href="assets/site.css?v=0a21ce0b">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -154,8 +154,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
               <span class="calc-option-body"><span class="calc-option-title">Онлайн-школа</span><span class="calc-option-note">5 страниц + личный кабинет и курсы Tilda; лекции внутри кабинета; только на Tilda</span><span class="calc-option-price">от 45 000 ₽</span></span>
             </label>
             <label class="calc-option">
-              <input type="radio" name="calc_base" value="refine" data-price="4000" data-title="Доработка существующего сайта" data-includes="правки и доработка по объёму задачи; точный объём согласуем после просмотра сайта">
-              <span class="calc-option-body"><span class="calc-option-title">Доработка сайта</span><span class="calc-option-note">правки и доработка существующего сайта по объёму</span><span class="calc-option-price">от 4 000 ₽</span></span>
+              <input type="radio" name="calc_base" value="refine" data-price="500" data-title="Доработка существующего сайта" data-includes="простые правки — от 500 ₽: поменять телефон, текст, контакты; создать новый блок — 1 500 ₽; Метрика, Вебмастер, SEO и другие услуги — по ценам следующих шагов. Точный объём согласуем после просмотра сайта.">
+              <span class="calc-option-body"><span class="calc-option-title">Доработка сайта</span><span class="calc-option-note">простые правки — от 500 ₽: телефон, текст, контакты; новый блок — 1 500 ₽</span><span class="calc-option-price">от 500 ₽</span></span>
             </label>
             <label class="calc-option">
               <input type="radio" name="calc_base" value="card" data-price="4000" data-price-html="4000" data-title="Сайт-визитка" data-includes="шапка и подвал 1 500 ₽ + первый экран/блок 1 500 ₽ + базовая анимация 1 000 ₽ = 4 000 ₽. Дополнительные уникальные блоки — 1 500 ₽/шт." data-includes-html="одностраничная визитка на HTML/CSS/JS: шапка и подвал, первый экран/блок, базовая анимация; от 4 000 ₽. Дополнительные уникальные блоки — 1 500 ₽/шт.">
@@ -377,8 +377,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       field('extra_blocks', 'Блоки вёрстки', '+1 000 ₽ / шт.', 50, 'calc-markup-blocks');
       note = 'Блок вёрстки — 1 000 ₽.';
     } else if (base.value === 'refine') {
-      rows.push(['Правки и доработка по объёму задачи', priceText]);
-      note = 'Точный объём согласуем после просмотра сайта.';
+      rows.push(['Простые правки: телефон, текст, контакты', 'от 500 ₽']);
+      rows.push(['Итого основа «' + title + '»', priceText, true]);
+      field('extra_blocks', 'Создать новый блок', '+1 500 ₽ / шт.', 50, 'calc-refine-blocks');
+      note = 'Простые правки — от 500 ₽. Новый блок — 1 500 ₽. Дополнительно в шагах 2–4 можно выбрать Метрику, Вебмастер и Google Search Console, тексты, SEO, помощь с доменом и анимацию — цены зависят от площадки.';
     } else if (base.value === 'copy') {
       rows.push(['Копия сайта, на который у вас есть права', priceText]);
       note = 'Срок и объём согласуем после просмотра исходного сайта.';
@@ -539,7 +541,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var animBasePages = num('anim_base_pages', 30);
     var animComplexBlocks = num('anim_complex_blocks', 50);
     var blockPrice = priceOf(base.value === 'markup' ? 'markupBlock' : 'block', plat);
-    if (blocks) items.push({ label: (base.value === 'school' ? 'Дополнительные уникальные блоки сверх первого на странице' : base.value === 'markup' ? 'Блоки вёрстки' : 'Уникальные блоки') + ': ' + blocks + ' × ' + rub(blockPrice), amount: blocks * blockPrice });
+    if (blocks) items.push({ label: (base.value === 'school' ? 'Дополнительные уникальные блоки сверх первого на странице' : base.value === 'markup' ? 'Блоки вёрстки' : base.value === 'refine' ? 'Создать новый блок' : 'Уникальные блоки') + ': ' + blocks + ' × ' + rub(blockPrice), amount: blocks * blockPrice });
     if (typicalPages) items.push({ label: (base.value === 'school' ? 'Дополнительные внутренние страницы (типовые)' : 'Типовые страницы с заменой текста') + ': ' + typicalPages + ' × ' + rub(priceOf('typicalPage', plat)), amount: typicalPages * priceOf('typicalPage', plat) });
     if (products) items.push({ label: 'Товары в каталог: ' + products + ' × ' + rub(priceOf('product', plat)), amount: products * priceOf('product', plat) });
     if (articles) items.push({ label: 'Лонгриды и SEO-статьи: ' + articles + ' × ' + rub(priceOf('articles', plat)), amount: articles * priceOf('articles', plat) });
