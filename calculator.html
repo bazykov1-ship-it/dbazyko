@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=140c5afc">
+<link rel="stylesheet" href="assets/site.css?v=a8d8e100">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -226,6 +226,19 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
             <label class="calc-check" data-only-tilda data-sale-only><input type="checkbox" name="need_payment"><span><b>Подключение онлайн-оплаты</b> — на Tilda: настройка платёжной системы и проверка оплаты для магазина или школы <em>+1 500 ₽</em></span></label>
             <label class="calc-check" data-only-tilda data-shop-only><input type="checkbox" name="need_delivery"><span><b>Модуль доставки</b> — на Tilda: настройка способов, зон и стоимости доставки для интернет-магазина <em>+1 500 ₽</em></span></label>
           </div>
+          <div class="calc-proto-group calc-forms-group">
+            <div class="calc-proto-head">
+              <h3>Квиз и сложная форма</h3>
+            </div>
+            <div class="calc-checks">
+              <label class="calc-check"><input type="checkbox" name="need_quiz"><span><b>Квиз: пошаговая форма</b> — 1 шаг включён, каждый дополнительный шаг +500 ₽ <em>+1 500 ₽</em></span></label>
+              <div class="calc-field calc-quiz-field" id="quizStepsField" hidden>
+                <label for="calc-quiz-steps">Дополнительные шаги квиза <span class="calc-price-hint">+ 500 ₽ / шаг</span></label>
+                <input id="calc-quiz-steps" name="quiz_steps" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
+              </div>
+              <label class="calc-check"><input type="checkbox" name="need_calc_form"><span><b>Сложная форма с калькулятором</b> — форма с расчётом стоимости по вашим условиям; если есть формула расчёта, укажите её в брифе — проверю и подскажу, как считать <em>+6 000 ₽</em></span></label>
+            </div>
+          </div>
         </div>
 
         <div class="calc-block">
@@ -325,6 +338,9 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     refineBottom: 1500,
     refineHero: 1500,
     refineForm: 1500,
+    quiz: 1500,
+    quizStep: 500,
+    calcForm: 6000,
     widget: { tilda: 1000, html: 1000, existing: 1000 },
     prototype: { tilda: 6000, html: 6000 },
     webmaster: { tilda: 2000, html: 2000, existing: 2000 },
@@ -341,7 +357,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   var CHECKBOX_KEYS = {
     need_semantics: 'semantics', need_seo: 'seo', need_prototype: 'prototype',
     need_webmaster: 'webmaster', need_metrika: 'metrika', need_pixels: 'pixels',
-    need_hosting: 'hosting', need_widget: 'widget', need_payment: 'payment', need_delivery: 'delivery'
+    need_hosting: 'hosting', need_widget: 'widget', need_payment: 'payment', need_delivery: 'delivery',
+    need_quiz: 'quiz', need_calc_form: 'calcForm'
   };
   var HINT_KEYS = {
     'calc-blocks': 'block', 'calc-typical-pages': 'typicalPage', 'calc-products': 'product',
@@ -719,6 +736,15 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     setupSelfOption(pixelsCb, pixelsSelfCb, pixelsSelfLabel);
     applySelfPrice(webmasterCb, webmasterSelfCb, 'webmaster');
     applySelfPrice(pixelsCb, pixelsSelfCb, 'pixels');
+    var quizCb = form.elements['need_quiz'];
+    var quizField = document.getElementById('quizStepsField');
+    var quizStepsInput = form.elements['quiz_steps'];
+    var quizOn = !!(quizCb && quizCb.checked);
+    if (quizField) quizField.hidden = !quizOn;
+    if (quizStepsInput) {
+      quizStepsInput.disabled = !quizOn;
+      if (!quizOn) quizStepsInput.value = '0';
+    }
     var includesBasicAnim = base.value === 'card';
     var animBaseInput = form.elements['anim_base_pages'];
     if (animBaseInput) { animBaseInput.disabled = includesBasicAnim; if (includesBasicAnim) animBaseInput.value = '0'; }
@@ -783,6 +809,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var blocks = num('extra_blocks', 50);
     var typicalPages = num('typical_pages', 50);
     var products = num('products', 500);
+    var quizSteps = num('quiz_steps', 20);
     var articles = num('articles', 100);
     var animBasePages = num('anim_base_pages', 30);
     var animLightBlocks = num('anim_light_blocks', 50);
@@ -815,7 +842,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     for (var k = 0; k < keys.length; k++) {
       var cb = form.elements[keys[k]];
       if (!cb || !cb.checked || cb.disabled) continue;
-      var labels = { need_semantics: 'Семантическое ядро', need_seo: 'Базовое SEO', need_prototype: 'Тексты для прототипа (HTML)', need_webmaster: 'Яндекс.Вебмастер и Google Search Console', need_metrika: 'Яндекс Метрика и цели', need_pixels: 'Пиксели VK и Meta', need_hosting: plat === 'tilda' ? 'Помощь с доменом' : 'Помощь с доменом и хостингом', need_widget: 'Виджет на сайт', need_payment: 'Подключение онлайн-оплаты', need_delivery: 'Модуль доставки' };
+      var labels = { need_semantics: 'Семантическое ядро', need_seo: 'Базовое SEO', need_prototype: 'Тексты для прототипа (HTML)', need_webmaster: 'Яндекс.Вебмастер и Google Search Console', need_metrika: 'Яндекс Метрика и цели', need_pixels: 'Пиксели VK и Meta', need_hosting: plat === 'tilda' ? 'Помощь с доменом' : 'Помощь с доменом и хостингом', need_widget: 'Виджет на сайт', need_payment: 'Подключение онлайн-оплаты', need_delivery: 'Модуль доставки', need_quiz: 'Квиз: пошаговая форма', need_calc_form: 'Сложная форма с калькулятором' };
       var checkboxLabel = labels[keys[k]];
       var checkboxAmount = priceOf(CHECKBOX_KEYS[keys[k]], plat);
       if (keys[k] === 'need_webmaster' && plat === 'tilda' && webmasterSelfCb && webmasterSelfCb.checked) {
@@ -828,6 +855,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       }
       items.push({ label: checkboxLabel, amount: checkboxAmount });
     }
+    if (quizSteps) items.push({ label: 'Дополнительные шаги квиза: ' + quizSteps + ' × ' + rub(priceOf('quizStep', plat)), amount: quizSteps * priceOf('quizStep', plat) });
     var subtotal = items.reduce(function(s, x){ return s + x.amount; }, 0);
     if (form.elements['need_urgent'].checked) {
       var urgent = Math.round(subtotal * 0.3 / 100) * 100;

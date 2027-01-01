@@ -298,6 +298,7 @@ ul,ol{margin:0;padding:0}
 
 /* Коллажи в статьях */
 .article-collage{margin:28px auto 26px;width:100%;max-width:620px}
+.article-collage--wide{max-width:none}
 .article-collage--prompts{max-width:none}
 .article-collage--prompts .article-collage-cap{margin-top:24px}
 .article-collage-cap{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
@@ -329,6 +330,7 @@ ul,ol{margin:0;padding:0}
 .calc-composition-extra{margin-top:4px}
 .calc-composition-extra .calc-field{display:flex;flex-direction:column}
 .calc-composition-extra .calc-field label{flex:1 1 auto}
+.calc-quiz-field{margin:2px 0 4px;padding-left:24px;max-width:420px}
 .calc-composition-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 .calc-check input:disabled{opacity:.45}
 .calc-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -399,6 +401,7 @@ ul,ol{margin:0;padding:0}
   .calc-breakdown li{align-items:flex-start}
   .calc-check{padding:11px 12px}
   .calc-check-sub{margin-left:0}
+  .calc-quiz-field{padding-left:0}
   .calc-check em{white-space:normal}
 }
 .works-collage{display:grid;gap:12px;min-width:0}
