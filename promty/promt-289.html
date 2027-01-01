@@ -134,6 +134,14 @@ a:hover{color:var(--accent)}
 .head-cta{flex:0 0 auto}
 .btn.btn-sm.head-cta{min-height:44px}
 .cta-sm{display:none}
+.menu-btn{display:none;flex:0 0 auto;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+.menu-btn:hover{border-color:var(--accent)}
+.menu-btn-lines{position:relative;display:block;width:18px;height:12px}
+.menu-btn-lines i{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .2s ease}
+.menu-btn-lines i:first-child{top:2px}
+.menu-btn-lines i:last-child{bottom:2px}
+.site-head.menu-open .menu-btn-lines i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.site-head.menu-open .menu-btn-lines i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .promt-tabs{background:var(--head-bg);border-top:1px solid var(--line)}
 .promt-tabs .wrap{display:flex;align-items:center;gap:20px;padding-top:0;padding-bottom:0;overflow-x:auto;scrollbar-width:none}
 .promt-tabs .wrap::-webkit-scrollbar{display:none}
@@ -198,23 +206,24 @@ a:hover{color:var(--accent)}
 .part-num{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:2px 9px;border-radius:var(--radius-s);line-height:1.5}
 .part-title{font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.01em}
 @media (max-width:960px){
-  .head-in{flex-wrap:wrap;gap:10px;row-gap:7px}
+  .head-in{min-height:64px;gap:12px}
   .brand{margin-right:auto}
   .head-cta{order:2}
-  .nav{order:3;flex:1 0 100%;margin-left:-10px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{padding:7px 11px;font-size:14px}
-  .nav a[aria-current="page"]::after{left:11px;right:11px;bottom:0}
+  .menu-btn{display:inline-flex;order:3}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;z-index:45;margin:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line-strong);box-shadow:0 26px 40px -30px rgba(15,18,22,.65);padding:4px 0 12px}
+  .nav.open{display:flex}
+  .nav a{padding:14px 24px;border-top:1px solid var(--line);font-size:16px;color:var(--ink-soft)}
+  .nav a:first-child{border-top:0}
+  .nav a::after{display:none}
+  .nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-deep)}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
-  .head-in{min-height:0;padding-top:8px;padding-bottom:4px;row-gap:4px}
+  .head-in{min-height:60px;padding-top:8px;padding-bottom:8px;gap:10px}
   .brand-name{font-size:16px}
   .head-cta{padding:0 13px}
   .head-cta .cta-lg{display:none}
   .head-cta .cta-sm{display:inline}
-  .nav{gap:0}
-  .nav a{padding:7px 9px;font-size:13.5px}
   .cookie{justify-content:center;padding:0}
   .cookie-in{flex-direction:row;align-items:center;gap:10px;width:100%;padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-radius:0;border-left:0;border-right:0;border-bottom:0}
   .cookie-title{display:none}
@@ -271,7 +280,7 @@ a:hover{color:var(--accent)}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-289.html#article","headline":"Промт № 289: Лицо в осколках разбитого зеркала","name":"Промт № 289: Лицо в осколках разбитого зеркала","description":"Промт № 289: Лицо в осколках разбитого зеркала. Готовый промт для нейросетей: текст и примеры изображений.","url":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-289.html","mainEntityOfPage":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-289.html","inLanguage":"ru-RU","image":["https://bazykov1-ship-it.github.io/dbazyko/promty/images/208-1.jpg"],"datePublished":"2026-09-09","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"isPartOf":{"@type":"CollectionPage","name":"Каталог промтов","url":"https://bazykov1-ship-it.github.io/dbazyko/promty/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-289.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Каталог промтов","item":"https://bazykov1-ship-it.github.io/dbazyko/promty/"},{"@type":"ListItem","position":3,"name":"Промт № 289","item":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-289.html"}]}]}</script>
 </head>
 <body>
-<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><nav class="nav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Каталог промтов</a></nav><a class="btn btn-primary btn-sm head-cta" href="../brief.html"><span class="cta-lg">Заполнить бриф</span><span class="cta-sm">Бриф</span></a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
+<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню"><span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span></button><nav class="nav" id="siteNav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Каталог промтов</a></nav><a class="btn btn-primary btn-sm head-cta" href="https://t.me/ii_nachalo" target="_blank" rel="noopener"><span class="cta-lg">Начать бесплатно</span><span class="cta-sm">Курс</span></a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
 <p class="embed-note" id="embedNote" hidden>Файл открыт в предпросмотре: фотографии и ссылки доступны в браузере — кнопка «Открыть» у файла.</p>
 <main class="wrap wrap-promt promt-main">
 <nav class="crumbs" aria-label="Навигация по каталогу"><a class="crumb-home" href="index.html">Каталог промтов</a><a href="feed.html#promt-289">В ленте</a></nav>
@@ -418,6 +427,38 @@ a:hover{color:var(--accent)}
   function go(){ setTimeout(run, 2500); }
   if (document.readyState === 'complete') go();
   else window.addEventListener('load', go, { once: true });
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('siteNav');
+  var head = document.querySelector('.site-head');
+  if (!btn || !nav || !head) return;
+  function setOpen(open){
+    nav.classList.toggle('open', open);
+    head.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  btn.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (a) setOpen(false);
+  });
+  document.addEventListener('click', function(ev){
+    if (!nav.classList.contains('open')) return;
+    if (!head.contains(ev.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && nav.classList.contains('open')) {
+      setOpen(false);
+      try { btn.focus(); } catch (e) {}
+    }
+  });
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 960 && nav.classList.contains('open')) setOpen(false);
+  });
 })();
 </script>
 </body>
