@@ -214,12 +214,13 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         <div class="calc-block">
           <div class="calc-step">Шаг 3</div>
           <h2>Поиск, аналитика, запуск и оплата</h2>
-          <p class="calc-help">На Tilda Яндекс.Вебмастер и Google Search Console подключаются в один клик: нужно, чтобы вы сами авторизовались, — покажу куда. В HTML кабинеты подключаются вручную. Вордстат используется для сбора семантического ядра в шаге 2. Пиксели VK и Meta на Tilda легко подключить самому: нужны только ID пикселей — подскажу, куда их вставить; если подключение и проверка событий нужны с моей помощью, это +2 000 ₽. Онлайн-оплата — для интернет-магазина и онлайн-школы на Tilda; доставка — только для магазина. Каталог без оплаты можно сделать статичным на Tilda или HTML. Виджет на сайт можно добавить к любому сайту по желанию — 1 000 ₽.</p>
+          <p class="calc-help">На Tilda Яндекс.Вебмастер и Google Search Console можно подключить самому: авторизуйтесь в своих аккаунтах — покажу куда, это 0 ₽. Если нужно, чтобы подключил я через ваши почты, — +2 000 ₽. В HTML кабинеты подключаются вручную — 2 000 ₽. Вордстат используется для сбора семантического ядра в шаге 2. Пиксели VK и Meta на Tilda легко подключить самому: нужны только ID пикселей — подскажу, куда нажать; если подключение и проверка событий нужны с моей помощью, это +2 000 ₽. Онлайн-оплата — для интернет-магазина и онлайн-школы на Tilda; доставка — только для магазина. Каталог без оплаты можно сделать статичным на Tilda или HTML. Виджет на сайт можно добавить к любому сайту по желанию — 1 000 ₽.</p>
           <div class="calc-checks">
-            <label class="calc-check"><input type="checkbox" name="need_webmaster"><span><b>Яндекс.Вебмастер и Google Search Console</b> — на Tilda в один клик: авторизуйтесь сами, покажу куда; в HTML — ручная настройка <em>0 ₽</em></span></label>
+            <label class="calc-check"><input type="checkbox" name="need_webmaster"><span><b>Яндекс.Вебмастер и Google Search Console</b> — на Tilda: с моей помощью через ваши почты — 2 000 ₽, самостоятельно по подсказке — 0 ₽; в HTML — ручная настройка <em>+2 000 ₽</em></span></label>
+            <label class="calc-check calc-check-sub" id="webmasterSelfLabel" hidden><input type="checkbox" name="webmaster_self"><span><b>Сделаю сам, нужна подсказка куда нажать</b> — авторизуюсь в Яндекс.Вебмастере и Google Search Console самостоятельно <em>0 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_metrika"><span><b>Яндекс Метрика и цели</b> — установка счётчика и целей на заявки <em>+2 000 ₽</em></span></label>
-            <label class="calc-check"><input type="checkbox" name="need_pixels"><span><b>Пиксели VK и Meta</b> — установка и проверка событий; на Tilda можно сделать самому по подсказке, нужны только ID пикселей <em>+2 000 ₽</em></span></label>
-            <label class="calc-check calc-check-sub" id="pixelsSelfLabel" hidden><input type="checkbox" name="pixels_self"><span><b>Сделаю сам, нужна подсказка</b> — предоставлю ID пикселей VK и Meta, вы подскажете, куда их подключить <em>0 ₽</em></span></label>
+            <label class="calc-check"><input type="checkbox" name="need_pixels"><span><b>Пиксели VK и Meta</b> — установка и проверка событий; на Tilda: с моей помощью — 2 000 ₽, самостоятельно по подсказке — 0 ₽; нужны только ID пикселей <em>+2 000 ₽</em></span></label>
+            <label class="calc-check calc-check-sub" id="pixelsSelfLabel" hidden><input type="checkbox" name="pixels_self"><span><b>Сделаю сам, нужна подсказка куда нажать</b> — предоставлю ID пикселей VK и Meta и подключу сам, вы подскажете, куда нажать <em>0 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_hosting"><span><b id="calcHostTitle">Помощь с доменом и хостингом</b> — <span id="calcHostDesc">нужен доступ к регистратору/хостингу: ждём делегирование домена и выпуск SSL-сертификата, настраиваю публикацию</span> <em>+2 000 ₽</em></span></label>
             <label class="calc-check" data-hide-on-refine><input type="checkbox" name="need_widget"><span><b>Виджет на сайт (по желанию)</b> — кнопка звонка, мессенджер, чат, форма обратного звонка или другой виджет по согласованию <em>+1 000 ₽</em></span></label>
             <label class="calc-check" data-only-tilda data-sale-only><input type="checkbox" name="need_payment"><span><b>Подключение онлайн-оплаты</b> — на Tilda: настройка платёжной системы и проверка оплаты для магазина или школы <em>+1 500 ₽</em></span></label>
@@ -326,7 +327,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     refineForm: 1500,
     widget: { tilda: 1000, html: 1000, existing: 1000 },
     prototype: { tilda: 6000, html: 6000 },
-    webmaster: { tilda: 0, html: 2000, existing: 2000 },
+    webmaster: { tilda: 2000, html: 2000, existing: 2000 },
     metrika: { tilda: 2000, html: 2000 },
     pixels: { tilda: 2000, html: 2000 },
     hosting: { tilda: 1500, html: 2000, existing: 2000 },
@@ -675,22 +676,30 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       var rhinp = rhbox.querySelector('input');
       if (rhinp) rhinp.disabled = hideForRefine;
     }
+    var webmasterCb = form.elements['need_webmaster'];
+    var webmasterSelfLabel = document.getElementById('webmasterSelfLabel');
+    var webmasterSelfCb = form.elements['webmaster_self'];
     var pixelsCb = form.elements['need_pixels'];
     var pixelsSelfLabel = document.getElementById('pixelsSelfLabel');
     var pixelsSelfCb = form.elements['pixels_self'];
-    var showPixelsSelf = plat === 'tilda' && pixelsCb && pixelsCb.checked;
-    if (pixelsSelfLabel) pixelsSelfLabel.hidden = !showPixelsSelf;
-    if (pixelsSelfCb) {
-      pixelsSelfCb.disabled = !showPixelsSelf;
-      if (!showPixelsSelf) pixelsSelfCb.checked = false;
+    function setupSelfOption(parentCb, selfCb, selfLabel) {
+      if (!selfCb || !selfLabel) return;
+      var onTilda = plat === 'tilda';
+      selfLabel.hidden = !onTilda;
+      selfCb.disabled = !onTilda || !parentCb || !parentCb.checked;
+      if (selfCb.disabled) selfCb.checked = false;
     }
-    if (pixelsCb) {
-      var pixelsEm = pixelsCb.closest('label') ? pixelsCb.closest('label').querySelector('em') : null;
-      if (pixelsEm) {
-        var pixelsSelfOn = showPixelsSelf && pixelsSelfCb && pixelsSelfCb.checked;
-        pixelsEm.textContent = pixelsSelfOn ? '0 ₽' : '+ ' + rub(priceOf('pixels', plat));
-      }
+    function applySelfPrice(parentCb, selfCb, priceKey) {
+      if (!parentCb) return;
+      var em = parentCb.closest('label') ? parentCb.closest('label').querySelector('em') : null;
+      if (!em) return;
+      var selfOn = plat === 'tilda' && selfCb && selfCb.checked && parentCb.checked;
+      em.textContent = selfOn ? '0 ₽' : '+ ' + rub(priceOf(priceKey, plat));
     }
+    setupSelfOption(webmasterCb, webmasterSelfCb, webmasterSelfLabel);
+    setupSelfOption(pixelsCb, pixelsSelfCb, pixelsSelfLabel);
+    applySelfPrice(webmasterCb, webmasterSelfCb, 'webmaster');
+    applySelfPrice(pixelsCb, pixelsSelfCb, 'pixels');
     var includesBasicAnim = base.value === 'card';
     var animBaseInput = form.elements['anim_base_pages'];
     if (animBaseInput) { animBaseInput.disabled = includesBasicAnim; if (includesBasicAnim) animBaseInput.value = '0'; }
@@ -740,8 +749,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       var labels = { need_semantics: 'Семантическое ядро', need_seo: 'Базовое SEO', need_prototype: 'Тексты для прототипа (HTML)', need_webmaster: 'Яндекс.Вебмастер и Google Search Console', need_metrika: 'Яндекс Метрика и цели', need_pixels: 'Пиксели VK и Meta', need_hosting: plat === 'tilda' ? 'Помощь с доменом' : 'Помощь с доменом и хостингом', need_widget: 'Виджет на сайт', need_payment: 'Подключение онлайн-оплаты', need_delivery: 'Модуль доставки' };
       var checkboxLabel = labels[keys[k]];
       var checkboxAmount = priceOf(CHECKBOX_KEYS[keys[k]], plat);
+      if (keys[k] === 'need_webmaster' && plat === 'tilda' && webmasterSelfCb && webmasterSelfCb.checked) {
+        checkboxLabel = 'Яндекс.Вебмастер и Google Search Console — сделаю сам, нужна подсказка куда нажать';
+        checkboxAmount = 0;
+      }
       if (keys[k] === 'need_pixels' && plat === 'tilda' && pixelsSelfCb && pixelsSelfCb.checked) {
-        checkboxLabel = 'Пиксели VK и Meta — сделаю сам, нужна подсказка';
+        checkboxLabel = 'Пиксели VK и Meta — сделаю сам, нужна подсказка куда нажать';
         checkboxAmount = 0;
       }
       items.push({ label: checkboxLabel, amount: checkboxAmount });
