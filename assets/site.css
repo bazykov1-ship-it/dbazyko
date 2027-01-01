@@ -691,108 +691,179 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   transform:translateX(-50%);object-fit:contain;object-position:center bottom;display:block;
 }
 
-/* ---------- «жидкие» плашки под вырезанными фото ---------- */
+/* ---------- «жидкие» плашки под вырезанными фото: космическая лампа ---------- */
 .about-photo img,.page-photo img{position:relative;z-index:1;background:transparent}
 .review-photo img{z-index:1}
 .plate-liquid{
   position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;
   border:1px solid var(--line-strong);border-radius:var(--radius);
-  background:var(--plate-bg,#edf1f8);
+  background:var(--plate-bg,#0b0e24);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 18px 36px -26px rgba(7,9,24,.75);
 }
-.review-photo .plate-liquid{border:0;border-radius:0}
+.review-photo .plate-liquid{border:0;border-radius:0;box-shadow:none}
 .plate-liquid::before,.plate-liquid::after{content:"";position:absolute;pointer-events:none}
 .plate-liquid::before{
-  inset:-38%;
+  inset:-42%;
   background:var(--plate-blobs);
-  filter:blur(22px) saturate(1.15);
-  opacity:.94;
+  filter:blur(24px) saturate(1.45) brightness(1.05);
+  mix-blend-mode:screen;
+  opacity:.95;
+  transform-origin:50% 60%;
   transform:translate3d(-4%,-3%,0) scale(1.08);
   will-change:transform;
 }
 .plate-liquid::after{
-  inset:-45%;
-  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.64) 47%,rgba(255,255,255,.14) 55%,transparent 68%);
-  mix-blend-mode:soft-light;
-  opacity:var(--plate-sheen,.7);
-  transform:translateX(-65%);
-  will-change:transform;
+  inset:-18%;
+  background:
+    radial-gradient(42% 46% at 50% 94%,rgba(var(--plate-core,255,170,86),.78) 0%,rgba(var(--plate-core,255,170,86),0) 70%),
+    radial-gradient(24% 28% at 50% 98%,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 70%),
+    linear-gradient(112deg,transparent 33%,rgba(255,255,255,.58) 46%,rgba(255,255,255,.1) 54%,transparent 67%);
+  background-size:100% 100%,100% 100%,240% 100%;
+  background-position:50% 50%,50% 50%,150% 50%;
+  background-repeat:no-repeat;
+  mix-blend-mode:screen;
+  opacity:var(--plate-sheen,.8);
+  will-change:background-position,opacity,transform;
 }
+.plate-orb{
+  position:absolute;left:var(--orb-left,20%);bottom:-22%;
+  width:var(--orb-w,40px);height:var(--orb-w,40px);border-radius:50%;
+  pointer-events:none;opacity:0;filter:blur(.2px);mix-blend-mode:screen;
+  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.98) 0 7%,rgba(var(--orb-color,140,180,255),.96) 24%,rgba(var(--orb-color,140,180,255),.48) 48%,rgba(var(--orb-color,140,180,255),0) 72%);
+  box-shadow:0 0 16px 2px rgba(var(--orb-color,140,180,255),.55),0 0 44px 12px rgba(var(--orb-color,140,180,255),.22);
+  will-change:bottom,transform,opacity;
+}
+.plate-orb--a{--orb-left:15%;--orb-w:42px;--orb-color:var(--orb-a);--orb-dur:10s;--orb-delay:-2.5s;--orb-drift:18px}
+.plate-orb--b{--orb-left:48%;--orb-w:26px;--orb-color:var(--orb-b);--orb-dur:8s;--orb-delay:-5.4s;--orb-drift:-14px}
+.plate-orb--c{--orb-left:76%;--orb-w:56px;--orb-color:var(--orb-c);--orb-dur:13s;--orb-delay:-8.2s;--orb-drift:-24px}
 .plate-liquid--about{
-  --plate-bg:#edf1ff;
+  --plate-bg:
+    radial-gradient(82% 62% at 50% 106%,rgba(255,148,66,.55) 0%,rgba(255,148,66,0) 64%),
+    radial-gradient(95% 85% at 50% 42%,rgba(63,58,160,.45) 0%,rgba(63,58,160,0) 72%),
+    linear-gradient(160deg,#06091c 0%,#171340 52%,#090a20 100%);
   --plate-blobs:
-    radial-gradient(38% 42% at 20% 24%,rgba(31,69,208,.78) 0%,rgba(31,69,208,0) 68%),
-    radial-gradient(34% 38% at 82% 16%,rgba(128,184,255,.82) 0%,rgba(128,184,255,0) 70%),
-    radial-gradient(44% 48% at 72% 84%,rgba(166,150,250,.74) 0%,rgba(166,150,250,0) 70%),
-    radial-gradient(32% 36% at 16% 82%,rgba(255,206,160,.78) 0%,rgba(255,206,160,0) 70%),
-    linear-gradient(135deg,#f5f7ff,#dfe8ff);
-  --plate-anim:plateFlowA;--plate-dur:19s;--plate-sheen-dur:12s;
+    radial-gradient(42% 46% at 20% 30%,rgba(86,120,255,.95) 0%,rgba(86,120,255,0) 68%),
+    radial-gradient(38% 42% at 82% 20%,rgba(180,76,255,.85) 0%,rgba(180,76,255,0) 70%),
+    radial-gradient(44% 46% at 66% 84%,rgba(255,122,89,.7) 0%,rgba(255,122,89,0) 68%),
+    radial-gradient(28% 32% at 18% 82%,rgba(56,224,255,.65) 0%,rgba(56,224,255,0) 70%);
+  --plate-core:255,170,86;
+  --orb-a:126,170,255;--orb-b:255,150,90;--orb-c:188,132,255;
+  --plate-anim:platePlasmaA;--plate-dur:15s;--plate-sheen-dur:10s;--plate-heat-dur:7s;--orb-motion:plateOrbRiseA;
 }
 .plate-liquid--sites{
-  --plate-bg:#edf6f7;
+  --plate-bg:
+    radial-gradient(80% 60% at 50% 106%,rgba(92,215,255,.42) 0%,rgba(92,215,255,0) 64%),
+    radial-gradient(95% 85% at 42% 38%,rgba(25,75,170,.45) 0%,rgba(25,75,170,0) 72%),
+    linear-gradient(160deg,#041220 0%,#0c2345 52%,#050d1d 100%);
   --plate-blobs:
-    radial-gradient(40% 44% at 76% 22%,rgba(20,124,166,.7) 0%,rgba(20,124,166,0) 68%),
-    radial-gradient(36% 40% at 18% 30%,rgba(31,69,208,.68) 0%,rgba(31,69,208,0) 70%),
-    radial-gradient(46% 44% at 58% 82%,rgba(118,214,206,.72) 0%,rgba(118,214,206,0) 70%),
-    radial-gradient(32% 38% at 12% 80%,rgba(255,223,170,.72) 0%,rgba(255,223,170,0) 70%),
-    linear-gradient(140deg,#f7fbfa,#dceef2);
-  --plate-anim:plateFlowB;--plate-dur:22s;--plate-sheen-dur:13s;
+    radial-gradient(42% 46% at 78% 22%,rgba(0,140,255,.95) 0%,rgba(0,140,255,0) 68%),
+    radial-gradient(38% 42% at 18% 28%,rgba(0,230,210,.75) 0%,rgba(0,230,210,0) 70%),
+    radial-gradient(44% 46% at 60% 84%,rgba(59,91,255,.85) 0%,rgba(59,91,255,0) 68%),
+    radial-gradient(30% 34% at 14% 80%,rgba(255,184,71,.48) 0%,rgba(255,184,71,0) 70%);
+  --plate-core:90,215,255;
+  --orb-a:94,196,255;--orb-b:58,232,214;--orb-c:255,190,91;
+  --plate-anim:platePlasmaB;--plate-dur:18s;--plate-sheen-dur:12s;--plate-heat-dur:8s;--orb-motion:plateOrbRiseB;
 }
 .plate-liquid--ai{
-  --plate-bg:#111827;
+  --plate-bg:
+    radial-gradient(78% 60% at 50% 108%,rgba(160,92,255,.5) 0%,rgba(160,92,255,0) 65%),
+    radial-gradient(100% 90% at 50% 40%,rgba(31,69,208,.35) 0%,rgba(31,69,208,0) 72%),
+    linear-gradient(160deg,#05040f 0%,#151039 50%,#070512 100%);
   --plate-blobs:
-    radial-gradient(44% 48% at 22% 28%,rgba(72,124,255,.95) 0%,rgba(72,124,255,0) 68%),
-    radial-gradient(38% 42% at 82% 20%,rgba(151,112,255,.85) 0%,rgba(151,112,255,0) 70%),
-    radial-gradient(42% 44% at 70% 82%,rgba(54,211,255,.6) 0%,rgba(54,211,255,0) 70%),
-    radial-gradient(34% 38% at 18% 84%,rgba(31,69,208,.9) 0%,rgba(31,69,208,0) 70%),
-    linear-gradient(135deg,#17213c,#0e1220);
-  --plate-anim:plateFlowC;--plate-dur:15s;--plate-sheen-dur:9s;--plate-sheen:.36;
+    radial-gradient(42% 46% at 22% 28%,rgba(70,110,255,.95) 0%,rgba(70,110,255,0) 68%),
+    radial-gradient(38% 42% at 82% 20%,rgba(214,64,255,.82) 0%,rgba(214,64,255,0) 70%),
+    radial-gradient(42% 44% at 70% 82%,rgba(31,224,255,.62) 0%,rgba(31,224,255,0) 70%),
+    radial-gradient(34% 38% at 18% 84%,rgba(255,64,144,.5) 0%,rgba(255,64,144,0) 70%);
+  --plate-core:150,145,255;
+  --orb-a:120,160,255;--orb-b:224,108,255;--orb-c:76,226,255;
+  --plate-anim:platePlasmaC;--plate-dur:12s;--plate-sheen-dur:8s;--plate-heat-dur:5.5s;--orb-motion:plateOrbRiseC;
   border-color:rgba(232,236,242,.34);
-  box-shadow:0 24px 40px -30px rgba(0,0,0,.8);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 24px 54px -26px rgba(72,90,255,.65);
 }
-.plate-liquid--ai::after{mix-blend-mode:screen}
 .plate-liquid--social{
-  --plate-bg:#e1e9fb;
+  --plate-bg:
+    radial-gradient(82% 62% at 50% 106%,rgba(255,160,120,.48) 0%,rgba(255,160,120,0) 64%),
+    radial-gradient(95% 85% at 48% 40%,rgba(120,45,140,.42) 0%,rgba(120,45,140,0) 72%),
+    linear-gradient(160deg,#130a24 0%,#2a1644 52%,#0d0819 100%);
   --plate-blobs:
-    radial-gradient(38% 42% at 24% 22%,rgba(31,69,208,.62) 0%,rgba(31,69,208,0) 68%),
-    radial-gradient(40% 44% at 80% 28%,rgba(86,190,204,.72) 0%,rgba(86,190,204,0) 70%),
-    radial-gradient(44% 46% at 68% 84%,rgba(179,196,255,.82) 0%,rgba(179,196,255,0) 70%),
-    radial-gradient(34% 38% at 16% 82%,rgba(250,190,145,.7) 0%,rgba(250,190,145,0) 70%),
-    linear-gradient(135deg,#f2f5ff,#dbe5fb);
-  --plate-anim:plateFlowD;--plate-dur:24s;--plate-sheen-dur:14s;
+    radial-gradient(38% 42% at 24% 22%,rgba(255,96,144,.78) 0%,rgba(255,96,144,0) 68%),
+    radial-gradient(40% 44% at 80% 28%,rgba(255,176,92,.66) 0%,rgba(255,176,92,0) 70%),
+    radial-gradient(44% 46% at 68% 84%,rgba(143,92,255,.88) 0%,rgba(143,92,255,0) 70%),
+    radial-gradient(30% 34% at 16% 78%,rgba(56,196,255,.52) 0%,rgba(56,196,255,0) 70%);
+  --plate-core:255,170,112;
+  --orb-a:255,138,170;--orb-b:255,196,112;--orb-c:166,142,255;
+  --plate-anim:platePlasmaD;--plate-dur:17s;--plate-sheen-dur:13s;--plate-heat-dur:8.5s;--orb-motion:plateOrbRiseA;
 }
 .plate-liquid--elena{
-  --plate-bg:#e8ecfb;
+  --plate-bg:
+    radial-gradient(82% 62% at 50% 106%,rgba(255,170,110,.42) 0%,rgba(255,170,110,0) 64%),
+    radial-gradient(95% 85% at 45% 38%,rgba(44,28,110,.45) 0%,rgba(44,28,110,0) 72%),
+    linear-gradient(160deg,#0d0920 0%,#28184d 52%,#0b0718 100%);
   --plate-blobs:
-    radial-gradient(38% 44% at 26% 18%,rgba(31,69,208,.7) 0%,rgba(31,69,208,0) 68%),
-    radial-gradient(40% 44% at 78% 24%,rgba(158,145,255,.78) 0%,rgba(158,145,255,0) 70%),
-    radial-gradient(46% 48% at 62% 82%,rgba(246,158,127,.68) 0%,rgba(246,158,127,0) 70%),
-    radial-gradient(36% 40% at 14% 76%,rgba(255,222,165,.72) 0%,rgba(255,222,165,0) 70%),
-    linear-gradient(150deg,#f3f5ff,#dfe6fb);
-  --plate-anim:plateFlowE;--plate-dur:17s;--plate-sheen-dur:10s;
+    radial-gradient(38% 44% at 26% 18%,rgba(128,112,255,.88) 0%,rgba(128,112,255,0) 68%),
+    radial-gradient(40% 44% at 78% 24%,rgba(255,112,138,.7) 0%,rgba(255,112,138,0) 70%),
+    radial-gradient(46% 48% at 62% 82%,rgba(255,196,100,.62) 0%,rgba(255,196,100,0) 70%),
+    radial-gradient(32% 36% at 14% 76%,rgba(72,192,255,.48) 0%,rgba(72,192,255,0) 70%);
+  --plate-core:255,174,116;
+  --orb-a:148,140,255;--orb-b:255,142,160;--orb-c:255,198,112;
+  --plate-anim:platePlasmaE;--plate-dur:14s;--plate-sheen-dur:9s;--plate-heat-dur:6.5s;--orb-motion:plateOrbRiseB;
 }
 .plate-liquid--vera{
-  --plate-bg:#e5f2ef;
+  --plate-bg:
+    radial-gradient(82% 62% at 50% 106%,rgba(86,230,208,.4) 0%,rgba(86,230,208,0) 64%),
+    radial-gradient(95% 85% at 45% 40%,rgba(20,90,100,.42) 0%,rgba(20,90,100,0) 72%),
+    linear-gradient(160deg,#04161a 0%,#0b3038 52%,#031014 100%);
   --plate-blobs:
-    radial-gradient(40% 44% at 74% 18%,rgba(18,132,140,.68) 0%,rgba(18,132,140,0) 68%),
-    radial-gradient(38% 42% at 22% 28%,rgba(59,108,220,.66) 0%,rgba(59,108,220,0) 70%),
-    radial-gradient(44% 46% at 68% 82%,rgba(186,158,255,.68) 0%,rgba(186,158,255,0) 70%),
-    radial-gradient(36% 40% at 16% 80%,rgba(255,214,190,.72) 0%,rgba(255,214,190,0) 70%),
-    linear-gradient(140deg,#f1fbf8,#d7eceb);
-  --plate-anim:plateFlowF;--plate-dur:20s;--plate-sheen-dur:15s;
+    radial-gradient(40% 44% at 74% 18%,rgba(38,214,196,.8) 0%,rgba(38,214,196,0) 68%),
+    radial-gradient(38% 42% at 22% 28%,rgba(62,132,255,.72) 0%,rgba(62,132,255,0) 70%),
+    radial-gradient(44% 46% at 68% 82%,rgba(172,110,255,.64) 0%,rgba(172,110,255,0) 70%),
+    radial-gradient(32% 36% at 16% 80%,rgba(255,198,120,.48) 0%,rgba(255,198,120,0) 70%);
+  --plate-core:84,226,208;
+  --orb-a:80,232,214;--orb-b:108,160,255;--orb-c:190,144,255;
+  --plate-anim:platePlasmaF;--plate-dur:16s;--plate-sheen-dur:11s;--plate-heat-dur:7.5s;--orb-motion:plateOrbRiseC;
 }
 @media (prefers-reduced-motion:no-preference){
-  .plate-liquid::before{animation:var(--plate-anim,plateFlowA) var(--plate-dur,18s) ease-in-out infinite alternate}
-  .plate-liquid::after{animation:plateSheen var(--plate-sheen-dur,11s) ease-in-out infinite}
-  @keyframes plateFlowA{0%{transform:translate3d(-7%,-5%,0) rotate(-10deg) scale(1.06)}50%{transform:translate3d(4%,2%,0) rotate(3deg) scale(1.14)}100%{transform:translate3d(-2%,6%,0) rotate(12deg) scale(1.09)}}
-  @keyframes plateFlowB{0%{transform:translate3d(6%,-4%,0) rotate(8deg) scale(1.1)}50%{transform:translate3d(-5%,3%,0) rotate(-4deg) scale(1.18)}100%{transform:translate3d(2%,5%,0) rotate(-12deg) scale(1.07)}}
-  @keyframes plateFlowC{0%{transform:translate3d(-5%,4%,0) rotate(-6deg) scale(1.12)}50%{transform:translate3d(5%,-4%,0) rotate(6deg) scale(1.18)}100%{transform:translate3d(-3%,-6%,0) rotate(14deg) scale(1.08)}}
-  @keyframes plateFlowD{0%{transform:translate3d(4%,5%,0) rotate(10deg) scale(1.08)}50%{transform:translate3d(-6%,-2%,0) rotate(-5deg) scale(1.16)}100%{transform:translate3d(3%,-5%,0) rotate(-12deg) scale(1.1)}}
-  @keyframes plateFlowE{0%{transform:translate3d(-6%,2%,0) rotate(6deg) scale(1.1)}50%{transform:translate3d(3%,-5%,0) rotate(-7deg) scale(1.17)}100%{transform:translate3d(5%,5%,0) rotate(4deg) scale(1.08)}}
-  @keyframes plateFlowF{0%{transform:translate3d(5%,-3%,0) rotate(-8deg) scale(1.12)}50%{transform:translate3d(-4%,4%,0) rotate(5deg) scale(1.06)}100%{transform:translate3d(-6%,-4%,0) rotate(13deg) scale(1.16)}}
-  @keyframes plateSheen{0%,12%{transform:translateX(-65%) rotate(.001deg)}70%,100%{transform:translateX(65%) rotate(.001deg)}}
+  .plate-liquid::before{animation:var(--plate-anim,platePlasmaA) var(--plate-dur,16s) ease-in-out infinite alternate}
+  .plate-liquid::after{animation:plateLampHeat var(--plate-heat-dur,7s) ease-in-out infinite alternate,plateSheen var(--plate-sheen-dur,11s) ease-in-out infinite}
+  .plate-orb{animation:var(--orb-motion,plateOrbRiseA) var(--orb-dur,10s) cubic-bezier(.35,.05,.35,1) infinite;animation-delay:var(--orb-delay,-2s)}
+  @keyframes platePlasmaA{0%{transform:translate3d(-9%,-6%,0) rotate(-14deg) scale(1.04)}45%{transform:translate3d(6%,3%,0) rotate(8deg) scale(1.16)}100%{transform:translate3d(-3%,7%,0) rotate(18deg) scale(1.08)}}
+  @keyframes platePlasmaB{0%{transform:translate3d(8%,-5%,0) rotate(12deg) scale(1.1)}50%{transform:translate3d(-6%,4%,0) rotate(-8deg) scale(1.18)}100%{transform:translate3d(3%,6%,0) rotate(-16deg) scale(1.06)}}
+  @keyframes platePlasmaC{0%{transform:translate3d(-6%,5%,0) rotate(-10deg) scale(1.08)}50%{transform:translate3d(7%,-5%,0) rotate(10deg) scale(1.22)}100%{transform:translate3d(-4%,-7%,0) rotate(18deg) scale(1.1)}}
+  @keyframes platePlasmaD{0%{transform:translate3d(5%,6%,0) rotate(14deg) scale(1.06)}50%{transform:translate3d(-7%,-3%,0) rotate(-7deg) scale(1.18)}100%{transform:translate3d(4%,-6%,0) rotate(-16deg) scale(1.1)}}
+  @keyframes platePlasmaE{0%{transform:translate3d(-7%,3%,0) rotate(8deg) scale(1.08)}50%{transform:translate3d(4%,-6%,0) rotate(-10deg) scale(1.2)}100%{transform:translate3d(6%,6%,0) rotate(7deg) scale(1.06)}}
+  @keyframes platePlasmaF{0%{transform:translate3d(6%,-4%,0) rotate(-12deg) scale(1.1)}50%{transform:translate3d(-5%,5%,0) rotate(7deg) scale(1.05)}100%{transform:translate3d(-7%,-5%,0) rotate(15deg) scale(1.2)}}
+  @keyframes plateSheen{0%,10%{background-position:50% 50%,50% 50%,150% 50%;opacity:.55}45%{opacity:1}65%,100%{background-position:50% 50%,50% 50%,-55% 50%;opacity:.55}}
+  @keyframes plateLampHeat{0%,100%{transform:scale(.96)}50%{transform:scale(1.06)}}
+  @keyframes plateOrbRiseA{
+    0%{bottom:-22%;opacity:0;transform:translate3d(0,0,0) scale(.45)}
+    9%{opacity:.95}
+    38%{opacity:.9;transform:translate3d(var(--orb-drift,16px),0,0) scale(1.04)}
+    68%{opacity:.75;transform:translate3d(calc(var(--orb-drift,16px) * -.65),0,0) scale(.94)}
+    100%{bottom:112%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * .5),0,0) scale(.7)}
+  }
+  @keyframes plateOrbRiseB{
+    0%{bottom:-24%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -1),0,0) scale(.5)}
+    12%{opacity:.9}
+    46%{opacity:.95;transform:translate3d(var(--orb-drift,16px),0,0) scale(1.02)}
+    74%{opacity:.65;transform:translate3d(calc(var(--orb-drift,16px) * -.3),0,0) scale(.9)}
+    100%{bottom:114%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -1),0,0) scale(.72)}
+  }
+  @keyframes plateOrbRiseC{
+    0%{bottom:-20%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * .6),0,0) scale(.55)}
+    8%{opacity:1}
+    35%{opacity:.85;transform:translate3d(calc(var(--orb-drift,16px) * -.8),0,0) scale(1.1)}
+    62%{opacity:.9;transform:translate3d(var(--orb-drift,16px),0,0) scale(.98)}
+    100%{bottom:116%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -.4),0,0) scale(.65)}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .plate-orb{opacity:.55;bottom:auto}
+  .plate-orb--a{top:26%}
+  .plate-orb--b{top:54%;left:66%}
+  .plate-orb--c{top:14%;left:34%}
 }
 @media (max-width:720px){
-  .plate-liquid::before{filter:blur(16px) saturate(1.12)}
+  .plate-liquid::before{filter:blur(18px) saturate(1.4) brightness(1.05)}
 }
 
 /* ---------- отзывы заказчиков на Kwork ---------- */
