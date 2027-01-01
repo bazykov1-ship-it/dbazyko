@@ -724,8 +724,62 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     if (animBaseInput) { animBaseInput.disabled = includesBasicAnim; if (includesBasicAnim) animBaseInput.value = '0'; }
     var basePrice = parseInt(plat === 'html' && base.dataset.priceHtml ? base.dataset.priceHtml : base.dataset.price, 10) || 0;
     var items = [];
-    var baseAmount = basePrice;
-    if (!(base.value === 'refine' && basePrice === 0)) items.push({ label: 'База: ' + base.dataset.title, amount: baseAmount });
+    var blockP = priceOf('block', plat);
+    var catStructEl = form.elements['catalog_structure'];
+    var withCatStructure = !!(catStructEl && catStructEl.checked);
+    if (base.value === 'landing') {
+      items.push({ label: 'Шапка (1 блок)', amount: blockP });
+      items.push({ label: 'Подвал (1 блок)', amount: blockP });
+      items.push({ label: 'Главный экран (1 блок)', amount: blockP });
+      items.push({ label: 'Форма заявки (1 блок)', amount: blockP });
+      items.push({ label: '4 других уникальных блока × ' + rub(blockP), amount: blockP * 4 });
+    } else if (base.value === 'multipage') {
+      items.push({ label: 'Шапка (1 блок, общая для всего сайта)', amount: blockP });
+      items.push({ label: 'Подвал (1 блок, общий для всего сайта)', amount: blockP });
+      items.push({ label: 'Главный экран (1 блок)', amount: blockP });
+      items.push({ label: 'Форма заявки (1 блок)', amount: blockP });
+      items.push({ label: '16 других уникальных блоков × ' + rub(blockP), amount: blockP * 16 });
+    } else if (base.value === 'catalog') {
+      items.push({ label: 'Шапка (общая для всего сайта)', amount: blockP });
+      items.push({ label: 'Подвал (общий для всего сайта)', amount: blockP });
+      items.push({ label: 'Главный экран (1 блок)', amount: blockP });
+      items.push({ label: 'Витрина (1 блок)', amount: blockP });
+      items.push({ label: 'Типовая страница карточки товара', amount: blockP });
+      items.push({ label: 'Форма заявки', amount: blockP });
+      items.push({ label: '13 других уникальных блоков каталога × ' + rub(blockP), amount: blockP * 13 });
+      if (withCatStructure) items.push({ label: 'Структура каталога: разделы, категории, навигация', amount: 6000 });
+    } else if (base.value === 'shop') {
+      items.push({ label: 'Шапка (общая для всего сайта)', amount: blockP });
+      items.push({ label: 'Подвал (общий для всего сайта)', amount: blockP });
+      items.push({ label: 'Главный экран (1 блок)', amount: blockP });
+      items.push({ label: 'Форма заявки', amount: blockP });
+      items.push({ label: 'Блок с корзиной и оформлением заказа (1 блок)', amount: blockP });
+      items.push({ label: '20 уникальных блоков, включая блоки витрины и оформления × ' + rub(blockP), amount: blockP * 20 });
+      items.push({ label: 'Одна типовая страница карточки товара', amount: blockP });
+      if (withCatStructure) items.push({ label: 'Структура каталога: разделы, категории, навигация', amount: 6000 });
+    } else if (base.value === 'school') {
+      items.push({ label: 'Шапка (1 блок)', amount: blockP });
+      items.push({ label: 'Подвал с кнопкой «Личный кабинет» (1 блок)', amount: blockP });
+      items.push({ label: 'Главный экран (1 блок)', amount: blockP });
+      items.push({ label: 'Форма заявки (1 блок)', amount: blockP });
+      items.push({ label: '26 уникальных блоков × ' + rub(blockP), amount: blockP * 26 });
+      items.push({ label: 'Личный кабинет и курсы Tilda: подключение и базовая настройка', amount: 0, display: 'включено' });
+    } else if (base.value === 'card') {
+      items.push({ label: 'Шапка (1 блок)', amount: blockP });
+      items.push({ label: 'Подвал (1 блок)', amount: blockP });
+      items.push({ label: 'Главный экран (1 блок)', amount: blockP });
+      items.push({ label: 'Базовая анимация', amount: priceOf('animBasePage', plat) });
+    } else if (base.value === 'markup') {
+      var markP = priceOf('markupBlock', plat);
+      items.push({ label: 'Шапка (1 блок)', amount: markP });
+      items.push({ label: 'Подвал (1 блок)', amount: markP });
+      items.push({ label: '6 блоков вёрстки × ' + rub(markP), amount: markP * 6 });
+    } else if (base.value === 'copy') {
+      var copyP = priceOf('copyBlock', plat);
+      items.push({ label: 'Шапка (1 блок)', amount: copyP });
+      items.push({ label: 'Подвал (1 блок)', amount: copyP });
+      items.push({ label: '4 блока копии × ' + rub(copyP), amount: copyP * 4 });
+    }
     var blocks = num('extra_blocks', 50);
     var typicalPages = num('typical_pages', 50);
     var products = num('products', 500);
@@ -748,10 +802,6 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       if (heroEl && heroEl.checked) items.push({ label: 'Главный экран', amount: priceOf('refineHero', plat) });
       if (formEl && formEl.checked) items.push({ label: 'Форма заявки', amount: priceOf('refineForm', plat) });
       if (widgetEl && widgetEl.checked) items.push({ label: 'Виджет на сайт', amount: priceOf('widget', plat) });
-    }
-    if (base.value === 'catalog' || base.value === 'shop') {
-      var catStructEl = form.elements['catalog_structure'];
-      if (catStructEl && !catStructEl.checked) items.push({ label: 'Без структуры каталога', amount: -6000 });
     }
     if (blocks) items.push({ label: (base.value === 'school' ? 'Дополнительные уникальные блоки' : base.value === 'markup' ? 'Дополнительные блоки вёрстки' : base.value === 'copy' ? 'Дополнительные блоки копии' : 'Уникальные блоки') + ': ' + blocks + ' × ' + rub(blockPrice), amount: blocks * blockPrice });
     if (typicalPages) items.push({ label: 'Типовые страницы с заменой текста: ' + typicalPages + ' × ' + rub(priceOf('typicalPage', plat)), amount: typicalPages * priceOf('typicalPage', plat) });
@@ -786,10 +836,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var total = items.reduce(function(s, x){ return s + x.amount; }, 0);
     totalEl.textContent = rub(total);
     breakdownEl.innerHTML = items.map(function(x){
-      return '<li><span>' + x.label + '</span><strong>' + rub(x.amount) + '</strong></li>';
+      return '<li><span>' + x.label + '</span><strong>' + (x.display || rub(x.amount)) + '</strong></li>';
     }).join('');
     var lines = ['Расчёт стоимости сайта (ориентир)', 'Площадка: ' + (plat === 'html' ? 'HTML / кастомный сайт' : plat === 'existing' ? 'Сайт уже есть / не знаю площадку' : 'Tilda')];
-    items.forEach(function(x){ lines.push(x.label + ' — ' + rub(x.amount)); });
+    items.forEach(function(x){ lines.push(x.label + ' — ' + (x.display || rub(x.amount))); });
     lines.push('ИТОГО: ' + rub(total));
     lines.push('Оплата: 100% предоплата. Итоговая стоимость — после брифа и согласования объёма.');
     summaryEl.textContent = lines.join('\n');
