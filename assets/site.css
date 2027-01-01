@@ -398,6 +398,7 @@ ul,ol{margin:0;padding:0}
 .calc-check-included{background:var(--paper-2);border-style:dashed;cursor:default}
 .calc-check-included input:disabled{opacity:.7}
 .calc-check-included em{color:var(--muted);font-weight:500}
+.calc-check-gift{background:var(--paper-2);cursor:default}
 .calc-total{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:14px 24px;align-items:center;padding:24px 26px;border-radius:var(--radius);background:var(--dark);color:var(--on-dark)}
 .calc-total-label{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:6px}
 .calc-total-value{font-family:var(--font-display);font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}

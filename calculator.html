@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=89138fc2">
+<link rel="stylesheet" href="assets/site.css?v=74aa6645">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -158,7 +158,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
               <span class="calc-option-body"><span class="calc-option-title">Онлайн-школа</span><span class="calc-option-note">от 45 000 ₽: 30 блоков — шапка, подвал (с кнопкой «Личный кабинет»), главный экран, форма заявки и 26 уникальных блоков по 1 500 ₽ + личный кабинет и курсы Tilda</span><span class="calc-option-price">от 45 000 ₽</span></span>
             </label>
             <label class="calc-option">
-              <input type="radio" name="calc_base" value="refine" data-price="0" data-title="Доработка и дополнительные услуги" data-includes="услуги, не вошедшие в другие разделы: правки, блоки, тексты, SEO, аналитика и подключение сервисов. Простые правки — 500 ₽ за 1–2 замены: телефон, контакты, картинки, текст; шапка — 1 500 ₽; подвал — 1 500 ₽; главный экран — 1 500 ₽; форма заявки — 1 500 ₽; уникальный блок — 1 500 ₽/шт.; типовая страница с заменой текста — 1 500 ₽/шт.; виджет — 1 000 ₽; добавить товары в каталог — 300 ₽/шт. только на Tilda. Точный объём согласуем после просмотра сайта.">
+              <input type="radio" name="calc_base" value="refine" data-price="0" data-title="Доработка и дополнительные услуги" data-includes="услуги, не вошедшие в другие разделы: правки, блоки, тексты, SEO, аналитика и подключение сервисов. Простые правки — 500 ₽ за 1–2 замены (можно несколько раз): телефон, контакты, картинки, текст; шапка — 1 500 ₽; подвал — 1 500 ₽; главный экран — 1 500 ₽; форма заявки — 1 500 ₽; уникальный блок — 1 500 ₽/шт.; типовая страница с заменой текста — 1 500 ₽/шт.; виджет — 1 000 ₽; добавить товары в каталог — 300 ₽/шт. только на Tilda. Точный объём согласуем после просмотра сайта.">
               <span class="calc-option-body"><span class="calc-option-title">Доработка и дополнительные услуги</span><span class="calc-option-note">простые правки — от 500 ₽; шапка, подвал, главный экран, форма заявки — по 1 500 ₽; уникальный блок — 1 500 ₽/шт.; типовая страница — 1 500 ₽/шт.; виджет — 1 000 ₽; товары в каталог — 300 ₽/шт. только на Tilda</span><span class="calc-option-price">от 500 ₽</span></span>
             </label>
             <label class="calc-option">
@@ -330,7 +330,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   var statusEl = document.getElementById('calcStatus');
   var copyBtn = document.getElementById('calcCopy');
   var compositionEl = document.getElementById('calcComposition');
-  var savedFields = { extra_blocks: 0, typical_pages: 0, products: 0 };
+  var savedFields = { extra_blocks: 0, typical_pages: 0, products: 0, refine_simple_qty: 1 };
   var savedChecks = { refine_simple: true, refine_top: false, refine_bottom: false, refine_hero: false, refine_form: false, refine_widget: false, catalog_structure: true };
   var lastCompositionKey = '';
   var lastBaseValue = '';
@@ -379,6 +379,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   };
   var adprepPrev = null;
   var adprepRefineHandled = false;
+  var giftForced = false;
   var HINT_KEYS = {
     'calc-blocks': 'block', 'calc-typical-pages': 'typicalPage', 'calc-products': 'product',
     'calc-articles': 'articles', 'calc-anim-base-pages': 'animBasePage', 'calc-anim-light-blocks': 'animLightBlock', 'calc-anim-medium-blocks': 'animMediumBlock', 'calc-anim-complex-blocks': 'animComplexBlock'
@@ -415,7 +416,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     for (var i = 0; i < inputs.length; i++) wrapNumberInput(inputs[i]);
   }
   function saveCompositionFields(){
-    ['extra_blocks', 'typical_pages', 'products'].forEach(function(n){
+    ['extra_blocks', 'typical_pages', 'products', 'refine_simple_qty'].forEach(function(n){
       var el = form.elements[n];
       if (el) savedFields[n] = parseInt(el.value, 10) || 0;
     });
@@ -515,6 +516,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       note = 'В базе 8 блоков: шапка (1 блок) + подвал (1 блок) + 6 блоков вёрстки по 1 000 ₽ = 8 000 ₽. Каждый дополнительный блок — 1 000 ₽. Адаптив и форма обсуждаются отдельно.';
     } else if (base.value === 'refine') {
       check('refine_simple', 'Простые правки: 1–2 замены', 'телефон, контакты, картинки, текст', '+500 ₽', 'calc-refine-simple', savedChecks.refine_simple !== false);
+      field('refine_simple_qty', 'Простые правки — сколько раз', '+500 ₽ / шт.', 50, 'calc-refine-simple-qty');
       check('refine_top', 'Шапка', 'новая шапка для сайта: логотип, меню и кнопка', '+1 500 ₽', 'calc-refine-top', !!savedChecks.refine_top);
       check('refine_bottom', 'Подвал', 'новый подвал для сайта: контакты, ссылки, реквизиты', '+1 500 ₽', 'calc-refine-bottom', !!savedChecks.refine_bottom);
       check('refine_hero', 'Главный экран (1 блок)', 'первый экран сайта: заголовок, подзаголовок и кнопка', '+1 500 ₽', 'calc-refine-hero', !!savedChecks.refine_hero);
@@ -527,7 +529,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       } else {
         savedFields.products = 0;
       }
-      note = (plat === 'existing' ? 'Сайт уже есть — посмотрим его и уточним объём работ. ' : '') + 'Услуги, не вошедшие в другие разделы. Простые правки — 500 ₽ за 1–2 замены (телефон, контакты, картинки, текст). Шапка — 1 500 ₽, подвал — 1 500 ₽, главный экран — 1 500 ₽, форма заявки — 1 500 ₽. Уникальный блок — 1 500 ₽/шт., типовая страница с заменой текста — 1 500 ₽/шт. Виджет на сайт — 1 000 ₽. Добавить товары в каталог можно только на Tilda — 300 ₽/шт. Дополнительно в шагах 2–4 можно выбрать Метрику, Вебмастер и Google Search Console, тексты, SEO, помощь с доменом и анимацию — цены зависят от площадки.';
+      note = (plat === 'existing' ? 'Сайт уже есть — посмотрим его и уточним объём работ. ' : '') + 'Услуги, не вошедшие в другие разделы. Простые правки — 500 ₽ за 1–2 замены (телефон, контакты, картинки, текст); можно заказать несколько раз — каждая по 500 ₽. Шапка — 1 500 ₽, подвал — 1 500 ₽, главный экран — 1 500 ₽, форма заявки — 1 500 ₽. Уникальный блок — 1 500 ₽/шт., типовая страница с заменой текста — 1 500 ₽/шт. Виджет на сайт — 1 000 ₽. Добавить товары в каталог можно только на Tilda — 300 ₽/шт. Дополнительно в шагах 2–4 можно выбрать Метрику, Вебмастер и Google Search Console, тексты, SEO, помощь с доменом и анимацию — цены зависят от площадки.';
     } else if (base.value === 'copy') {
       rows.push(['Шапка (1 блок)', '1 000 ₽']);
       rows.push(['Подвал (1 блок)', '1 000 ₽']);
@@ -653,7 +655,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var compKey = plat + ':' + base.value;
     if (compositionEl && compKey !== lastCompositionKey) {
       if (lastBaseValue && base.value !== lastBaseValue) {
-        savedFields = { extra_blocks: 0, typical_pages: 0, products: 0 };
+        savedFields = { extra_blocks: 0, typical_pages: 0, products: 0, refine_simple_qty: 1 };
       } else {
         saveCompositionFields();
       }
@@ -910,17 +912,26 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var blockPrice = priceOf(base.value === 'markup' ? 'markupBlock' : base.value === 'copy' ? 'copyBlock' : 'block', plat);
     if (base.value === 'refine') {
       var simpleEl = form.elements['refine_simple'];
+      var simpleQtyEl = form.elements['refine_simple_qty'];
+      if (simpleQtyEl) {
+        simpleQtyEl.min = '1';
+        simpleQtyEl.disabled = !(simpleEl && simpleEl.checked);
+      }
       var topEl = form.elements['refine_top'];
       var bottomEl = form.elements['refine_bottom'];
       var heroEl = form.elements['refine_hero'];
       var formEl = form.elements['refine_form'];
       var widgetEl = form.elements['refine_widget'];
-      if (simpleEl && simpleEl.checked) items.push({ label: 'Простые правки (1–2 замены)', amount: priceOf('refineSimple', plat) });
+      if (simpleEl && simpleEl.checked) {
+        var simpleQty = num('refine_simple_qty', 50);
+        if (simpleQty < 1) simpleQty = 1;
+        items.push({ label: 'Простые правки (1–2 замены)' + (simpleQty > 1 ? ': ' + simpleQty + ' × ' + rub(priceOf('refineSimple', plat)) : ''), amount: simpleQty * priceOf('refineSimple', plat), key: 'refine_simple' });
+      }
       if (topEl && topEl.checked) items.push({ label: 'Шапка', amount: priceOf('refineTop', plat) });
       if (bottomEl && bottomEl.checked) items.push({ label: 'Подвал', amount: priceOf('refineBottom', plat) });
       if (heroEl && heroEl.checked) items.push({ label: 'Главный экран', amount: priceOf('refineHero', plat) });
       if (formEl && formEl.checked) items.push({ label: 'Форма заявки', amount: priceOf('refineForm', plat) });
-      if (widgetEl && widgetEl.checked) items.push({ label: 'Виджет на сайт', amount: priceOf('widget', plat) });
+      if (widgetEl && widgetEl.checked) items.push({ label: 'Виджет на сайт', amount: priceOf('widget', plat), key: 'refine_widget' });
     }
     if (blocks) items.push({ label: (base.value === 'school' ? 'Дополнительные уникальные блоки' : base.value === 'markup' ? 'Дополнительные блоки вёрстки' : base.value === 'copy' ? 'Дополнительные блоки копии' : 'Уникальные блоки') + ': ' + blocks + ' × ' + rub(blockPrice), amount: blocks * blockPrice });
     if (typicalPages) items.push({ label: 'Типовые страницы с заменой текста: ' + typicalPages + ' × ' + rub(priceOf('typicalPage', plat)), amount: typicalPages * priceOf('typicalPage', plat) });
@@ -951,14 +962,62 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         checkboxLabel = 'Сложная форма с калькулятором (' + (calcFormTierNames[String(calcFormTierPrice)] || 'простая') + ')';
         checkboxAmount = calcFormTierPrice;
       }
-      items.push({ label: checkboxLabel, amount: checkboxAmount });
+      items.push({ label: checkboxLabel, amount: checkboxAmount, key: keys[k] });
     }
     if (quizSteps) items.push({ label: 'Дополнительные шаги квиза: ' + quizSteps + ' × ' + rub(priceOf('quizStep', plat)), amount: quizSteps * priceOf('quizStep', plat) });
-    var subtotal = items.reduce(function(s, x){ return s + x.amount; }, 0);
-    if (form.elements['need_urgent'].checked) {
-      var urgent = Math.round(subtotal * 0.3 / 100) * 100;
-      items.push({ label: 'Срочность +30%', amount: urgent });
+    // Подарки при сумме 50 000 ₽ и больше: «Помощь с доменом» и «Виджет на сайт» — 0 ₽ в подарок
+    var GIFT_KEYS = { need_hosting: 1, need_widget: 1, refine_widget: 1 };
+    var giftHostingCb = form.elements['need_hosting'];
+    var giftNeedWidgetCb = form.elements['need_widget'];
+    var giftRefineWidgetCb = form.elements['refine_widget'];
+    var giftWidgetCb = base.value === 'refine' ? giftRefineWidgetCb : giftNeedWidgetCb;
+    function markGift(cb){
+      if (!cb) return;
+      cb.checked = true;
+      cb.disabled = true;
+      cb.dataset.gift = '1';
+      var lab = cb.closest('label');
+      if (lab) {
+        lab.classList.add('calc-check-gift');
+        var e = lab.querySelector('em');
+        if (e) e.textContent = '0 ₽ в подарок';
+      }
     }
+    function clearGift(cb, priceKey){
+      if (!cb) return;
+      cb.checked = false;
+      cb.dataset.gift = '';
+      cb.disabled = (cb === giftNeedWidgetCb && base.value === 'refine');
+      var lab = cb.closest('label');
+      if (lab) {
+        lab.classList.remove('calc-check-gift');
+        var e = lab.querySelector('em');
+        if (e) e.textContent = '+ ' + rub(priceOf(priceKey, plat));
+      }
+    }
+    var giftCoreSum = 0;
+    for (var gi = 0; gi < items.length; gi++) if (!GIFT_KEYS[items[gi].key]) giftCoreSum += items[gi].amount;
+    var urgentOn = form.elements['need_urgent'].checked;
+    var urgent = urgentOn ? Math.round(giftCoreSum * 0.3 / 100) * 100 : 0;
+    var giftEligible = (giftCoreSum + urgent) >= 50000;
+    if (giftEligible) {
+      markGift(giftHostingCb);
+      markGift(giftWidgetCb);
+      if (giftWidgetCb !== giftNeedWidgetCb && giftNeedWidgetCb && giftNeedWidgetCb.dataset.gift === '1') clearGift(giftNeedWidgetCb, 'widget');
+      if (giftWidgetCb !== giftRefineWidgetCb && giftRefineWidgetCb && giftRefineWidgetCb.dataset.gift === '1') clearGift(giftRefineWidgetCb, 'widget');
+      giftForced = true;
+      items = items.filter(function(x){ return !GIFT_KEYS[x.key]; });
+      items.push({ label: plat === 'tilda' ? 'Помощь с доменом' : 'Помощь с доменом и хостингом', amount: 0, display: '0 ₽ в подарок' });
+      items.push({ label: 'Виджет на сайт', amount: 0, display: '0 ₽ в подарок' });
+    } else if (giftForced) {
+      giftForced = false;
+      clearGift(giftHostingCb, 'hosting');
+      clearGift(giftNeedWidgetCb, 'widget');
+      clearGift(giftRefineWidgetCb, 'widget');
+      savedChecks.refine_widget = false;
+      items = items.filter(function(x){ return !GIFT_KEYS[x.key]; });
+    }
+    if (urgent) items.push({ label: 'Срочность +30%', amount: urgent });
     var total = items.reduce(function(s, x){ return s + x.amount; }, 0);
     totalEl.textContent = rub(total);
     breakdownEl.innerHTML = items.map(function(x){
