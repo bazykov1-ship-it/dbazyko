@@ -317,6 +317,7 @@ ul,ol{margin:0;padding:0}
 .calc-step{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:8px}
 .calc-help{margin:0 0 16px;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .calc-help-tight{margin:12px 0 0}
+.calc-articles-help{margin:12px 0 16px}
 .calc-base-info{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--paper);font-size:14px;line-height:1.5;color:var(--ink-2)}
 .calc-composition{margin:16px 0 0;padding:16px 18px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper)}
 .calc-composition h3{font-family:var(--font-display);font-size:20px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
