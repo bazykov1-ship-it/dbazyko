@@ -126,7 +126,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 
       <h2>3. Стоимость и порядок оплаты</h2>
       <p>3.1. Стоимость услуг определяется согласованным Заданием. НДС не облагается: применяется налог на профессиональный доход.</p>
-      <p>3.2. Если в Задании или переписке не указано иное, оплата производится в два этапа: 50% — предоплата до начала работ, 50% — после завершения работ и приёмки.</p>
+      <p>3.2. Если в Задании или переписке не указано иное, оплата производится в размере 100% предоплаты до начала работ.</p>
       <p>3.3. Оплата производится в безналичном порядке на банковский счёт Исполнителя. Обязанность по оплате считается исполненной с даты зачисления денег на счёт.</p>
       <p>3.4. При задержке оплаты или предоставления материалов более чем на 5 рабочих дней Исполнитель вправе приостановить работы. Срок оказания услуг продлевается на период задержки.</p>
       <p>3.5. Расходы на домен, хостинг, платные подписки, шрифты, изображения и иные сторонние сервисы не входят в стоимость услуг, если иное не указано в Задании.</p>
@@ -209,7 +209,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="offer.html">Публичная оферта</a> · <a href="https://dbazyko.payform.ru/rest/school/getPublicOffer?offerId=81577" target="_blank" rel="nofollow noopener">Оферта на оплату курса</a></span>
+    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="offer.html">Публичная оферта</a></span>
     <span>*Instagram принадлежит Meta, деятельность которой признана экстремистской и запрещена в РФ.</span>
   </div>
 </footer>
@@ -325,8 +325,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     }
     if (n === TOTAL) {
       var nm = form.elements['person_name'], ct = form.elements['contact'], cs = form.elements['consent'];
+      var ms = form.querySelector('input[name="messenger"]:checked');
       if (!nm || !nm.value.trim()) bad('person_name', 'Напишите имя.'); else setErr('person_name', '');
-      if (!ct || !ct.value.trim()) bad('contact', 'Укажите телефон или Telegram.'); else setErr('contact', '');
+      if (!ct || !ct.value.trim()) bad('contact', 'Укажите ник или номер телефона.'); else setErr('contact', '');
+      if (!ms) bad('messenger', 'Выберите мессенджер: Telegram, WhatsApp или MAX.'); else setErr('messenger', '');
       if (!cs || !cs.checked) bad('consent', 'Нужно согласие на обработку данных.'); else setErr('consent', '');
     }
     if (firstBad) {
@@ -454,7 +456,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     ]);
     sec('8. КОНТАКТЫ', [
       line('Имя', getVal('person_name')),
-      line('Телефон или Telegram', getVal('contact')),
+      line('Ник или номер', getVal('contact')),
+      line('Мессенджер', getRadio('messenger')),
       'Согласие на обработку персональных данных: да'
     ]);
     return L.join('\n').replace(/\s+$/, '') + '\n';

@@ -147,7 +147,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 
       <h2>7. Передача третьим лицам</h2>
       <p>7.1. Оператор не продаёт и не передаёт данные третьим лицам, кроме случаев, когда это нужно для работы сайта и оказания услуг или требуется по закону.</p>
-      <p>7.2. Для связи и хранения данных используются сервисы Telegram и Яндекс Почта; для аналитики — Яндекс Метрика, VK Pixel и Meta Pixel; для оплаты — платёжный сервис Payform. Эти сервисы обрабатывают данные по своим правилам и политикам.</p>
+      <p>7.2. Для связи и хранения данных используются сервисы Telegram, WhatsApp, MAX и Яндекс Почта; для аналитики — Яндекс Метрика, VK Pixel и Meta Pixel; для оплаты — платёжный сервис Payform. Эти сервисы обрабатывают данные по своим правилам и политикам.</p>
       <p>7.3. Некоторые из указанных сервисов находятся за пределами Российской Федерации, поэтому возможна передача данных за рубеж в объёме, необходимом для их работы.</p>
 
       <h2>8. Cookie и веб-аналитика</h2>
@@ -210,7 +210,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="offer.html">Публичная оферта</a> · <a href="https://dbazyko.payform.ru/rest/school/getPublicOffer?offerId=81577" target="_blank" rel="nofollow noopener">Оферта на оплату курса</a></span>
+    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="offer.html">Публичная оферта</a></span>
     <span>*Instagram принадлежит Meta, деятельность которой признана экстремистской и запрещена в РФ.</span>
   </div>
 </footer>
@@ -326,8 +326,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     }
     if (n === TOTAL) {
       var nm = form.elements['person_name'], ct = form.elements['contact'], cs = form.elements['consent'];
+      var ms = form.querySelector('input[name="messenger"]:checked');
       if (!nm || !nm.value.trim()) bad('person_name', 'Напишите имя.'); else setErr('person_name', '');
-      if (!ct || !ct.value.trim()) bad('contact', 'Укажите телефон или Telegram.'); else setErr('contact', '');
+      if (!ct || !ct.value.trim()) bad('contact', 'Укажите ник или номер телефона.'); else setErr('contact', '');
+      if (!ms) bad('messenger', 'Выберите мессенджер: Telegram, WhatsApp или MAX.'); else setErr('messenger', '');
       if (!cs || !cs.checked) bad('consent', 'Нужно согласие на обработку данных.'); else setErr('consent', '');
     }
     if (firstBad) {
@@ -455,7 +457,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     ]);
     sec('8. КОНТАКТЫ', [
       line('Имя', getVal('person_name')),
-      line('Телефон или Telegram', getVal('contact')),
+      line('Ник или номер', getVal('contact')),
+      line('Мессенджер', getRadio('messenger')),
       'Согласие на обработку персональных данных: да'
     ]);
     return L.join('\n').replace(/\s+$/, '') + '\n';

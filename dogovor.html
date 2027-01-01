@@ -42,7 +42,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '1763508151859604');
 fbq('track', 'PageView');
 </script>
-<noscript><img alt="" height="1" width="1" style="display:none"
+<noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
@@ -95,7 +95,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       <a href="social.html">Социальная работа</a>
       <a href="promty/index.html">Промты</a>
     </nav>
-    <a class="btn btn-primary btn-sm head-cta" href="brief.html">Заполнить бриф</a>
+    <a class="btn btn-primary btn-sm head-cta" href="brief.html"><span class="cta-lg">Заполнить бриф</span><span class="cta-sm">Бриф</span></a>
   </div>
 </header>
 <p class="embed-note" id="embedNote" hidden>Предпросмотр: разделы переключаются, а внешние ссылки откроются в браузере — кнопка «Открыть» у файла.</p>
@@ -124,7 +124,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 
       <h2>2. Стоимость и порядок оплаты</h2>
       <p>2.1. Стоимость услуг, сроки и порядок оплаты определяются Заданием. НДС не облагается (применяется налог на профессиональный доход).</p>
-      <p>2.2. Если в Задании не указано иное: 50% стоимости — предоплата до начала работ, 50% — после завершения работ и приёмки.</p>
+      <p>2.2. Если в Задании не указано иное, оплата производится в размере 100% предоплаты до начала работ.</p>
       <p>2.3. Оплата производится в безналичном порядке на банковский счёт Исполнителя, указанный в разделе 5. Обязанность по оплате считается исполненной с даты зачисления денег на счёт.</p>
       <p>2.4. При задержке оплаты или предоставления материалов более чем на 5 рабочих дней Исполнитель вправе приостановить работы. Срок оказания услуг продлевается на период задержки.</p>
       <p>2.5. Расходы на домен, хостинг, платные подписки, шрифты, изображения и иные сторонние сервисы не входят в стоимость услуг, если иное не указано в Задании.</p>
@@ -189,7 +189,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         </tbody>
       </table>
       <p>4. Общая стоимость услуг: ____________________ (______________________________________) руб. ______ коп. НДС не облагается.</p>
-      <p>5. Оплата: [ ] 50% предоплата, 50% после сдачи; [ ] 100% предоплата; [ ] иное: ____________________.</p>
+      <p>5. Оплата: 100% предоплата до начала работ, если в Задании не согласовано иное: ____________________.</p>
       <p>6. Срок оказания услуг: ______ (____________________) рабочих / календарных дней (нужное подчеркнуть) с даты поступления оплаты (предоплаты) и получения материалов.</p>
       <p>7. Контакты для связи: Исполнитель — Базыков Дмитрий Сергеевич, тел. +7 917 102-63-52, e-mail: dmitrij-bazykov@yandex.ru; Заказчик — ________________________________________________.</p>
       <p>8. Подписи:<br>
@@ -246,7 +246,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     </div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="https://dbazyko.payform.ru/rest/school/getPublicOffer?offerId=81577" target="_blank" rel="nofollow noopener">Публичная оферта</a></span>
+    <span>© 2026 Дмитрий Базыков · <a href="privacy.html">Политика конфиденциальности</a> · <a href="dogovor.html">Договор</a> · <a href="offer.html">Публичная оферта</a></span>
     <span>*Instagram принадлежит Meta, деятельность которой признана экстремистской и запрещена в РФ.</span>
   </div>
 </footer>
@@ -335,8 +335,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   function goStep(n, doScroll){
     if (n < 1) n = 1;
     if (n > TOTAL) n = TOTAL;
+    var dir = n >= step ? 'fwd' : 'back';
     step = n;
     for (var i = 0; i < steps.length; i++) steps[i].hidden = (i + 1) !== n;
+    if (steps[n - 1]) steps[n - 1].setAttribute('data-dir', dir);
     if (stepNowEl) stepNowEl.textContent = String(n);
     var lg = steps[n - 1].querySelector('legend');
     if (stepNameEl) stepNameEl.textContent = lg ? lg.textContent : '';
@@ -360,8 +362,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     }
     if (n === TOTAL) {
       var nm = form.elements['person_name'], ct = form.elements['contact'], cs = form.elements['consent'];
+      var ms = form.querySelector('input[name="messenger"]:checked');
       if (!nm || !nm.value.trim()) bad('person_name', 'Напишите имя.'); else setErr('person_name', '');
-      if (!ct || !ct.value.trim()) bad('contact', 'Укажите телефон или Telegram.'); else setErr('contact', '');
+      if (!ct || !ct.value.trim()) bad('contact', 'Укажите ник или номер телефона.'); else setErr('contact', '');
+      if (!ms) bad('messenger', 'Выберите мессенджер: Telegram, WhatsApp или MAX.'); else setErr('messenger', '');
       if (!cs || !cs.checked) bad('consent', 'Нужно согласие на обработку данных.'); else setErr('consent', '');
     }
     if (firstBad) {
@@ -489,7 +493,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     ]);
     sec('8. КОНТАКТЫ', [
       line('Имя', getVal('person_name')),
-      line('Телефон или Telegram', getVal('contact')),
+      line('Ник или номер', getVal('contact')),
+      line('Мессенджер', getRadio('messenger')),
       'Согласие на обработку персональных данных: да'
     ]);
     return L.join('\n').replace(/\s+$/, '') + '\n';
@@ -573,10 +578,27 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   onScroll();
 
   /* ---------- появление блоков при прокрутке ---------- */
-  if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    var revealEls = [].slice.call(document.querySelectorAll(
-      '.hero-copy, .hero-photo, .dirs, .about-grid, .block > .wrap > h2, .cards, .note, .steps, .faq, .cta-panel, .learn, .band-dark, .social-grid, .works, .price-card, .edu-list, .prose, .brief-card'
-    ));
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var revealSelectors = [
+      '.hero-copy', '.hero-photo', '.page-hero .wrap', '.about-grid', '.section-head',
+      '.block > .wrap > h2', '.note', '.cta-panel', '.learn', '.band-dark',
+      '.social-grid', '.price-card', '.edu-list', '.brief-card'
+    ];
+    var revealEls = [].slice.call(document.querySelectorAll(revealSelectors.join(',')));
+    // длинные статьи раскрываем по блокам, а не целиком
+    var proseBlocks = [].slice.call(document.querySelectorAll('.prose > *'));
+    // карточки и пункты внутри групп — с небольшой задержкой по очереди
+    var groups = [].slice.call(document.querySelectorAll('.dirs, .cards, .steps, .works, .kwork-reviews, .reviews, .faq'));
+    var groupItems = [];
+    for (var gi = 0; gi < groups.length; gi++) {
+      var kids = [].slice.call(groups[gi].children);
+      for (var ki = 0; ki < kids.length; ki++) {
+        kids[ki].style.setProperty('--d', (Math.min(ki, 5) * 65) + 'ms');
+        groupItems.push(kids[ki]);
+      }
+    }
+    revealEls = revealEls.concat(proseBlocks, groupItems);
     if (revealEls.length) {
       document.documentElement.classList.add('anim');
       var revealIO = new IntersectionObserver(function(entries){
@@ -588,10 +610,179 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         }
       }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
       for (var ri = 0; ri < revealEls.length; ri++) {
+        if (revealEls[ri].classList.contains('reveal')) continue;
         revealEls[ri].classList.add('reveal');
         revealIO.observe(revealEls[ri]);
       }
     }
+  }
+
+  /* ---------- оживающие цифры в первом экране ---------- */
+  var counters = [].slice.call(document.querySelectorAll('.hero-facts [data-count]'));
+  if (counters.length && !reducedMotion) {
+    var fmtNum = function(v, dec){
+      return (dec ? v.toFixed(dec) : String(Math.round(v))).replace('.', ',');
+    };
+    var runCounter = function(el){
+      if (el.getAttribute('data-count-state') === 'run') return;
+      el.setAttribute('data-count-state', 'run');
+      var end = parseFloat(el.getAttribute('data-count')) || 0;
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var dur = 1400, start = null;
+      var tick = function(ts){
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtNum(end * eased, dec);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = fmtNum(end, dec);
+      };
+      el.textContent = fmtNum(0, dec);
+      requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      var countIO = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { runCounter(entries[i].target); countIO.unobserve(entries[i].target); }
+        }
+      }, { threshold: 0.35 });
+      for (var ci = 0; ci < counters.length; ci++) countIO.observe(counters[ci]);
+    } else {
+      for (var cj = 0; cj < counters.length; cj++) runCounter(counters[cj]);
+    }
+  }
+
+  /* ---------- лёгкий параллакс фото в hero ---------- */
+  var heroEl = document.querySelector('.hero');
+  if (heroEl && !reducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var rafId = 0, lastX = 0, lastY = 0;
+    var applyPar = function(){
+      rafId = 0;
+      heroEl.style.setProperty('--px', lastX.toFixed(3));
+      heroEl.style.setProperty('--py', lastY.toFixed(3));
+    };
+    heroEl.addEventListener('pointermove', function(ev){
+      var r = heroEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      lastX = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
+      lastY = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', function(){
+      lastX = 0; lastY = 0;
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  /* ---------- шапка при прокрутке ---------- */
+  var headEl = document.querySelector('.site-head');
+  function onScroll(){
+    if (!headEl) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    headEl.classList.toggle('scrolled', y > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- появление блоков при прокрутке ---------- */
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var revealSelectors = [
+      '.hero-copy', '.hero-photo', '.page-hero .wrap', '.about-grid', '.section-head',
+      '.block > .wrap > h2', '.note', '.cta-panel', '.learn', '.band-dark',
+      '.social-grid', '.price-card', '.edu-list', '.brief-card'
+    ];
+    var revealEls = [].slice.call(document.querySelectorAll(revealSelectors.join(',')));
+    // длинные статьи раскрываем по блокам, а не целиком
+    var proseBlocks = [].slice.call(document.querySelectorAll('.prose > *'));
+    // карточки и пункты внутри групп — с небольшой задержкой по очереди
+    var groups = [].slice.call(document.querySelectorAll('.dirs, .cards, .steps, .works, .kwork-reviews, .reviews, .faq'));
+    var groupItems = [];
+    for (var gi = 0; gi < groups.length; gi++) {
+      var kids = [].slice.call(groups[gi].children);
+      for (var ki = 0; ki < kids.length; ki++) {
+        kids[ki].style.setProperty('--d', (Math.min(ki, 5) * 65) + 'ms');
+        groupItems.push(kids[ki]);
+      }
+    }
+    revealEls = revealEls.concat(proseBlocks, groupItems);
+    if (revealEls.length) {
+      document.documentElement.classList.add('anim');
+      var revealIO = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('in');
+            revealIO.unobserve(entries[i].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      for (var ri = 0; ri < revealEls.length; ri++) {
+        if (revealEls[ri].classList.contains('reveal')) continue;
+        revealEls[ri].classList.add('reveal');
+        revealIO.observe(revealEls[ri]);
+      }
+    }
+  }
+
+  /* ---------- оживающие цифры в первом экране ---------- */
+  var counters = [].slice.call(document.querySelectorAll('.hero-facts [data-count]'));
+  if (counters.length && !reducedMotion) {
+    var fmtNum = function(v, dec){
+      return (dec ? v.toFixed(dec) : String(Math.round(v))).replace('.', ',');
+    };
+    var runCounter = function(el){
+      if (el.getAttribute('data-count-state') === 'run') return;
+      el.setAttribute('data-count-state', 'run');
+      var end = parseFloat(el.getAttribute('data-count')) || 0;
+      var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var dur = 1400, start = null;
+      var tick = function(ts){
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtNum(end * eased, dec);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = fmtNum(end, dec);
+      };
+      el.textContent = fmtNum(0, dec);
+      requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      var countIO = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { runCounter(entries[i].target); countIO.unobserve(entries[i].target); }
+        }
+      }, { threshold: 0.35 });
+      for (var ci = 0; ci < counters.length; ci++) countIO.observe(counters[ci]);
+    } else {
+      for (var cj = 0; cj < counters.length; cj++) runCounter(counters[cj]);
+    }
+  }
+
+  /* ---------- лёгкий параллакс фото в hero ---------- */
+  var heroEl = document.querySelector('.hero');
+  if (heroEl && !reducedMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var rafId = 0, lastX = 0, lastY = 0;
+    var applyPar = function(){
+      rafId = 0;
+      heroEl.style.setProperty('--px', lastX.toFixed(3));
+      heroEl.style.setProperty('--py', lastY.toFixed(3));
+    };
+    heroEl.addEventListener('pointermove', function(ev){
+      var r = heroEl.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      lastX = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - 0.5) * 2));
+      lastY = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - 0.5) * 2));
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', function(){
+      lastX = 0; lastY = 0;
+      if (!rafId) rafId = requestAnimationFrame(applyPar);
+    });
   }
 })();
 </script>
@@ -739,7 +930,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   var box = document.getElementById('cookie');
   if (!box) return;
   function sync(){
-    if (box.hidden) document.documentElement.style.removeProperty('--cookie-h');
+    if (box.hidden || window.innerWidth > 640) document.documentElement.style.removeProperty('--cookie-h');
     else document.documentElement.style.setProperty('--cookie-h', box.offsetHeight + 'px');
   }
   if ('MutationObserver' in window) {
@@ -748,6 +939,39 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   window.addEventListener('resize', sync);
   window.addEventListener('load', sync);
   sync();
+})();
+</script>
+<script>
+(function(){
+  var slider = document.querySelector('[data-kwork-slider]');
+  if (!slider) return;
+  var track = slider.querySelector('.kwork-reviews');
+  var prev = slider.querySelector('[data-kwork-prev]');
+  var next = slider.querySelector('[data-kwork-next]');
+  if (!track || !prev || !next) return;
+  function maxScroll(){ return Math.max(0, track.scrollWidth - track.clientWidth); }
+  function update(){
+    prev.disabled = track.scrollLeft < 6;
+    next.disabled = track.scrollLeft > maxScroll() - 6;
+  }
+  function step(){
+    var card = track.querySelector('.kwork-review');
+    if (!card) return 340;
+    var cs = window.getComputedStyle(track);
+    var gap = parseFloat(cs.columnGap || cs.gap || '20') || 20;
+    return card.getBoundingClientRect().width + gap;
+  }
+  prev.addEventListener('click', function(){ track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function(){ track.scrollBy({ left: step(), behavior: 'smooth' }); });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>
+(function(){
+  var items = [].slice.call(document.querySelectorAll('.prog-timeline li'));
+  for (var i = 0; i < items.length; i++) items[i].style.setProperty('--i', i);
 })();
 </script>
 
