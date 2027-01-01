@@ -183,13 +183,13 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
           <p class="calc-help">SEO начинается с семантического ядра: собираем и проверяем запросы, группируем по страницам. Базовое SEO — это метатеги title и description, структура заголовков H1–H3, alt у изображений, canonical, robots.txt и sitemap.xml. Текстовый прототип — это семантическое ядро и тексты страниц; делаю его в HTML, подходит для сайта на Tilda или HTML. А лонгриды и SEO-статьи — материалы, которые приводят на сайт посетителей из поиска.</p>
           <div class="calc-proto-group">
             <div class="calc-proto-head">
-              <h3>Текстовый прототип</h3>
+              <h3 id="protoTitle">Текстовый прототип</h3>
               <span class="calc-proto-badge" id="protoBadge">Текстовый прототип: 3 000 + 6 000 = 9 000 ₽</span>
             </div>
-            <p class="calc-proto-desc">Текстовый прототип — это семантическое ядро и структура с текстами страниц. Ядро можно не брать — тогда выберите только текст за 6 000 ₽. Прототип делается в HTML и подходит для сайта на Tilda или HTML.</p>
+            <p class="calc-proto-desc" id="protoDesc">Текстовый прототип — это семантическое ядро и структура с текстами страниц. Ядро можно не брать — тогда выберите только текст за 6 000 ₽. Прототип делается в HTML и подходит для сайта на Tilda или HTML.</p>
             <div class="calc-checks">
               <label class="calc-check"><input type="checkbox" name="need_semantics"><span><b>Семантическое ядро</b> — сбор и проверка запросов в Вордстате, чистка, группировка по страницам <em>+3 000 ₽</em></span></label>
-              <label class="calc-check"><input type="checkbox" name="need_prototype"><span><b>Тексты для прототипа (HTML)</b> — структура и тексты страниц до дизайна <em>+6 000 ₽</em></span></label>
+              <label class="calc-check" id="protoTextLabel"><input type="checkbox" name="need_prototype"><span><b>Тексты для прототипа (HTML)</b> — структура и тексты страниц до дизайна <em>+6 000 ₽</em></span></label>
             </div>
             <p class="calc-proto-status" id="protoStatus" role="status"></p>
           </div>
@@ -628,15 +628,34 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     updateLabels(plat);
     var protoStatus = document.getElementById('protoStatus');
     var protoBadge = document.getElementById('protoBadge');
+    var protoTitle = document.getElementById('protoTitle');
+    var protoDesc = document.getElementById('protoDesc');
+    var protoTextLabel = document.getElementById('protoTextLabel');
     var semCb = form.elements['need_semantics'];
     var protCb = form.elements['need_prototype'];
+    var isCatalogOrShop = base.value === 'catalog' || base.value === 'shop';
+    if (protoTextLabel) {
+      protoTextLabel.hidden = isCatalogOrShop;
+      var protoTextInput = protoTextLabel.querySelector('input');
+      if (protoTextInput) {
+        protoTextInput.disabled = isCatalogOrShop;
+        if (isCatalogOrShop) protoTextInput.checked = false;
+      }
+    }
     var semOn = semCb && semCb.checked && !semCb.disabled;
     var protoOn = protCb && protCb.checked && !protCb.disabled;
     var semPrice = priceOf('semantics', plat);
     var protoPrice = priceOf('prototype', plat);
-    if (protoBadge) protoBadge.textContent = 'Текстовый прототип: ' + rub(semPrice) + ' + ' + rub(protoPrice) + ' = ' + rub(semPrice + protoPrice);
+    if (protoBadge) {
+      protoBadge.hidden = isCatalogOrShop;
+      protoBadge.textContent = 'Текстовый прототип: ' + rub(semPrice) + ' + ' + rub(protoPrice) + ' = ' + rub(semPrice + protoPrice);
+    }
+    if (protoTitle) protoTitle.textContent = isCatalogOrShop ? 'Семантическое ядро' : 'Текстовый прототип';
+    if (protoDesc) protoDesc.textContent = isCatalogOrShop ? 'Сбор и проверка запросов в Вордстате, чистка и группировка по страницам.' : 'Текстовый прототип — это семантическое ядро и структура с текстами страниц. Ядро можно не брать — тогда выберите только текст за 6 000 ₽. Прототип делается в HTML и подходит для сайта на Tilda или HTML.';
     if (protoStatus) {
-      if (semOn && protoOn) {
+      if (isCatalogOrShop) {
+        protoStatus.innerHTML = semOn ? '<b>Выбрано семантическое ядро</b> — ' + rub(semPrice) + '.' : 'Отметьте семантическое ядро — соберём запросы и сгруппируем по страницам.';
+      } else if (semOn && protoOn) {
         protoStatus.innerHTML = '<b>Выбран текстовый прототип:</b> семантическое ядро ' + rub(semPrice) + ' + текст ' + rub(protoPrice) + ' = <b>' + rub(semPrice + protoPrice) + '</b>.';
       } else if (protoOn) {
         protoStatus.innerHTML = '<b>Выбран только текст</b> — ' + rub(protoPrice) + '. Чтобы собрать текстовый прототип, добавьте семантическое ядро — ' + rub(semPrice) + '.';
