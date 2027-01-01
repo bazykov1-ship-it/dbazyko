@@ -360,9 +360,9 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       rows.push(['5 страниц: главная, каталог курсов, страница курса, о школе, контакты и документы', 'включено в базу']);
       rows.push(['Личный кабинет и курсы Tilda: подключение и базовая настройка', 'включено в базу']);
       rows.push(['Итого основа «' + title + '»', priceText, true]);
-      field('extra_blocks', 'Новые уникальные блоки', '+1 500 ₽ / шт.', 50, 'calc-blocks');
-      field('typical_pages', 'Дополнительные внутренние страницы (типовые)', '+1 500 ₽ / шт.', 50, 'calc-typical-pages');
-      note = 'Онлайн-школа делается только на Tilda. Лекции, тесты и домашние задания создаются внутри Личного кабинета и отдельных страниц сайта не требуют; отдельные страницы уроков с дизайном считаются как типовые или уникальные. Онлайн-оплата подключается отдельно в шаге 3.';
+      field('typical_pages', 'Дополнительные внутренние страницы (типовые, в каждой 1 уникальный блок)', '+1 500 ₽ / шт.', 50, 'calc-typical-pages');
+      field('extra_blocks', 'Дополнительные уникальные блоки сверх первого на странице', '+1 500 ₽ / шт.', 50, 'calc-blocks');
+      note = 'Онлайн-школа делается только на Tilda. Одна дополнительная внутренняя страница включает один уникальный блок; каждый следующий блок на ней — +1 500 ₽. Пример: 1 страница с 3 уникальными блоками = 1 500 ₽ за страницу + 2 × 1 500 ₽ = 4 500 ₽. Лекции, тесты и домашние задания создаются внутри Личного кабинета; онлайн-оплата подключается отдельно в шаге 3.';
     } else if (base.value === 'markup') {
       rows.push(['Вёрстка по вашему макету', priceText]);
       field('extra_blocks', 'Дополнительные блоки сверх макета', '+1 500 ₽ / шт.', 50, 'calc-blocks');
@@ -509,8 +509,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     var articles = num('articles', 100);
     var animBasePages = num('anim_base_pages', 30);
     var animComplexBlocks = num('anim_complex_blocks', 50);
-    if (blocks) items.push({ label: 'Уникальные блоки: ' + blocks + ' × ' + rub(priceOf('block', plat)), amount: blocks * priceOf('block', plat) });
-    if (typicalPages) items.push({ label: 'Типовые страницы с заменой текста: ' + typicalPages + ' × ' + rub(priceOf('typicalPage', plat)), amount: typicalPages * priceOf('typicalPage', plat) });
+    if (blocks) items.push({ label: (base.value === 'school' ? 'Дополнительные уникальные блоки сверх первого на странице' : 'Уникальные блоки') + ': ' + blocks + ' × ' + rub(priceOf('block', plat)), amount: blocks * priceOf('block', plat) });
+    if (typicalPages) items.push({ label: (base.value === 'school' ? 'Дополнительные внутренние страницы (типовые)' : 'Типовые страницы с заменой текста') + ': ' + typicalPages + ' × ' + rub(priceOf('typicalPage', plat)), amount: typicalPages * priceOf('typicalPage', plat) });
     if (products) items.push({ label: 'Товары в каталог: ' + products + ' × ' + rub(priceOf('product', plat)), amount: products * priceOf('product', plat) });
     if (articles) items.push({ label: 'Лонгриды и SEO-статьи: ' + articles + ' × ' + rub(priceOf('articles', plat)), amount: articles * priceOf('articles', plat) });
     if (animBasePages) items.push({ label: 'Базовая анимация: ' + animBasePages + ' × ' + rub(priceOf('animBasePage', plat)), amount: animBasePages * priceOf('animBasePage', plat) });
