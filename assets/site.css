@@ -344,6 +344,7 @@ ul,ol{margin:0;padding:0}
 .calc-composition-extra .calc-field{display:flex;flex-direction:column}
 .calc-composition-extra .calc-field label{flex:1 1 auto}
 .calc-quiz-field{margin:2px 0 4px;padding-left:24px;max-width:420px}
+.calc-form-tiers{margin:2px 0 4px;display:grid;gap:10px}
 .calc-composition-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--muted)}
 .calc-check input:disabled{opacity:.45}
 .calc-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}

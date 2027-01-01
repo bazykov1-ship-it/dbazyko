@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=ac7857cc">
+<link rel="stylesheet" href="assets/site.css?v=89138fc2">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -242,7 +242,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
                 <label for="calc-quiz-steps">Дополнительные шаги квиза <span class="calc-price-hint">+ 500 ₽ / шаг</span></label>
                 <input id="calc-quiz-steps" name="quiz_steps" type="number" min="0" max="20" step="1" value="0" inputmode="numeric">
               </div>
-              <label class="calc-check"><input type="checkbox" name="need_calc_form"><span><b>Сложная форма с калькулятором</b> — форма с расчётом стоимости по вашим условиям; если есть формула расчёта, укажите её в брифе — проверю и подскажу, как считать. Стоимость может быть выше — рассчитывается индивидуально <em>+6 000 ₽</em></span></label>
+              <label class="calc-check"><input type="checkbox" name="need_calc_form"><span><b>Сложная форма с калькулятором</b> — форма с расчётом стоимости по вашим условиям; выберите уровень сложности ниже. Если есть формула расчёта, укажите её в брифе — проверю и подскажу, как считать <em>+6 000 ₽</em></span></label>
+              <div class="calc-form-tiers" id="calcFormTiersField" hidden role="radiogroup" aria-label="Уровень сложности формы с калькулятором">
+                <label class="calc-check calc-check-sub"><input type="radio" name="calc_form_tier" value="6000" checked><span><b>Простая — 6 000 ₽</b> — 1–2 параметра и одна формула: например, площадь × цена</span></label>
+                <label class="calc-check calc-check-sub"><input type="radio" name="calc_form_tier" value="9000"><span><b>Средняя — 9 000 ₽</b> — несколько параметров, условий и зависимых полей</span></label>
+                <label class="calc-check calc-check-sub"><input type="radio" name="calc_form_tier" value="12000"><span><b>Сложная — 12 000 ₽</b> — как наш калькулятор стоимости сайта: шаги, зависимые опции, разбивка цены и итог</span></label>
+              </div>
             </div>
           </div>
         </div>
@@ -371,6 +376,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     need_quiz: 'quiz', need_calc_form: 'calcForm'
   };
   var adprepPrev = null;
+  var adprepRefineHandled = false;
   var HINT_KEYS = {
     'calc-blocks': 'block', 'calc-typical-pages': 'typicalPage', 'calc-products': 'product',
     'calc-articles': 'articles', 'calc-anim-base-pages': 'animBasePage', 'calc-anim-light-blocks': 'animLightBlock', 'calc-anim-medium-blocks': 'animMediumBlock', 'calc-anim-complex-blocks': 'animComplexBlock'
@@ -754,6 +760,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     if (adprepOn) {
       if (!adprepPrev) {
         adprepPrev = {};
+        adprepRefineHandled = false;
         for (var ap0 = 0; ap0 < adprepKeys.length; ap0++) {
           var apc0 = form.elements[adprepKeys[ap0]];
           adprepPrev[adprepKeys[ap0]] = !!(apc0 && apc0.checked);
@@ -776,7 +783,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       if (webmasterSelfLabel) webmasterSelfLabel.hidden = true;
       if (pixelsSelfCb) { pixelsSelfCb.checked = false; pixelsSelfCb.disabled = true; }
       if (pixelsSelfLabel) pixelsSelfLabel.hidden = true;
-      if (base.value === 'refine') {
+      if (base.value === 'refine' && !adprepRefineHandled) {
+        adprepRefineHandled = true;
         var simpleCb = form.elements['refine_simple'];
         if (simpleCb && simpleCb.checked) simpleCb.checked = false;
       }
@@ -813,6 +821,19 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     if (quizStepsInput) {
       quizStepsInput.disabled = !quizOn;
       if (!quizOn) quizStepsInput.value = '0';
+    }
+    var calcFormCb = form.elements['need_calc_form'];
+    var calcFormTiers = document.getElementById('calcFormTiersField');
+    var calcFormOn = !!(calcFormCb && calcFormCb.checked);
+    if (calcFormTiers) calcFormTiers.hidden = !calcFormOn;
+    var calcFormTierRadios = form.querySelectorAll('input[name="calc_form_tier"]');
+    for (var cft = 0; cft < calcFormTierRadios.length; cft++) calcFormTierRadios[cft].disabled = !calcFormOn;
+    var calcFormTierEl = form.querySelector('input[name="calc_form_tier"]:checked');
+    var calcFormTierPrice = calcFormTierEl ? (parseInt(calcFormTierEl.value, 10) || 6000) : 6000;
+    var calcFormTierNames = { '6000': 'простая', '9000': 'средняя', '12000': 'сложная' };
+    if (calcFormCb) {
+      var cfEm = calcFormCb.closest('label') ? calcFormCb.closest('label').querySelector('em') : null;
+      if (cfEm) cfEm.textContent = calcFormOn ? ('+ ' + rub(calcFormTierPrice)) : '+ 6 000 ₽';
     }
     var includesBasicAnim = base.value === 'card';
     var animBaseInput = form.elements['anim_base_pages'];
@@ -923,6 +944,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       if (keys[k] === 'need_pixels' && plat === 'tilda' && pixelsSelfCb && pixelsSelfCb.checked) {
         checkboxLabel = 'Пиксели VK и Meta — сделаю сам, нужна подсказка куда нажать';
         checkboxAmount = 0;
+      }
+      if (keys[k] === 'need_calc_form') {
+        checkboxLabel = 'Сложная форма с калькулятором (' + (calcFormTierNames[String(calcFormTierPrice)] || 'простая') + ')';
+        checkboxAmount = calcFormTierPrice;
       }
       items.push({ label: checkboxLabel, amount: checkboxAmount });
     }
