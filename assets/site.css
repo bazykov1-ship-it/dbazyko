@@ -691,6 +691,110 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   transform:translateX(-50%);object-fit:contain;object-position:center bottom;display:block;
 }
 
+/* ---------- «жидкие» плашки под вырезанными фото ---------- */
+.about-photo img,.page-photo img{position:relative;z-index:1;background:transparent}
+.review-photo img{z-index:1}
+.plate-liquid{
+  position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate;
+  border:1px solid var(--line-strong);border-radius:var(--radius);
+  background:var(--plate-bg,#edf1f8);
+}
+.review-photo .plate-liquid{border:0;border-radius:0}
+.plate-liquid::before,.plate-liquid::after{content:"";position:absolute;pointer-events:none}
+.plate-liquid::before{
+  inset:-38%;
+  background:var(--plate-blobs);
+  filter:blur(22px) saturate(1.15);
+  opacity:.94;
+  transform:translate3d(-4%,-3%,0) scale(1.08);
+  will-change:transform;
+}
+.plate-liquid::after{
+  inset:-45%;
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.64) 47%,rgba(255,255,255,.14) 55%,transparent 68%);
+  mix-blend-mode:soft-light;
+  opacity:var(--plate-sheen,.7);
+  transform:translateX(-65%);
+  will-change:transform;
+}
+.plate-liquid--about{
+  --plate-bg:#edf1ff;
+  --plate-blobs:
+    radial-gradient(38% 42% at 20% 24%,rgba(31,69,208,.78) 0%,rgba(31,69,208,0) 68%),
+    radial-gradient(34% 38% at 82% 16%,rgba(128,184,255,.82) 0%,rgba(128,184,255,0) 70%),
+    radial-gradient(44% 48% at 72% 84%,rgba(166,150,250,.74) 0%,rgba(166,150,250,0) 70%),
+    radial-gradient(32% 36% at 16% 82%,rgba(255,206,160,.78) 0%,rgba(255,206,160,0) 70%),
+    linear-gradient(135deg,#f5f7ff,#dfe8ff);
+  --plate-anim:plateFlowA;--plate-dur:19s;--plate-sheen-dur:12s;
+}
+.plate-liquid--sites{
+  --plate-bg:#edf6f7;
+  --plate-blobs:
+    radial-gradient(40% 44% at 76% 22%,rgba(20,124,166,.7) 0%,rgba(20,124,166,0) 68%),
+    radial-gradient(36% 40% at 18% 30%,rgba(31,69,208,.68) 0%,rgba(31,69,208,0) 70%),
+    radial-gradient(46% 44% at 58% 82%,rgba(118,214,206,.72) 0%,rgba(118,214,206,0) 70%),
+    radial-gradient(32% 38% at 12% 80%,rgba(255,223,170,.72) 0%,rgba(255,223,170,0) 70%),
+    linear-gradient(140deg,#f7fbfa,#dceef2);
+  --plate-anim:plateFlowB;--plate-dur:22s;--plate-sheen-dur:13s;
+}
+.plate-liquid--ai{
+  --plate-bg:#111827;
+  --plate-blobs:
+    radial-gradient(44% 48% at 22% 28%,rgba(72,124,255,.95) 0%,rgba(72,124,255,0) 68%),
+    radial-gradient(38% 42% at 82% 20%,rgba(151,112,255,.85) 0%,rgba(151,112,255,0) 70%),
+    radial-gradient(42% 44% at 70% 82%,rgba(54,211,255,.6) 0%,rgba(54,211,255,0) 70%),
+    radial-gradient(34% 38% at 18% 84%,rgba(31,69,208,.9) 0%,rgba(31,69,208,0) 70%),
+    linear-gradient(135deg,#17213c,#0e1220);
+  --plate-anim:plateFlowC;--plate-dur:15s;--plate-sheen-dur:9s;--plate-sheen:.36;
+  border-color:rgba(232,236,242,.34);
+  box-shadow:0 24px 40px -30px rgba(0,0,0,.8);
+}
+.plate-liquid--ai::after{mix-blend-mode:screen}
+.plate-liquid--social{
+  --plate-bg:#e1e9fb;
+  --plate-blobs:
+    radial-gradient(38% 42% at 24% 22%,rgba(31,69,208,.62) 0%,rgba(31,69,208,0) 68%),
+    radial-gradient(40% 44% at 80% 28%,rgba(86,190,204,.72) 0%,rgba(86,190,204,0) 70%),
+    radial-gradient(44% 46% at 68% 84%,rgba(179,196,255,.82) 0%,rgba(179,196,255,0) 70%),
+    radial-gradient(34% 38% at 16% 82%,rgba(250,190,145,.7) 0%,rgba(250,190,145,0) 70%),
+    linear-gradient(135deg,#f2f5ff,#dbe5fb);
+  --plate-anim:plateFlowD;--plate-dur:24s;--plate-sheen-dur:14s;
+}
+.plate-liquid--elena{
+  --plate-bg:#e8ecfb;
+  --plate-blobs:
+    radial-gradient(38% 44% at 26% 18%,rgba(31,69,208,.7) 0%,rgba(31,69,208,0) 68%),
+    radial-gradient(40% 44% at 78% 24%,rgba(158,145,255,.78) 0%,rgba(158,145,255,0) 70%),
+    radial-gradient(46% 48% at 62% 82%,rgba(246,158,127,.68) 0%,rgba(246,158,127,0) 70%),
+    radial-gradient(36% 40% at 14% 76%,rgba(255,222,165,.72) 0%,rgba(255,222,165,0) 70%),
+    linear-gradient(150deg,#f3f5ff,#dfe6fb);
+  --plate-anim:plateFlowE;--plate-dur:17s;--plate-sheen-dur:10s;
+}
+.plate-liquid--vera{
+  --plate-bg:#e5f2ef;
+  --plate-blobs:
+    radial-gradient(40% 44% at 74% 18%,rgba(18,132,140,.68) 0%,rgba(18,132,140,0) 68%),
+    radial-gradient(38% 42% at 22% 28%,rgba(59,108,220,.66) 0%,rgba(59,108,220,0) 70%),
+    radial-gradient(44% 46% at 68% 82%,rgba(186,158,255,.68) 0%,rgba(186,158,255,0) 70%),
+    radial-gradient(36% 40% at 16% 80%,rgba(255,214,190,.72) 0%,rgba(255,214,190,0) 70%),
+    linear-gradient(140deg,#f1fbf8,#d7eceb);
+  --plate-anim:plateFlowF;--plate-dur:20s;--plate-sheen-dur:15s;
+}
+@media (prefers-reduced-motion:no-preference){
+  .plate-liquid::before{animation:var(--plate-anim,plateFlowA) var(--plate-dur,18s) ease-in-out infinite alternate}
+  .plate-liquid::after{animation:plateSheen var(--plate-sheen-dur,11s) ease-in-out infinite}
+  @keyframes plateFlowA{0%{transform:translate3d(-7%,-5%,0) rotate(-10deg) scale(1.06)}50%{transform:translate3d(4%,2%,0) rotate(3deg) scale(1.14)}100%{transform:translate3d(-2%,6%,0) rotate(12deg) scale(1.09)}}
+  @keyframes plateFlowB{0%{transform:translate3d(6%,-4%,0) rotate(8deg) scale(1.1)}50%{transform:translate3d(-5%,3%,0) rotate(-4deg) scale(1.18)}100%{transform:translate3d(2%,5%,0) rotate(-12deg) scale(1.07)}}
+  @keyframes plateFlowC{0%{transform:translate3d(-5%,4%,0) rotate(-6deg) scale(1.12)}50%{transform:translate3d(5%,-4%,0) rotate(6deg) scale(1.18)}100%{transform:translate3d(-3%,-6%,0) rotate(14deg) scale(1.08)}}
+  @keyframes plateFlowD{0%{transform:translate3d(4%,5%,0) rotate(10deg) scale(1.08)}50%{transform:translate3d(-6%,-2%,0) rotate(-5deg) scale(1.16)}100%{transform:translate3d(3%,-5%,0) rotate(-12deg) scale(1.1)}}
+  @keyframes plateFlowE{0%{transform:translate3d(-6%,2%,0) rotate(6deg) scale(1.1)}50%{transform:translate3d(3%,-5%,0) rotate(-7deg) scale(1.17)}100%{transform:translate3d(5%,5%,0) rotate(4deg) scale(1.08)}}
+  @keyframes plateFlowF{0%{transform:translate3d(5%,-3%,0) rotate(-8deg) scale(1.12)}50%{transform:translate3d(-4%,4%,0) rotate(5deg) scale(1.06)}100%{transform:translate3d(-6%,-4%,0) rotate(13deg) scale(1.16)}}
+  @keyframes plateSheen{0%,12%{transform:translateX(-65%) rotate(.001deg)}70%,100%{transform:translateX(65%) rotate(.001deg)}}
+}
+@media (max-width:720px){
+  .plate-liquid::before{filter:blur(16px) saturate(1.12)}
+}
+
 /* ---------- отзывы заказчиков на Kwork ---------- */
 .kwork-slider{margin:8px 0 22px;min-width:0}
 .kwork-reviews{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
@@ -1114,6 +1218,16 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
 .blog-grid-head{margin-bottom:22px}
 .blog-grid-head h2{margin:0 0 8px}
 .blog-grid-head p{margin:0;max-width:680px;color:var(--ink-2);font-size:17px;line-height:1.6}
+.blog-filter-row{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:22px 0 20px}
+.blog-filters{display:flex;flex-wrap:wrap;gap:8px}
+.blog-filter{appearance:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper-2);color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;line-height:1.25;cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.blog-filter:hover{border-color:var(--accent);color:var(--accent-deep)}
+.blog-filter:active{transform:translateY(1px)}
+.blog-filter.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+.blog-filter.is-active:hover{color:#fff}
+.blog-filter:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blog-filter-num{font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.65;font-variant-numeric:tabular-nums}
+.blog-filter-status{margin:0;color:var(--muted);font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}
 @media (max-width:960px){
   .page-hero,
   .page[data-page="brief"] .page-hero,
@@ -1136,5 +1250,8 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
 }
 @media (max-width:640px){
   .articles-grid{grid-template-columns:minmax(0,1fr)}
+  .blog-filter-row{align-items:flex-start;flex-direction:column;gap:10px;margin:18px 0 16px}
+  .blog-filters{gap:6px}
+  .blog-filter{padding:7px 11px;font-size:13.5px}
 }
 
