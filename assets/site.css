@@ -532,6 +532,8 @@ ul,ol{margin:0;padding:0}
 .work h3{font-family:var(--font-display);font-weight:600;font-size:23px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em;transition:color .2s var(--ease)}
 .work:hover h3{color:var(--accent-deep)}
 .work p{margin:0 0 16px;color:var(--ink-2);font-size:16px;line-height:1.5}
+.works-more{margin:24px 0 0}
+.works-more + .works-note{margin-top:18px}
 .works-note{margin:28px 0 16px;color:var(--muted);font-size:15.5px;max-width:72ch}
 
 /* ---------- дипломы ---------- */
