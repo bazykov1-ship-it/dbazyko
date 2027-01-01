@@ -207,6 +207,7 @@ a:hover{color:var(--accent)}
 .lightbox .lb-close:focus-visible{outline:2px solid var(--accent-light);outline-offset:2px}
 .part-num{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:2px 9px;border-radius:var(--radius-s);line-height:1.5}
 .part-title{font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.01em}
+.paper-deco{position:absolute;z-index:-1;pointer-events:none;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:repeating-linear-gradient(to bottom,transparent 0 16px,rgba(31,69,208,.09) 16px 17px),rgba(246,248,250,.62);box-shadow:0 24px 40px -34px rgba(15,18,22,.5);opacity:.65;transform:rotate(var(--rot,0deg))}
 @media (max-width:960px){
   .head-in{min-height:64px;gap:12px}
   .brand{margin-right:auto}
@@ -256,11 +257,13 @@ a:hover{color:var(--accent)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
 @media (min-width:1000px){
   .hero-in{grid-template-columns:minmax(0,1fr) 354px;gap:56px}
-  .hero-art{display:flex;align-items:center;justify-content:flex-end;gap:14px}
-  .hero-art figure{margin:0;flex:0 0 170px;aspect-ratio:3/4;border-radius:var(--radius-s);overflow:hidden;border:1px solid var(--line-strong);background:var(--bg-sunken)}
+  .hero-art{display:flex;align-items:center;justify-content:flex-end;gap:14px;position:relative;isolation:isolate}
+  .hero-art figure{margin:0;flex:0 0 170px;aspect-ratio:3/4;border-radius:var(--radius-s);overflow:hidden;border:1px solid var(--line-strong);background:var(--bg-sunken);position:relative;z-index:1}
   .hero-art img{display:block;width:100%;height:100%;object-fit:cover}
   .hero-art figure:nth-child(1){transform:translateY(22px)}
   .hero-art figure:nth-child(2){transform:translateY(-10px)}
+  .hero-art .paper-deco--cat-1{--rot:8deg;right:-8px;top:-36px;width:136px;height:168px;opacity:.5}
+  .hero-art .paper-deco--cat-2{--rot:-9deg;left:-30px;bottom:-24px;width:92px;height:116px;opacity:.34}
 }
 .catalog{padding:48px 0 48px;scroll-margin-top:120px}
 .catalog-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 16px}
@@ -326,7 +329,7 @@ a:hover{color:var(--accent)}
 <div class="hero-actions"><a class="btn btn-primary" href="https://t.me/ii_nachalo" target="_blank" rel="noopener">Читать в Telegram</a><a class="btn btn-quiet" href="https://vk.ru/neiro_dima" target="_blank" rel="noopener">Читать во ВКонтакте</a></div>
 <p class="hero-meta"><span>310 промтов</span><span>584 изображения</span><span>19.04.2026 — 23.10.2026</span></p>
 </div>
-<div class="hero-art" aria-hidden="true"><figure><img src="thumbs/219-1.jpg" alt="Пример изображения к промту № 219" width="644" height="800" decoding="async"></figure><figure><img src="thumbs/306-1.jpg" alt="Пример изображения к промту № 306" width="928" height="1152" decoding="async"></figure></div>
+<div class="hero-art" aria-hidden="true"><figure><img src="thumbs/219-1.jpg" alt="Пример изображения к промту № 219" width="644" height="800" decoding="async"></figure><figure><img src="thumbs/306-1.jpg" alt="Пример изображения к промту № 306" width="928" height="1152" decoding="async"></figure><span class="paper-deco paper-deco--cat-1" aria-hidden="true"></span><span class="paper-deco paper-deco--cat-2" aria-hidden="true"></span></div>
 </div></div></section>
 <section class="catalog" id="catalog"><div class="wrap">
 <div class="catalog-head"><h2>Каталог</h2><p class="catalog-note">Первое изображение каждого промта. Нажмите на обложку, чтобы открыть промт.</p></div>

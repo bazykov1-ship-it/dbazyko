@@ -207,6 +207,7 @@ a:hover{color:var(--accent)}
 .lightbox .lb-close:focus-visible{outline:2px solid var(--accent-light);outline-offset:2px}
 .part-num{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:2px 9px;border-radius:var(--radius-s);line-height:1.5}
 .part-title{font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.01em}
+.paper-deco{position:absolute;z-index:-1;pointer-events:none;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:repeating-linear-gradient(to bottom,transparent 0 16px,rgba(31,69,208,.09) 16px 17px),rgba(246,248,250,.62);box-shadow:0 24px 40px -34px rgba(15,18,22,.5);opacity:.65;transform:rotate(var(--rot,0deg))}
 @media (max-width:960px){
   .head-in{min-height:64px;gap:12px}
   .brand{margin-right:auto}
@@ -247,7 +248,10 @@ a:hover{color:var(--accent)}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .wrap-feed{max-width:920px}
-.feed-head{padding:44px 0 4px}
+.feed-head{padding:44px 0 4px;position:relative;isolation:isolate}
+.feed-head .paper-deco--feed-1{--rot:8deg;right:-92px;top:-14px;width:132px;height:164px;opacity:.45}
+.feed-head .paper-deco--feed-2{--rot:-9deg;right:-2px;top:78px;width:88px;height:110px;opacity:.3}
+@media (max-width:1180px){.feed-head .paper-deco{display:none}}
 .feed-head h1{margin:0 0 8px;font-family:var(--font-display);font-weight:500;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.02em;line-height:1.06}
 .sub{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 16px;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
@@ -314,7 +318,7 @@ button{font:inherit;cursor:pointer}
 <header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню"><span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span></button><nav class="nav" id="siteNav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Каталог промтов</a></nav><a class="btn btn-primary btn-sm head-cta" href="https://t.me/ii_nachalo" target="_blank" rel="noopener"><span class="cta-lg">Начать бесплатно</span><span class="cta-sm">Курс</span></a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html">Каталог</a><a class="ptab" href="feed.html" aria-current="page">Лента</a></div></div></header>
 <p class="embed-note" id="embedNote" hidden>Предпросмотр показывает уменьшенные копии фото. Полноразмерные фотографии откроются в браузере — кнопка «Открыть» у файла.</p>
 <main><div class="wrap wrap-feed">
-<div class="feed-head"><h1>Лента промтов</h1>
+<div class="feed-head"><span class="paper-deco paper-deco--feed-1" aria-hidden="true"></span><span class="paper-deco paper-deco--feed-2" aria-hidden="true"></span><h1>Лента промтов</h1>
 <p class="sub"><span>310 промтов</span><span>584 изображения</span><span>19.04.2026 — 23.10.2026</span><span id="pageinfo"></span></p>
 <div class="tools"><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="q" type="search" placeholder="Поиск по 310 промтам…" autocomplete="off" aria-label="Поиск по промтам"></label><span class="count" id="count">Загрузка…</span></div></div>
 <div class="pager" id="pager-top"></div>

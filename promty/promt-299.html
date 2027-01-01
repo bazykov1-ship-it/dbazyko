@@ -205,6 +205,7 @@ a:hover{color:var(--accent)}
 .lightbox .lb-close:focus-visible{outline:2px solid var(--accent-light);outline-offset:2px}
 .part-num{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);background:var(--accent-soft);padding:2px 9px;border-radius:var(--radius-s);line-height:1.5}
 .part-title{font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.01em}
+.paper-deco{position:absolute;z-index:-1;pointer-events:none;border:1px solid var(--line-strong);border-radius:var(--radius-s);background:repeating-linear-gradient(to bottom,transparent 0 16px,rgba(31,69,208,.09) 16px 17px),rgba(246,248,250,.62);box-shadow:0 24px 40px -34px rgba(15,18,22,.5);opacity:.65;transform:rotate(var(--rot,0deg))}
 @media (max-width:960px){
   .head-in{min-height:64px;gap:12px}
   .brand{margin-right:auto}
@@ -251,6 +252,11 @@ a:hover{color:var(--accent)}
 .crumbs a:hover{color:var(--accent-deep)}
 .crumbs a.crumb-home{color:var(--accent-deep)}
 .promt-art{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:42px;align-items:start}
+.promt-media{position:relative;isolation:isolate}
+.promt-media .shots{position:relative;z-index:1}
+.promt-media .paper-deco--promt-1{--rot:7deg;right:-22px;top:-26px;width:128px;height:158px;opacity:.5}
+.promt-media .paper-deco--promt-2{--rot:-8deg;left:-22px;bottom:-26px;width:88px;height:110px;opacity:.34}
+@media(max-width:1220px){.promt-media .paper-deco{display:none}}
 .promt-art.no-media{grid-template-columns:minmax(0,1fr)}
 .shots{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .shots.g1{grid-template-columns:minmax(0,1fr);max-width:600px}
@@ -285,7 +291,7 @@ a:hover{color:var(--accent)}
 <main class="wrap wrap-promt promt-main">
 <nav class="crumbs" aria-label="Навигация по каталогу"><a class="crumb-home" href="index.html">Каталог промтов</a><a href="feed.html#promt-299">В ленте</a></nav>
 <article class="promt-art">
-<div class="promt-media"><div class="shots g2"><button class="shot" type="button" data-full="images/308-1.jpg" aria-label="Открыть изображение 1 к промту № 299"><img src="thumbs/308-1.jpg" width="335" height="600" alt="Пример изображения 1 к промту № 299" decoding="async" fetchpriority="high"></button><button class="shot" type="button" data-full="images/308-2.jpg" aria-label="Открыть изображение 2 к промту № 299"><img src="thumbs/308-2.jpg" width="335" height="600" alt="Пример изображения 2 к промту № 299" decoding="async" fetchpriority="high"></button></div></div>
+<div class="promt-media"><span class="paper-deco paper-deco--promt-1" aria-hidden="true"></span><span class="paper-deco paper-deco--promt-2" aria-hidden="true"></span><div class="shots g2"><button class="shot" type="button" data-full="images/308-1.jpg" aria-label="Открыть изображение 1 к промту № 299"><img src="thumbs/308-1.jpg" width="335" height="600" alt="Пример изображения 1 к промту № 299" decoding="async" fetchpriority="high"></button><button class="shot" type="button" data-full="images/308-2.jpg" aria-label="Открыть изображение 2 к промту № 299"><img src="thumbs/308-2.jpg" width="335" height="600" alt="Пример изображения 2 к промту № 299" decoding="async" fetchpriority="high"></button></div></div>
 <div class="promt-side">
 <p class="promt-meta"><span>17.09.2026</span><span>2 изображения</span></p>
 <h1>Промт № 299: Ладонь на хоботе слона в тропиках</h1>
