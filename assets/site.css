@@ -287,7 +287,8 @@ ul,ol{margin:0;padding:0}
 
 /* Коллажи в статьях */
 .article-collage{margin:28px auto 26px;width:100%;max-width:620px}
-.article-collage--prompts{max-width:500px}
+.article-collage--prompts{max-width:none}
+.article-collage--prompts .article-collage-cap{margin-top:24px}
 .article-collage-cap{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .article-collage-cap a{color:var(--accent-deep)}
 .works-collage{display:grid;gap:12px;min-width:0}
@@ -297,13 +298,17 @@ ul,ol{margin:0;padding:0}
 .works-collage-row{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
 .works-collage-row figure{margin:0}
 .prompt-collage{
-  display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:10px;
-  aspect-ratio:440/420;position:relative;isolation:isolate;min-width:0;
+  display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.18fr) minmax(0,.86fr);grid-template-rows:1fr 1fr;gap:12px;
+  aspect-ratio:820/560;position:relative;isolation:isolate;min-width:0;
 }
 .prompt-collage::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid var(--accent);z-index:-1}
+.prompt-side{display:grid;grid-template-rows:1fr 1fr;gap:12px;grid-row:1 / span 2;min-width:0;min-height:0}
+.prompt-side--left{grid-column:1}
+.prompt-side--right{grid-column:3}
+.prompt-side figure{min-height:0}
 .prompt-collage figure{margin:0;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper-2)}
 .prompt-collage img{display:block;width:100%;height:100%;object-fit:cover}
-.prompt-collage .prompt-main{grid-column:1;grid-row:1 / span 2}
+.prompt-collage .prompt-main{grid-column:2;grid-row:1 / span 2;min-height:0}
 
 /* Глава «Нейросети» — тёмная */
 .page[data-page="ai"] .page-hero{background:var(--dark);border-bottom-color:var(--dark);color:var(--on-dark)}
@@ -749,7 +754,12 @@ ul,ol{margin:0;padding:0}
   .hero-photo::before,.page-photo::before{inset:10px -10px -10px 10px}
   .article-collage{margin:22px auto 20px}
   .works-collage,.works-collage-row{gap:10px}
-  .prompt-collage{gap:8px}
+  .prompt-collage{gap:8px;grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}
+  .prompt-side{display:contents}
+  .prompt-collage .prompt-main{grid-column:1 / -1;grid-row:auto;order:-1;aspect-ratio:4/3}
+  .prompt-collage figure{aspect-ratio:1/1}
+  .prompt-collage .prompt-main img{object-position:center 32%}
+  .prompt-collage figure img{object-position:center 35%}
   .works-collage-main::before,.prompt-collage::before{inset:10px -10px -10px 10px}
   .about-photo::before{inset:10px 10px -10px -10px}
   .page-hero h1{font-size:clamp(32px,9vw,44px)}
