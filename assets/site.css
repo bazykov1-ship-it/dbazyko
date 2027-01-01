@@ -756,14 +756,20 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
 .plate-orb{
   position:absolute;left:var(--orb-left,20%);bottom:-22%;
   width:var(--orb-w,40px);height:var(--orb-w,40px);border-radius:50%;
-  pointer-events:none;opacity:0;filter:blur(.2px);mix-blend-mode:screen;
-  background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.98) 0 7%,rgba(var(--orb-color,140,180,255),.96) 24%,rgba(var(--orb-color,140,180,255),.48) 48%,rgba(var(--orb-color,140,180,255),0) 72%);
-  box-shadow:0 0 16px 2px rgba(var(--orb-color,140,180,255),.55),0 0 44px 12px rgba(var(--orb-color,140,180,255),.22);
-  will-change:bottom,transform,opacity;
+  pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:
+    radial-gradient(circle at 34% 30%,rgba(255,255,255,.26) 0 6%,rgba(255,255,255,0) 22%),
+    radial-gradient(circle at 56% 58%,rgba(var(--orb-color,140,180,255),.34) 0%,rgba(var(--orb-color,140,180,255),.16) 38%,rgba(var(--orb-color,140,180,255),0) 70%);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 0 36px 10px rgba(var(--orb-color,140,180,255),.14);
+  -webkit-backdrop-filter:blur(10px) brightness(1.06) saturate(1.12);
+  backdrop-filter:blur(10px) brightness(1.06) saturate(1.12);
+  filter:blur(8px) saturate(1.18) hue-rotate(0deg);
+  will-change:bottom,transform,opacity,filter;
 }
-.plate-orb--a{--orb-left:15%;--orb-w:42px;--orb-color:var(--orb-a);--orb-anim-dur:var(--orb-dur-a,10s);--orb-anim-delay:var(--orb-delay-a,-2.5s);--orb-drift:18px}
-.plate-orb--b{--orb-left:48%;--orb-w:26px;--orb-color:var(--orb-b);--orb-anim-dur:var(--orb-dur-b,8s);--orb-anim-delay:var(--orb-delay-b,-5.4s);--orb-drift:-14px}
-.plate-orb--c{--orb-left:76%;--orb-w:56px;--orb-color:var(--orb-c);--orb-anim-dur:var(--orb-dur-c,13s);--orb-anim-delay:var(--orb-delay-c,-8.2s);--orb-drift:-24px}
+.plate-orb--a{--orb-left:15%;--orb-w:52px;--orb-color:var(--orb-a);--orb-anim-dur:var(--orb-dur-a,10s);--orb-anim-delay:var(--orb-delay-a,-2.5s);--orb-drift:18px}
+.plate-orb--b{--orb-left:48%;--orb-w:32px;--orb-color:var(--orb-b);--orb-anim-dur:var(--orb-dur-b,8s);--orb-anim-delay:var(--orb-delay-b,-5.4s);--orb-drift:-14px}
+.plate-orb--c{--orb-left:76%;--orb-w:68px;--orb-color:var(--orb-c);--orb-anim-dur:var(--orb-dur-c,13s);--orb-anim-delay:var(--orb-delay-c,-8.2s);--orb-drift:-24px}
 .plate-liquid--about{
   --plate-bg:
     radial-gradient(82% 62% at 50% 106%,rgba(255,148,66,.55) 0%,rgba(255,148,66,0) 64%),
@@ -911,25 +917,25 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   @keyframes plateSheen{0%,10%{background-position:50% 50%,50% 50%,150% 50%;opacity:.55}45%{opacity:1}65%,100%{background-position:50% 50%,50% 50%,-55% 50%;opacity:.55}}
   @keyframes plateLampHeat{0%,100%{transform:scale(.96)}50%{transform:scale(1.06)}}
   @keyframes plateOrbRiseA{
-    0%{bottom:-22%;opacity:0;transform:translate3d(0,0,0) scale(.45)}
-    9%{opacity:.95}
-    38%{opacity:.9;transform:translate3d(var(--orb-drift,16px),0,0) scale(1.04)}
-    68%{opacity:.75;transform:translate3d(calc(var(--orb-drift,16px) * -.65),0,0) scale(.94)}
-    100%{bottom:112%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * .5),0,0) scale(.7)}
+    0%{bottom:-22%;opacity:0;transform:translate3d(0,0,0) scale(.55);filter:blur(8px) saturate(1.12) hue-rotate(-8deg)}
+    9%{opacity:.46}
+    38%{opacity:.42;transform:translate3d(var(--orb-drift,16px),0,0) scale(1.06);filter:blur(9px) saturate(1.26) hue-rotate(14deg)}
+    68%{opacity:.34;transform:translate3d(calc(var(--orb-drift,16px) * -.65),0,0) scale(.96);filter:blur(11px) saturate(1.2) hue-rotate(28deg)}
+    100%{bottom:112%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * .5),0,0) scale(.76);filter:blur(9px) saturate(1.14) hue-rotate(36deg)}
   }
   @keyframes plateOrbRiseB{
-    0%{bottom:-24%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -1),0,0) scale(.5)}
-    12%{opacity:.9}
-    46%{opacity:.95;transform:translate3d(var(--orb-drift,16px),0,0) scale(1.02)}
-    74%{opacity:.65;transform:translate3d(calc(var(--orb-drift,16px) * -.3),0,0) scale(.9)}
-    100%{bottom:114%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -1),0,0) scale(.72)}
+    0%{bottom:-24%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -1),0,0) scale(.58);filter:blur(8px) saturate(1.12) hue-rotate(10deg)}
+    12%{opacity:.44}
+    46%{opacity:.46;transform:translate3d(var(--orb-drift,16px),0,0) scale(1.04);filter:blur(10px) saturate(1.28) hue-rotate(-12deg)}
+    74%{opacity:.3;transform:translate3d(calc(var(--orb-drift,16px) * -.3),0,0) scale(.94);filter:blur(12px) saturate(1.2) hue-rotate(-26deg)}
+    100%{bottom:114%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -1),0,0) scale(.78);filter:blur(9px) saturate(1.14) hue-rotate(-34deg)}
   }
   @keyframes plateOrbRiseC{
-    0%{bottom:-20%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * .6),0,0) scale(.55)}
-    8%{opacity:1}
-    35%{opacity:.85;transform:translate3d(calc(var(--orb-drift,16px) * -.8),0,0) scale(1.1)}
-    62%{opacity:.9;transform:translate3d(var(--orb-drift,16px),0,0) scale(.98)}
-    100%{bottom:116%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -.4),0,0) scale(.65)}
+    0%{bottom:-20%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * .6),0,0) scale(.6);filter:blur(8px) saturate(1.12) hue-rotate(4deg)}
+    8%{opacity:.48}
+    35%{opacity:.4;transform:translate3d(calc(var(--orb-drift,16px) * -.8),0,0) scale(1.08);filter:blur(10px) saturate(1.26) hue-rotate(18deg)}
+    62%{opacity:.44;transform:translate3d(var(--orb-drift,16px),0,0) scale(1);filter:blur(11px) saturate(1.18) hue-rotate(-14deg)}
+    100%{bottom:116%;opacity:0;transform:translate3d(calc(var(--orb-drift,16px) * -.4),0,0) scale(.72);filter:blur(9px) saturate(1.14) hue-rotate(-28deg)}
   }
   @keyframes plateHaze{
     0%{opacity:.22;transform:translate3d(-5%,-3%,0) scale(1.06)}
@@ -952,7 +958,7 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
   }
 }
 @media (prefers-reduced-motion:reduce){
-  .plate-orb{opacity:.55;bottom:auto}
+  .plate-orb{opacity:.28;bottom:auto}
   .plate-orb--a{top:26%}
   .plate-orb--b{top:54%;left:66%}
   .plate-orb--c{top:14%;left:34%}
