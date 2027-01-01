@@ -73,7 +73,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://bazykov1-ship-it.github.io/dbazyko/dogovor.html#article","headline":"Шаблон договора возмездного оказания услуг","name":"Шаблон договора на создание сайта и правки — Дмитрий Базыков","description":"Шаблон договора возмездного оказания услуг для работы над сайтом: предмет, сроки, оплата, приёмка, права на результат. Можно прочитать на странице и скачать в Word.","url":"https://bazykov1-ship-it.github.io/dbazyko/dogovor.html","mainEntityOfPage":"https://bazykov1-ship-it.github.io/dbazyko/dogovor.html","inLanguage":"ru-RU","image":["https://bazykov1-ship-it.github.io/dbazyko/og-cover.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"publisher":{"@id":"https://bazykov1-ship-it.github.io/dbazyko/#person"},"isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/dogovor.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Договор","item":"https://bazykov1-ship-it.github.io/dbazyko/dogovor.html"}]}]}</script>
 
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="assets/site.css?v=28b45249">
+<link rel="stylesheet" href="assets/site.css?v=aa16d999">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -93,7 +93,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       <a href="sites.html">Сайты</a>
       <a href="ai.html">Нейросети</a>
       <a href="social.html">Социальная работа</a>
-      <a href="promty/index.html">Промты</a>
+      <a href="promty/index.html">Каталог промтов</a>
     </nav>
     <a class="btn btn-primary btn-sm head-cta" href="brief.html"><span class="cta-lg">Заполнить бриф</span><span class="cta-sm">Бриф</span></a>
   </div>
@@ -240,7 +240,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
           <li><a href="ai.html">Нейросети</a></li>
           <li><a href="social.html">Социальная работа</a></li>
           <li><a href="brief.html">Заполнить бриф</a></li>
-          <li><a href="promty/index.html">Промты</a></li>
+          <li><a href="promty/index.html">Каталог промтов</a></li>
         </ul>
       </div>
     </div>
@@ -446,6 +446,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     ]);
     sec('2. О ВАС', [
       line('Название компании, товара или услуги', getVal('company')),
+      line('Страна', getVal('country')),
+      line('Город', getVal('city')),
       line('Что предлагаете', getVal('offer')),
       line('Сфера деятельности, с какого года', getVal('sphere_years')),
       line('Преимущества, цифры и достижения', getVal('advantages')),
