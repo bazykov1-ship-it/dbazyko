@@ -165,6 +165,15 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
             <label for="f-company">Название компании, товара или услуги</label>
             <input id="f-company" name="company" type="text" autocomplete="organization">
           </div>
+          <div class="field" data-field="country">
+            <label for="f-country">Страна</label>
+            <input id="f-country" name="country" type="text" autocomplete="country-name" placeholder="Например: Россия">
+          </div>
+          <div class="field" data-field="city">
+            <label for="f-city">Город</label>
+            <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Например: Москва">
+            <p class="consent-note">Нужно для исследования рынка и местных особенностей.</p>
+          </div>
           <div class="field" data-field="offer">
             <label for="f-offer">Что вы предлагаете?</label>
             <textarea id="f-offer" name="offer" rows="2"></textarea>
@@ -624,6 +633,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     ]);
     sec('2. О ВАС', [
       line('Название компании, товара или услуги', getVal('company')),
+      line('Страна', getVal('country')),
+      line('Город', getVal('city')),
       line('Что предлагаете', getVal('offer')),
       line('Сфера деятельности, с какого года', getVal('sphere_years')),
       line('Преимущества, цифры и достижения', getVal('advantages')),
