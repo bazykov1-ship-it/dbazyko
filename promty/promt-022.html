@@ -282,11 +282,32 @@ a:hover{color:var(--accent)}
 .promt-pager a:hover{text-decoration:underline}
 .promt-pager .spacer{min-width:1px}
 @media(max-width:900px){.promt-art{grid-template-columns:minmax(0,1fr);gap:24px}.promt-side{position:static}}
+/* nav groups */
+.nav-group{position:relative}
+.nav-group-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;font:inherit;font-size:15px;font-weight:500;line-height:1.35;color:var(--ink-soft);background:none;border:0;cursor:pointer;white-space:nowrap;transition:color .18s ease}
+.nav-group-btn:hover,.nav-group.open .nav-group-btn,.nav-group:focus-within .nav-group-btn{color:var(--accent-deep)}
+.nav-group-caret{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-1px);transition:transform .2s ease}
+.nav .nav-sub{display:none;position:absolute;top:100%;left:0;min-width:220px;padding:6px 0;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--radius-s);box-shadow:0 24px 40px -26px rgba(15,18,22,.55);z-index:60}
+.nav .nav-sub a{display:block;padding:9px 16px;font-size:15px;white-space:nowrap;color:var(--ink-soft);border:0;text-decoration:none}
+.nav .nav-sub a::after{display:none}
+.nav .nav-sub a:hover{background:var(--accent-soft);color:var(--accent-deep);text-decoration:none}
+.nav .nav-sub a[aria-current="page"]{color:var(--accent-deep);font-weight:600;background:transparent}
+@media (min-width:961px){.nav-group:hover .nav-sub,.nav-group:focus-within .nav-sub,.nav-group.open .nav-sub{display:block}}
+@media (max-width:960px){
+  .nav-group{border-top:1px solid var(--line)}
+  .nav-group:first-child{border-top:0}
+  .nav-group-btn{width:100%;justify-content:space-between;padding:14px 24px;font-size:16px}
+  .nav-group.open .nav-group-caret{transform:rotate(-135deg) translateY(-2px)}
+  .nav .nav-sub{position:static;display:none;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--paper)}
+  .nav-group.open .nav-sub{display:block}
+  .nav .nav-sub a{padding:14px 24px 14px 40px;border-top:1px solid var(--line);font-size:15px}
+  .nav .nav-sub a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-deep)}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-022.html#article","headline":"Промт № 22: Жёлтые тюльпаны в авто ночью","name":"Промт № 22: Жёлтые тюльпаны в авто ночью","description":"Промт № 22: Жёлтые тюльпаны в авто ночью. Готовый промт для нейросетей: текст и примеры изображений.","url":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-022.html","mainEntityOfPage":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-022.html","inLanguage":"ru-RU","image":["https://bazykov1-ship-it.github.io/dbazyko/promty/images/022-1.jpg"],"datePublished":"2026-04-21","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"isPartOf":{"@type":"CollectionPage","name":"Каталог промтов","url":"https://bazykov1-ship-it.github.io/dbazyko/promty/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-022.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Каталог промтов","item":"https://bazykov1-ship-it.github.io/dbazyko/promty/"},{"@type":"ListItem","position":3,"name":"Промт № 22","item":"https://bazykov1-ship-it.github.io/dbazyko/promty/promt-022.html"}]}]}</script>
 </head>
 <body>
-<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню"><span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span></button><nav class="nav" id="siteNav" aria-label="Разделы сайта"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a><a href="index.html" aria-current="page">Каталог промтов</a></nav><a class="btn btn-primary btn-sm head-cta" href="https://t.me/ii_nachalo" target="_blank" rel="noopener"><span class="cta-lg">Начать бесплатно</span><span class="cta-sm">Курс</span></a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
+<header class="site-head"><div class="wrap head-in"><a class="brand" href="../index.html" aria-label="ДБ Дмитрий Базыков — на главную"><span class="brand-mark" aria-hidden="true">ДБ</span><span class="brand-name">Дмитрий Базыков</span></a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Открыть меню"><span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span></button><nav class="nav" id="siteNav" aria-label="Разделы сайта"><div class="nav-group"><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navServices">Мои услуги<span class="nav-group-caret" aria-hidden="true"></span></button><div class="nav-sub" id="navServices"><a href="../sites.html">Сайты</a><a href="../ai.html">Нейросети</a><a href="../social.html">Социальная работа</a></div></div><div class="nav-group"><button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="navClients">Ученикам и клиентам<span class="nav-group-caret" aria-hidden="true"></span></button><div class="nav-sub" id="navClients"><a href="index.html" aria-current="page">Каталог промтов</a><a href="../blog.html">Полезный блог</a></div></div></nav><a class="btn btn-primary btn-sm head-cta" href="https://t.me/ii_nachalo" target="_blank" rel="noopener"><span class="cta-lg">Начать бесплатно</span><span class="cta-sm">Курс</span></a></div><div class="promt-tabs"><div class="wrap"><a class="ptab" href="index.html">Каталог</a><a class="ptab" href="feed.html">Лента</a></div></div></header>
 <p class="embed-note" id="embedNote" hidden>Файл открыт в предпросмотре: фотографии и ссылки доступны в браузере — кнопка «Открыть» у файла.</p>
 <main class="wrap wrap-promt promt-main">
 <nav class="crumbs" aria-label="Навигация по каталогу"><a class="crumb-home" href="index.html">Каталог промтов</a><a href="feed.html#promt-22">В ленте</a></nav>
@@ -469,6 +490,36 @@ a:hover{color:var(--accent)}
   window.addEventListener('resize', function(){
     if (window.innerWidth > 960 && nav.classList.contains('open')) setOpen(false);
   });
+})();
+</script>
+<script data-nav-groups="1">
+(function(){
+  var nav = document.getElementById('siteNav');
+  if (!nav) return;
+  var groups = [].slice.call(nav.querySelectorAll('.nav-group'));
+  function closeGroups(except){
+    groups.forEach(function(g){
+      if (g === except) return;
+      g.classList.remove('open');
+      var b = g.querySelector('.nav-group-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  groups.forEach(function(g){
+    var b = g.querySelector('.nav-group-btn');
+    if (!b) return;
+    b.addEventListener('click', function(ev){
+      ev.preventDefault();
+      var willOpen = !g.classList.contains('open');
+      closeGroups(g);
+      g.classList.toggle('open', willOpen);
+      b.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  });
+  document.addEventListener('click', function(ev){
+    if (!(ev.target.closest && ev.target.closest('.nav-group'))) closeGroups();
+  });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeGroups(); });
 })();
 </script>
 </body>
