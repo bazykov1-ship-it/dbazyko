@@ -123,7 +123,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
             </label>
             <label class="calc-option">
               <input type="radio" name="calc_platform" value="html">
-              <span class="calc-option-body"><span class="calc-option-title">HTML / кастомный сайт</span><span class="calc-option-note">Индивидуальная вёрстка и код: дороже, для магазина нужен бэкенд</span></span>
+              <span class="calc-option-body"><span class="calc-option-title">HTML / кастомный сайт</span><span class="calc-option-note">Индивидуальная вёрстка и код: дороже, магазины не делаю</span></span>
             </label>
           </div>
         </div>
@@ -142,7 +142,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
               <span class="calc-option-body"><span class="calc-option-title">Многостраничный сайт</span><span class="calc-option-note">до 5 страниц и 20 блоков, общие шапка и подвал, форма, 2 круга правок</span><span class="calc-option-price">от 30 000 ₽</span></span>
             </label>
             <label class="calc-option">
-              <input type="radio" name="calc_base" value="shop" data-price="45000" data-price-html="70000" data-title="Каталог или интернет-магазин" data-includes="структура каталога, витрина, карточки товаров, общие шапка и подвал, заявка; блоки — 1 500 ₽/шт., товары — 300 ₽/шт., оплата и доставка — отдельно." data-includes-html="структура каталога, витрина, карточки товаров, общие шапка и подвал; для HTML-магазина нужен бэкенд и хостинг, оплата только через платёжный сервис с серверной проверкой; блоки — 1 500 ₽/шт., товары — 300 ₽/шт., оплата и доставка — отдельно.">
+              <input type="radio" name="calc_base" value="shop" data-price="45000" data-platforms="tilda" data-title="Каталог или интернет-магазин" data-includes="структура каталога, витрина, карточки товаров, общие шапка и подвал, заявка; блоки — 1 500 ₽/шт., товары — 300 ₽/шт., оплата и доставка — отдельно. Магазины делаю только на Tilda.">
               <span class="calc-option-body"><span class="calc-option-title">Каталог или интернет-магазин</span><span class="calc-option-note">витрина, карточки, общие шапка и подвал; товары, оплата и доставка — отдельно</span><span class="calc-option-price">от 45 000 ₽</span></span>
             </label>
             <label class="calc-option">
@@ -150,8 +150,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
               <span class="calc-option-body"><span class="calc-option-title">Доработка сайта</span><span class="calc-option-note">правки и доработка существующего сайта по объёму</span><span class="calc-option-price">от 4 000 ₽</span></span>
             </label>
             <label class="calc-option">
-              <input type="radio" name="calc_base" value="tilda" data-price="4000" data-prefix="" data-platforms="tilda" data-title="Меню и первый экран на Tilda" data-includes="шапка и подвал вместе — 1 500 ₽, первый экран/блок — 1 500 ₽, базовая анимация — 1 000 ₽. Итого 4 000 ₽; дополнительные блоки — 1 500 ₽/шт.">
-              <span class="calc-option-body"><span class="calc-option-title">Меню и первый экран на Tilda</span><span class="calc-option-note">шапка и подвал 1 500 + первый экран 1 500 + базовая анимация 1 000</span><span class="calc-option-price">4 000 ₽</span></span>
+              <input type="radio" name="calc_base" value="card" data-price="4000" data-price-html="6000" data-title="Сайт-визитка" data-includes="шапка и подвал, первый экран, базовая анимация; на Tilda — от 4 000 ₽. Дополнительные блоки — 1 500 ₽/шт." data-includes-html="одностраничная визитка на HTML/CSS/JS: шапка, подвал, первый экран, адаптив, базовая анимация; от 6 000 ₽. Дополнительные блоки — 1 500 ₽/шт.">
+              <span class="calc-option-body"><span class="calc-option-title">Сайт-визитка</span><span class="calc-option-note">шапка и подвал, первый экран, базовая анимация</span><span class="calc-option-price">от 4 000 ₽</span></span>
             </label>
             <label class="calc-option">
               <input type="radio" name="calc_base" value="markup" data-price="8000" data-title="Вёрстка по вашему макету" data-includes="вёрстка по вашему макету; адаптив и форма обсуждаются отдельно">
@@ -182,7 +182,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
               <label for="calc-blocks">Дополнительные блоки <span class="calc-price-hint">+1 500 ₽ / шт.</span></label>
               <input id="calc-blocks" name="extra_blocks" type="number" min="0" max="50" step="1" value="0" inputmode="numeric">
             </div>
-            <div class="calc-field">
+            <div class="calc-field" id="calc-products-field" data-only-tilda>
               <label for="calc-products">Добавить товаров в каталог <span class="calc-price-hint">+300 ₽ / шт.</span></label>
               <input id="calc-products" name="products" type="number" min="0" max="500" step="1" value="0" inputmode="numeric">
             </div>
@@ -204,21 +204,21 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         <div class="calc-block">
           <div class="calc-step">Шаг 4</div>
           <h2>Поиск, аналитика, запуск и магазин</h2>
-          <p class="calc-help">Вордстат — бесплатный сервис Яндекса, отдельно его «подключать» не нужно: он используется для семантики. А вот кабинеты, счётчики и пиксели нужно подключать к сайту.</p>
+          <p class="calc-help">На Tilda Яндекс.Вебмастер, Google Search Console и Вордстат подключаются в один клик: нужно, чтобы вы сами авторизовались, — покажу куда. В HTML кабинеты подключаются вручную. Онлайн-оплата и доставка — только для магазинов на Tilda; HTML-магазины не делаю.</p>
           <div class="calc-checks">
-            <label class="calc-check"><input type="checkbox" name="need_webmaster"><span><b>Яндекс.Вебмастер и Google Search Console</b> — добавить сайт, подтвердить права, отправить sitemap <em>+2 000 ₽</em></span></label>
+            <label class="calc-check"><input type="checkbox" name="need_webmaster"><span><b>Яндекс.Вебмастер, Google Search Console и Вордстат</b> — на Tilda в один клик: авторизуйтесь сами, покажу куда; в HTML — ручная настройка <em>0 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_metrika"><span><b>Яндекс Метрика и цели</b> — установка счётчика и целей на заявку <em>+2 000 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_pixels"><span><b>Пиксели VK и Meta</b> — установка и проверка событий <em>+2 000 ₽</em></span></label>
-            <label class="calc-check"><input type="checkbox" name="need_hosting"><span><b>Помощь с доменом и хостингом</b> — настройка и публикация сайта <em>+2 000 ₽</em></span></label>
-            <label class="calc-check"><input type="checkbox" name="need_payment"><span><b>Подключение онлайн-оплаты</b> — настройка платёжной системы и проверка оплаты <em>+2 000 ₽</em></span></label>
-            <label class="calc-check"><input type="checkbox" name="need_delivery"><span><b>Модуль доставки</b> — настройка способов, зон и стоимости доставки <em>+1 000 ₽</em></span></label>
+            <label class="calc-check"><input type="checkbox" name="need_hosting"><span><b>Помощь с доменом и хостингом</b> — нужен доступ к регистратору/хостингу: ждём делегирование домена и выпуск SSL-сертификата, настраиваю публикацию <em>+2 000 ₽</em></span></label>
+            <label class="calc-check" data-only-tilda><input type="checkbox" name="need_payment"><span><b>Подключение онлайн-оплаты</b> — на Tilda: настройка платёжной системы и проверка оплаты <em>+2 000 ₽</em></span></label>
+            <label class="calc-check" data-only-tilda><input type="checkbox" name="need_delivery"><span><b>Модуль доставки</b> — на Tilda: настройка способов, зон и стоимости доставки <em>+1 500 ₽</em></span></label>
           </div>
         </div>
 
         <div class="calc-block">
           <div class="calc-step">Шаг 5</div>
           <h2>Анимация и сроки</h2>
-          <p class="calc-help">Базовая анимация — плавное появление блоков и простые hover-эффекты. Сложная — сценарии, параллакс и нестандартные переходы. В пакете «Меню и первый экран на Tilda» базовая анимация уже входит в 4 000 ₽.</p>
+          <p class="calc-help">Базовая анимация — плавное появление блоков и простые hover-эффекты. Сложная — сценарии, параллакс и нестандартные переходы. В пакете «Сайт-визитка» базовая анимация уже входит.</p>
           <div class="calc-checks">
             <label class="calc-check"><input type="checkbox" name="need_anim_base"><span><b>Базовая анимация</b> — появление блоков, простые hover-эффекты <em>+1 000 ₽</em></span></label>
             <label class="calc-check"><input type="checkbox" name="need_anim_complex"><span><b>Сложная анимация</b> — сценарии, параллакс, нестандартные переходы <em>+4 000 ₽</em></span></label>
@@ -252,7 +252,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         </div>
       </form>
 
-      <p class="note">Калькулятор даёт ориентир, а не окончательную смету. Сложные функции, нестандартный дизайн, интеграции, большой объём контента и текстов оцениваются отдельно после брифа. Домен, хостинг, платные подписки и сторонние сервисы оплачиваются отдельно; помощь с их настройкой входит в расчёт только если отмечена галочкой.</p>
+      <p class="note">Калькулятор даёт ориентир, а не окончательную смету. Сложные функции, нестандартный дизайн, интеграции, большой объём контента и текстов оцениваются отдельно после брифа. Домен, хостинг, платные подписки и сторонние сервисы оплачиваются отдельно; помощь с их настройкой входит в расчёт только если отмечена галочкой. Магазины делаю только на Tilda — в HTML-режиме магазин, товары, оплата и доставка недоступны.</p>
       <p class="small"><a href="sites.html">← Создание сайтов под ключ</a> · <a href="skolko-stoit-sait.html">Сколько стоит сайт под ключ</a> · <a href="brief.html">Заполнить бриф</a></p>
     </div>
   </section>
@@ -278,12 +278,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     texts: { tilda: 5000, html: 6000 },
     seo: { tilda: 6000, html: 6000 },
     semantics: { tilda: 3000, html: 3000 },
-    webmaster: { tilda: 2000, html: 2000 },
+    webmaster: { tilda: 0, html: 2000 },
     metrika: { tilda: 2000, html: 2000 },
     pixels: { tilda: 2000, html: 2000 },
     hosting: { tilda: 2000, html: 2000 },
-    payment: { tilda: 2000, html: 4000 },
-    delivery: { tilda: 1000, html: 3000 },
+    payment: { tilda: 2000, html: 0 },
+    delivery: { tilda: 1500, html: 0 },
     animBase: { tilda: 1000, html: 1000 },
     animComplex: { tilda: 4000, html: 5000 }
   };
@@ -302,21 +302,38 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   function num(name, max){ var v = parseInt(form.elements[name].value, 10); return isNaN(v) ? 0 : Math.min(max, Math.max(0, v)); }
   function platform(){ var r = form.querySelector('input[name="calc_platform"]:checked'); return r ? r.value : 'tilda'; }
   function updateLabels(platform){
+    var isHtml = platform === 'html';
     var bases = form.querySelectorAll('input[name="calc_base"]');
     for (var i = 0; i < bases.length; i++) {
       var b = bases[i];
       var isOnlyTilda = b.dataset.platforms === 'tilda';
       var label = b.closest('.calc-option');
-      if (label) label.hidden = (platform === 'html' && isOnlyTilda);
-      var price = parseInt(platform === 'html' && b.dataset.priceHtml ? b.dataset.priceHtml : b.dataset.price, 10) || 0;
+      if (label) label.hidden = (isHtml && isOnlyTilda);
+      var price = parseInt(isHtml && b.dataset.priceHtml ? b.dataset.priceHtml : b.dataset.price, 10) || 0;
       var pEl = label ? label.querySelector('.calc-option-price') : null;
       if (pEl && price) pEl.textContent = (b.hasAttribute('data-prefix') ? b.dataset.prefix : 'от ') + rub(price);
+    }
+    var onlyTilda = form.querySelectorAll('[data-only-tilda]');
+    for (var j = 0; j < onlyTilda.length; j++) {
+      var box = onlyTilda[j];
+      box.hidden = isHtml;
+      var inp = box.querySelector('input');
+      if (inp) {
+        inp.disabled = isHtml;
+        if (isHtml) {
+          if (inp.type === 'checkbox') inp.checked = false;
+          else inp.value = '0';
+        }
+      }
     }
     var keys = Object.keys(CHECKBOX_KEYS);
     for (var k = 0; k < keys.length; k++) {
       var cb = form.elements[keys[k]];
       var em = cb && cb.closest('label') ? cb.closest('label').querySelector('em') : null;
-      if (em) em.textContent = '+ ' + rub(priceOf(CHECKBOX_KEYS[keys[k]], platform));
+      if (em) {
+        var p = priceOf(CHECKBOX_KEYS[keys[k]], platform);
+        em.textContent = p ? ('+ ' + rub(p)) : '0 ₽';
+      }
     }
     var hints = Object.keys(HINT_KEYS);
     for (var h = 0; h < hints.length; h++) {
@@ -333,9 +350,9 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       if (landing) { landing.checked = true; base = landing; }
     }
     updateLabels(plat);
-    var isTildaBase = base.value === 'tilda';
+    var includesBasicAnim = base.value === 'card';
     var animBase = form.elements['need_anim_base'];
-    if (animBase) { animBase.disabled = isTildaBase; if (isTildaBase) animBase.checked = false; }
+    if (animBase) { animBase.disabled = includesBasicAnim; if (includesBasicAnim) animBase.checked = false; }
     var basePrice = parseInt(plat === 'html' && base.dataset.priceHtml ? base.dataset.priceHtml : base.dataset.price, 10) || 0;
     var items = [{ label: 'База: ' + base.dataset.title, amount: basePrice }];
     var simplePages = num('extra_simple_pages', 30);
