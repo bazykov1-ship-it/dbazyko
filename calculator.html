@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта, презентации и карусели — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML, презентации или карусели: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=df7824d5">
+<link rel="stylesheet" href="assets/site.css?v=464611ed">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -370,7 +370,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   var copyBtn = document.getElementById('calcCopy');
   var compositionEl = document.getElementById('calcComposition');
   var savedFields = { extra_blocks: 0, typical_pages: 0, products: 0, refine_simple_qty: 1 };
-  var savedChecks = { refine_simple: true, refine_top: false, refine_bottom: false, refine_hero: false, refine_form: false, refine_widget: false, catalog_structure: true, figma_mockup: false, refine_top_figma: false, refine_bottom_figma: false, refine_hero_figma: false, refine_form_figma: false };
+  var savedChecks = { refine_simple: true, refine_top: false, refine_bottom: false, refine_hero: false, refine_form: false, refine_widget: false, refine_blocks: false, catalog_structure: true, figma_mockup: false, refine_top_figma: false, refine_bottom_figma: false, refine_hero_figma: false, refine_form_figma: false };
   var lastCompositionKey = '';
   var lastBaseValue = '';
   if (!totalEl || !breakdownEl || !summaryEl) return;
@@ -466,7 +466,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       var el = form.elements[n];
       if (el) savedFields[n] = parseInt(el.value, 10) || 0;
     });
-    ['refine_simple', 'refine_top', 'refine_bottom', 'refine_hero', 'refine_form', 'refine_widget', 'catalog_structure', 'figma_mockup', 'refine_top_figma', 'refine_bottom_figma', 'refine_hero_figma', 'refine_form_figma'].forEach(function(n){
+    ['refine_simple', 'refine_top', 'refine_bottom', 'refine_hero', 'refine_form', 'refine_widget', 'refine_blocks', 'catalog_structure', 'figma_mockup', 'refine_top_figma', 'refine_bottom_figma', 'refine_hero_figma', 'refine_form_figma'].forEach(function(n){
       var el = form.elements[n];
       if (el) savedChecks[n] = el.checked;
     });
@@ -585,7 +585,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       check('refine_form', 'Форма заявки (1 блок)', 'форма обратной связи: поля, кнопка и отправка заявки', '+1 500 ₽', 'calc-refine-form', !!savedChecks.refine_form);
       check('refine_form_figma', 'Дизайн-макет Figma к форме заявки', 'дополнительно: форма с макетом — 2 000 ₽ вместо 1 500 ₽', '+500 ₽', 'calc-refine-form-figma', !!savedChecks.refine_form_figma, 'refine_form');
       check('refine_widget', 'Виджет на сайт', 'кнопка звонка, мессенджер, чат, форма обратного звонка или другой виджет по согласованию', '+1 000 ₽', 'calc-refine-widget', !!savedChecks.refine_widget);
-      field('extra_blocks', 'Уникальные блоки', blockHint, 50, 'calc-refine-blocks');
+      check('refine_blocks', 'Уникальные блоки', 'новые блоки для сайта: структура, тексты, дизайн и сборка', '+1 500 ₽ / шт.', 'calc-refine-blocks-toggle', !!savedChecks.refine_blocks);
+      field('extra_blocks', 'Количество блоков', blockHint, 50, 'calc-refine-blocks');
       field('typical_pages', 'Типовые страницы с заменой текста и изображений', '+1 500 ₽ / шт.', 50, 'calc-typical-pages');
       if (plat === 'tilda') {
         field('products', 'Добавить товаров в каталог (только Tilda)', '+300 ₽ / шт.', 500, 'calc-products');
@@ -626,6 +627,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     for (var rse = extras.length - 1; rse >= 0; rse--) {
       if (extras[rse].name === 'refine_simple_qty') { refineSimpleExtra = extras.splice(rse, 1)[0]; }
     }
+    var refineBlocksExtra = null;
+    if (base.value === 'refine') {
+      for (var rbe = extras.length - 1; rbe >= 0; rbe--) {
+        if (extras[rbe].name === 'extra_blocks') { refineBlocksExtra = extras.splice(rbe, 1)[0]; }
+      }
+    }
     if (checks.length) {
       html += '<div class="calc-checks">';
       checks.forEach(function(c){
@@ -641,6 +648,18 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
           html += '<div class="calc-field calc-quiz-field" id="refineSimpleQtyField"' + (c.checked ? '' : ' hidden') + '>';
           html += '<label for="' + refineSimpleExtra.id + '">' + refineSimpleExtra.label + ' <span class="calc-price-hint">' + refineSimpleExtra.hint + '</span></label>';
           html += '<input id="' + refineSimpleExtra.id + '" name="' + refineSimpleExtra.name + '" type="number" min="1" max="' + refineSimpleExtra.max + '" step="1" value="' + rsVal + '" inputmode="numeric"></div>';
+        }
+        if (refineBlocksExtra && c.name === 'refine_blocks') {
+          var rbVal = parseInt(savedFields[refineBlocksExtra.name], 10) || 1;
+          if (rbVal < 1) rbVal = 1;
+          html += '<div class="calc-field calc-refine-blocks-field" id="refineBlocksField"' + (c.checked ? '' : ' hidden') + '>';
+          html += '<label for="' + refineBlocksExtra.id + '">' + refineBlocksExtra.label + ' <span class="calc-price-hint">' + refineBlocksExtra.hint + '</span></label>';
+          html += '<input id="' + refineBlocksExtra.id + '" name="' + refineBlocksExtra.name + '" type="number" min="1" max="' + refineBlocksExtra.max + '" step="1" value="' + (c.checked ? rbVal : 0) + '" inputmode="numeric"' + (c.checked ? '' : ' disabled') + '>';
+          if (refineBlocksExtra.addon) {
+            var ra = refineBlocksExtra.addon;
+            html += '<label class="calc-check calc-field-addon"><input type="checkbox" name="figma_mockup" id="calc-figma-mockup" autocomplete="off"' + (ra.checked ? ' checked' : '') + (c.checked ? '' : ' disabled') + '><span><b>' + ra.title + '</b> — ' + ra.desc + ' <em>' + ra.hint + '</em></span></label>';
+          }
+          html += '</div>';
         }
       });
       html += '</div>';
@@ -792,9 +811,16 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     }
     var visualNote = document.getElementById('visualModeNote');
     if (visualNote) visualNote.hidden = !isVisual;
+    var refineBlocksToggle = form.elements['refine_blocks'];
+    if (base.value === 'refine' && refineBlocksToggle && !refineBlocksToggle.checked) {
+      var fmToClear = form.elements['figma_mockup'];
+      if (fmToClear && fmToClear.checked) fmToClear.checked = false;
+      savedChecks.figma_mockup = false;
+    }
+    var refineBlocksState = (base.value === 'refine' && refineBlocksToggle) ? (refineBlocksToggle.checked ? 'rb1' : 'rb0') : '';
     var figmaMockupCb = form.elements['figma_mockup'];
     var mockupState = figmaMockupCb ? (figmaMockupCb.checked ? 'm1' : 'm0') : (savedChecks.figma_mockup ? 'm1' : 'm0');
-    var compKey = plat + ':' + base.value + ':' + mockupState;
+    var compKey = plat + ':' + base.value + ':' + mockupState + (refineBlocksState ? ':' + refineBlocksState : '');
     if (compositionEl && compKey !== lastCompositionKey) {
       if (lastBaseValue && base.value !== lastBaseValue) {
         savedFields = { extra_blocks: 0, typical_pages: 0, products: 0, refine_simple_qty: 1 };
@@ -803,7 +829,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         saveCompositionFields();
       }
       renderComposition(base, plat);
-      lastCompositionKey = plat + ':' + base.value + ':' + (savedChecks.figma_mockup ? 'm1' : 'm0');
+      lastCompositionKey = plat + ':' + base.value + ':' + (savedChecks.figma_mockup ? 'm1' : 'm0') + (refineBlocksState ? ':' + refineBlocksState : '');
       lastBaseValue = base.value;
     }
     updateLabels(plat);
@@ -1049,6 +1075,24 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       items.push({ label: 'Шапка (1 блок)', amount: copyP });
       items.push({ label: 'Подвал (1 блок)', amount: copyP });
       items.push({ label: '4 блока копии × ' + rub(copyP), amount: copyP * 4 });
+    }
+    if (base.value === 'refine') {
+      var rbCbCalc = form.elements['refine_blocks'];
+      var rbFieldCalc = document.getElementById('refineBlocksField');
+      var rbInputCalc = form.elements['extra_blocks'];
+      var rbOn = !!(rbCbCalc && rbCbCalc.checked);
+      if (rbFieldCalc) rbFieldCalc.hidden = !rbOn;
+      if (rbInputCalc) {
+        rbInputCalc.disabled = !rbOn;
+        if (rbOn) {
+          rbInputCalc.min = '1';
+          if ((parseInt(rbInputCalc.value, 10) || 0) < 1) rbInputCalc.value = '1';
+        } else {
+          rbInputCalc.value = '0';
+        }
+      }
+      var rbFigmaCb = form.elements['figma_mockup'];
+      if (rbFigmaCb) rbFigmaCb.disabled = !rbOn;
     }
     var blocks = isVisual ? 0 : num('extra_blocks', 50);
     var typicalPages = isVisual ? 0 : num('typical_pages', 50);
