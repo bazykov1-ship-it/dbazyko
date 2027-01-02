@@ -1551,6 +1551,49 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
 .blog-slider-progress span{display:block;height:100%;width:0;background:var(--accent);border-radius:inherit;transition:width .25s var(--ease)}
 .articles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .articles-grid .blog-card{min-height:250px}
+/* ---------- навигация в статьях ---------- */
+.article-breadcrumb{padding-top:22px;font-size:14px;line-height:1.5;color:var(--muted)}
+.article-breadcrumb .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.article-breadcrumb a{color:var(--ink-2);text-decoration:none}
+.article-breadcrumb a:hover{color:var(--accent-deep);text-decoration:underline}
+.article-breadcrumb [aria-current="page"]{color:var(--ink);overflow-wrap:anywhere}
+.prose .article-toc{margin:0 0 32px;padding:20px 22px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper-2)}
+.article-toc-title{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em;margin:0 0 12px;color:var(--ink)}
+.prose .article-toc ol{list-style:none;counter-reset:article-toc;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.prose .article-toc li{margin:0;padding:0;counter-increment:article-toc}
+.article-toc a{display:flex;gap:8px;align-items:baseline;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.45}
+.article-toc a::before{content:counter(article-toc,decimal-leading-zero);font-family:var(--font-display);font-size:13px;color:var(--muted);flex:0 0 auto}
+.article-toc a:hover{color:var(--accent-deep);text-decoration:underline}
+.article-toc a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.prose h2[id]{scroll-margin-top:96px}
+.article-related{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.article-related-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.article-related-head h2{margin:6px 0 8px}
+.article-related-head p{margin:0;max-width:600px;color:var(--ink-2);font-size:17px;line-height:1.6}
+.article-all-link{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:12px 18px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
+.article-all-link:hover{border-color:var(--accent);background:var(--accent);color:#fff;text-decoration:none}
+.article-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.article-related-grid .blog-card{min-height:230px}
+.article-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.article-pager-link{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper);color:var(--ink);text-decoration:none;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.article-pager-link:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-2px)}
+.article-pager-link.is-empty{visibility:hidden}
+.article-pager-next{text-align:right;align-items:flex-end}
+.article-pager-label{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep)}
+.article-pager-link strong{font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.3}
+@media (max-width:960px){
+  .article-related-head{align-items:flex-start;flex-direction:column;gap:14px}
+  .article-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .article-breadcrumb{padding-top:16px}
+  .prose .article-toc{padding:16px;margin-bottom:24px}
+  .prose .article-toc ol{grid-template-columns:1fr;gap:6px}
+  .article-related-grid{grid-template-columns:1fr}
+  .article-pager{grid-template-columns:1fr}
+  .article-pager-link.is-empty{display:none}
+  .article-pager-next{text-align:left;align-items:flex-start}
+}
 .blog-grid-head{margin-bottom:22px}
 .blog-grid-head h2{margin:0 0 8px}
 .blog-grid-head p{margin:0;max-width:680px;color:var(--ink-2);font-size:17px;line-height:1.6}

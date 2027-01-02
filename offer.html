@@ -73,7 +73,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Публичная оферта — Дмитрий Базыков","description":"Публичная оферта на услуги по созданию и доработке сайтов: предмет, стоимость и оплата, сроки, приёмка, права и ответственность, реквизиты исполнителя.","url":"https://bazykov1-ship-it.github.io/dbazyko/offer.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"author":{"@type":"Person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}}</script>
 
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="assets/site.css?v=401df363">
+<link rel="stylesheet" href="assets/site.css?v=0a6d2aa1">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -546,13 +546,26 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 
   /* ---------- шапка при прокрутке ---------- */
   var headEl = document.querySelector('.site-head');
-  function onScroll(){
+  var headScrolled = headEl ? headEl.classList.contains('scrolled') : false;
+  var headRaf = 0;
+  function updateHeadScroll(){
+    headRaf = 0;
     if (!headEl) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    headEl.classList.toggle('scrolled', y > 8);
+    if (!headScrolled && y > 24) {
+      headScrolled = true;
+      headEl.classList.add('scrolled');
+    } else if (headScrolled && y < 8) {
+      headScrolled = false;
+      headEl.classList.remove('scrolled');
+    }
+  }
+  function onScroll(){
+    if (!headRaf && window.requestAnimationFrame) headRaf = window.requestAnimationFrame(updateHeadScroll);
+    else if (!window.requestAnimationFrame) updateHeadScroll();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  updateHeadScroll();
 
   /* ---------- появление блоков при прокрутке ---------- */
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -656,13 +669,26 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 (function(){
   /* ---------- шапка при прокрутке ---------- */
   var headEl = document.querySelector('.site-head');
-  function onScroll(){
+  var headScrolled = headEl ? headEl.classList.contains('scrolled') : false;
+  var headRaf = 0;
+  function updateHeadScroll(){
+    headRaf = 0;
     if (!headEl) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    headEl.classList.toggle('scrolled', y > 8);
+    if (!headScrolled && y > 24) {
+      headScrolled = true;
+      headEl.classList.add('scrolled');
+    } else if (headScrolled && y < 8) {
+      headScrolled = false;
+      headEl.classList.remove('scrolled');
+    }
+  }
+  function onScroll(){
+    if (!headRaf && window.requestAnimationFrame) headRaf = window.requestAnimationFrame(updateHeadScroll);
+    else if (!window.requestAnimationFrame) updateHeadScroll();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  updateHeadScroll();
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","@id":"https://bazykov1-ship-it.github.io/dbazyko/blog.html#blog","name":"Полезный блог Дмитрия Базыкова","description":"Полезный блог для клиентов: как со мной работать, какие доступы нужны для сайта и рекламы, как добавить сайт в сервисы, что такое SEO и как подготовить задачу.","url":"https://bazykov1-ship-it.github.io/dbazyko/blog.html","inLanguage":"ru-RU","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"publisher":{"@id":"https://bazykov1-ship-it.github.io/dbazyko/#person"},"isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/blog.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Полезный блог","item":"https://bazykov1-ship-it.github.io/dbazyko/blog.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=401df363">
+<link rel="stylesheet" href="assets/site.css?v=0a6d2aa1">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -218,20 +218,20 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         </a>
         <a class="blog-card" data-category="seo" href="bazovoe-seo.html">
           <span class="blog-card-top"><span class="blog-card-num">14</span><span class="blog-card-tag">Базовое SEO</span></span>
-          <h3>Базовое SEO: что&nbsp;входит и&nbsp;как&nbsp;сделать</h3>
-          <p>Title, description, заголовки, адреса, карта сайта и&nbsp;внутренние ссылки.</p>
+          <h3>Базовое SEO своими руками: начните с&nbsp;одной страницы</h3>
+          <p>Title, description, заголовки, адреса страниц, ссылки и&nbsp;проверка результата.</p>
           <span class="blog-card-more">Читать статью</span>
         </a>
         <a class="blog-card" data-category="seo" href="tehnicheskoe-seo.html">
           <span class="blog-card-top"><span class="blog-card-num">15</span><span class="blog-card-tag">Техническое SEO</span></span>
-          <h3>Техническое SEO: что&nbsp;это и&nbsp;что&nbsp;проверять</h3>
-          <p>Индексация, скорость, мобильная версия, дубли и&nbsp;микроразметка.</p>
+          <h3>Техническое SEO: проверьте сайт сами</h3>
+          <p>Мобильная версия, формы, robots.txt, sitemap.xml, 404 и&nbsp;ошибки индексации.</p>
           <span class="blog-card-more">Читать статью</span>
         </a>
         <a class="blog-card" data-category="seo" href="vneshnee-seo.html">
           <span class="blog-card-top"><span class="blog-card-num">16</span><span class="blog-card-tag">Внешнее SEO</span></span>
-          <h3>Внешнее SEO: что&nbsp;это и&nbsp;как&nbsp;работает</h3>
-          <p>Ссылки, упоминания и&nbsp;репутация — зачем они нужны и&nbsp;чего ожидать.</p>
+          <h3>Внешнее SEO: что&nbsp;можно сделать самому</h3>
+          <p>Яндекс Бизнес, отзывы, ответы клиентам и&nbsp;ссылки партнёров.</p>
           <span class="blog-card-more">Читать статью</span>
         </a>
       </div>
@@ -655,13 +655,26 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 
   /* ---------- шапка при прокрутке ---------- */
   var headEl = document.querySelector('.site-head');
-  function onScroll(){
+  var headScrolled = headEl ? headEl.classList.contains('scrolled') : false;
+  var headRaf = 0;
+  function updateHeadScroll(){
+    headRaf = 0;
     if (!headEl) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    headEl.classList.toggle('scrolled', y > 8);
+    if (!headScrolled && y > 24) {
+      headScrolled = true;
+      headEl.classList.add('scrolled');
+    } else if (headScrolled && y < 8) {
+      headScrolled = false;
+      headEl.classList.remove('scrolled');
+    }
+  }
+  function onScroll(){
+    if (!headRaf && window.requestAnimationFrame) headRaf = window.requestAnimationFrame(updateHeadScroll);
+    else if (!window.requestAnimationFrame) updateHeadScroll();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  updateHeadScroll();
 
   /* ---------- появление блоков при прокрутке ---------- */
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -765,13 +778,26 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 (function(){
   /* ---------- шапка при прокрутке ---------- */
   var headEl = document.querySelector('.site-head');
-  function onScroll(){
+  var headScrolled = headEl ? headEl.classList.contains('scrolled') : false;
+  var headRaf = 0;
+  function updateHeadScroll(){
+    headRaf = 0;
     if (!headEl) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    headEl.classList.toggle('scrolled', y > 8);
+    if (!headScrolled && y > 24) {
+      headScrolled = true;
+      headEl.classList.add('scrolled');
+    } else if (headScrolled && y < 8) {
+      headScrolled = false;
+      headEl.classList.remove('scrolled');
+    }
+  }
+  function onScroll(){
+    if (!headRaf && window.requestAnimationFrame) headRaf = window.requestAnimationFrame(updateHeadScroll);
+    else if (!window.requestAnimationFrame) updateHeadScroll();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  updateHeadScroll();
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
