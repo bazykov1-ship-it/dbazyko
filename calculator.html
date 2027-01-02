@@ -602,6 +602,11 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       field('extra_blocks', 'Дополнительные блоки', '+1 000 ₽ / шт.', 50, 'calc-copy-blocks');
       note = 'Копия сайта — 6 блоков × 1 000 ₽ = 6 000 ₽: шапка (1 блок), подвал (1 блок) и 4 блока копии. Каждый дополнительный блок — 1 000 ₽, как и во вёрстке по макету. Срок и объём согласуем после просмотра исходного сайта.';
     }
+    var legalBaseValues = ['landing', 'multipage', 'catalog', 'shop', 'school', 'card'];
+    if (legalBaseValues.indexOf(base.value) !== -1 && rows.length) {
+      var legalInsertAt = rows[rows.length - 1][2] ? rows.length - 1 : rows.length;
+      rows.splice(legalInsertAt, 0, ['Страницы: Политика конфиденциальности, публичная оферта (если есть), уведомление о Cookie', '0 ₽']);
+    }
     if (mockupBase) {
       var mockupExtra = null;
       for (var mf = 0; mf < extras.length; mf++) if (extras[mf].name === 'extra_blocks') mockupExtra = extras[mf];
