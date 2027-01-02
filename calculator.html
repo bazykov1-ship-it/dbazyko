@@ -224,7 +224,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
             <p class="calc-proto-desc">Зачем это нужно: статьи отвечают на&nbsp;вопросы клиентов и&nbsp;приводят на&nbsp;сайт посетителей из&nbsp;поиска — в&nbsp;том числе когда реклама не&nbsp;запущена. Работают вместе с&nbsp;семантическим ядром и&nbsp;базовым SEO.</p>
             <div class="calc-two">
               <div class="calc-field">
-                <label for="calc-articles">Количество материалов <span class="calc-price-hint">+2 000 ₽ / шт.</span></label>
+                <label for="calc-articles">Количество материалов <span class="calc-price-hint">+1 500 ₽ / шт.</span></label>
                 <input id="calc-articles" name="articles" type="number" min="0" max="100" step="1" value="0" inputmode="numeric">
               </div>
             </div>
@@ -386,7 +386,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     seo: { tilda: 3000, html: 3000 },
     techSeo: { tilda: 3000, html: 3000, existing: 3000 },
     semantics: { tilda: 3000, html: 3000 },
-    articles: { tilda: 2000, html: 2000 },
+    articles: { tilda: 1500, html: 1500 },
     refineSimple: 500,
     refineTop: 1500,
     refineBottom: 1500,
@@ -720,9 +720,15 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       }
     }
     var hints = Object.keys(HINT_KEYS);
+    var mockupCbHint = form.elements['figma_mockup'];
+    var mockupOnHint = !!(mockupCbHint && mockupCbHint.checked && !mockupCbHint.disabled);
     for (var h = 0; h < hints.length; h++) {
       var lbl = form.querySelector('label[for="' + hints[h] + '"] .calc-price-hint');
-      if (lbl) lbl.textContent = '+ ' + rub(priceOf(HINT_KEYS[hints[h]], platform)) + ' / шт.';
+      if (lbl) {
+        var hintPrice = priceOf(HINT_KEYS[hints[h]], platform);
+        if (HINT_KEYS[hints[h]] === 'block' && mockupOnHint) hintPrice += priceOf('figmaMockupBlock', platform);
+        lbl.textContent = '+ ' + rub(hintPrice) + ' / шт.';
+      }
     }
   }
   function update(){
