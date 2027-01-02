@@ -416,6 +416,8 @@ ul,ol{margin:0;padding:0}
 .calc-check input{flex:0 0 auto;width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
 .calc-check b{font-weight:600;color:var(--ink)}
 .calc-check em{font-style:normal;white-space:nowrap;font-weight:600;color:var(--accent-deep)}
+.calc-check-detail{display:none;margin-top:6px;color:var(--ink-2);font-size:14px;line-height:1.45}
+.calc-check-expand input:checked ~ span .calc-check-detail{display:block}
 .calc-check-pack{border-color:var(--accent);background:var(--accent-soft)}
 .calc-check-pack em{white-space:normal}
 .calc-check-included{background:var(--paper-2);border-style:dashed;cursor:default}

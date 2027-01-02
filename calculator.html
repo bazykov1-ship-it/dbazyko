@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта, презентации и карусели — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML, презентации или карусели: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=0a6d2aa1">
+<link rel="stylesheet" href="assets/site.css?v=376cc2c7">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -185,8 +185,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
               <span class="calc-option-body"><span class="calc-option-title">Вёрстка по&nbsp;вашему макету</span><span class="calc-option-note">8 блоков по&nbsp;1 000 ₽: шапка и&nbsp;подвал (2 блока) + 6 блоков вёрстки; дополнительный блок — 1 000 ₽</span><span class="calc-option-price">от&nbsp;8 000 ₽</span></span>
             </label>
             <label class="calc-option">
-              <input type="radio" name="calc_base" value="figma" data-price="1000" data-title="Дизайн в Figma" data-includes="Отрисовка дизайна в макете Figma — 1 блок × 1 000 ₽; каждый дополнительный блок — 1 000 ₽. Только дизайн-макет, без вёрстки. Если нужна вёрстка по макету — 1 000 ₽ за блок; блок под ключ без отдельного макета — 1 500 ₽.">
-              <span class="calc-option-body"><span class="calc-option-title">Отрисовка дизайна в&nbsp;Figma</span><span class="calc-option-note">1 блок — 1 000 ₽; каждый следующий блок — 1 000 ₽; только макет, без&nbsp;вёрстки</span><span class="calc-option-price">от&nbsp;1 000 ₽</span></span>
+              <input type="radio" name="calc_base" value="figma" data-price="1000" data-title="Дизайн-макет в Figma (без вёрстки)" data-includes="Дизайн-макет в Figma — 1 блок × 1 000 ₽; каждый дополнительный блок — 1 000 ₽. Только макет без вёрстки — подходит, если верстать будет другой специалист. Если нужна вёрстка по макету — 1 000 ₽ за блок; блок под ключ без отдельного макета — 1 500 ₽.">
+              <span class="calc-option-body"><span class="calc-option-title">Дизайн-макет в&nbsp;Figma (без&nbsp;вёрстки)</span><span class="calc-option-note">только макет, если верстать будет другой специалист; 1 блок — 1 000 ₽; каждый следующий — 1 000 ₽</span><span class="calc-option-price">от&nbsp;1 000 ₽</span></span>
             </label>
             <label class="calc-option">
               <input type="radio" name="calc_base" value="copy" data-price="6000" data-title="Копия сайта" data-includes="Копия сайта, на который у вас есть права, — 6 блоков × 1 000 ₽ = 6 000 ₽: шапка (1 блок), подвал (1 блок) и 4 блока копии; каждый дополнительный блок — 1 000 ₽, как и во вёрстке по макету">
@@ -569,10 +569,10 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       field('extra_blocks', 'Дополнительные блоки', '+1 000 ₽ / шт.', 50, 'calc-markup-blocks');
       note = 'В базе 8 блоков: шапка (1 блок) + подвал (1 блок) + 6 блоков вёрстки по 1 000 ₽ = 8 000 ₽. Каждый дополнительный блок — 1 000 ₽. Адаптив и форма обсуждаются отдельно. Если макета нет, уникальный блок под ключ без отдельного макета — 1 500 ₽; дизайн-макет Figma — 1 000 ₽/блок.';
     } else if (base.value === 'figma') {
-      rows.push(['Отрисовка дизайна в Figma (1 блок)', '1 000 ₽']);
+      rows.push(['Дизайн-макет в Figma — без вёрстки (1 блок)', '1 000 ₽']);
       rows.push(['Итого основа «' + title + '»: 1 блок', rub(basePrice), true]);
-      field('extra_blocks', 'Дополнительные блоки дизайна', '+1 000 ₽ / шт.', 50, 'calc-figma-blocks');
-      note = 'Отрисовка дизайна в макете Figma — 1 000 ₽ за блок. Только дизайн-макет, без вёрстки. Каждый дополнительный блок — 1 000 ₽. Вёрстка по готовому макету — 1 000 ₽/блок; блок под ключ без отдельного макета — 1 500 ₽/блок.';
+      field('extra_blocks', 'Дополнительные блоки макета (без вёрстки)', '+1 000 ₽ / шт.', 50, 'calc-figma-blocks');
+      note = 'Только дизайн-макет в Figma, без вёрстки — если верстать будет другой специалист. 1 блок — 1 000 ₽, каждый следующий — 1 000 ₽. Вёрстка по готовому макету — 1 000 ₽/блок; блок под ключ без отдельного макета — 1 500 ₽/блок.';
     } else if (base.value === 'refine') {
       check('refine_simple', 'Простые правки: 1–2 замены', 'телефон, контакты, картинки, текст', '+500 ₽', 'calc-refine-simple', savedChecks.refine_simple !== false);
       field('refine_simple_qty', 'Простые правки — сколько раз', '+500 ₽ / шт.', 50, 'calc-refine-simple-qty');
@@ -602,8 +602,8 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       note = 'Копия сайта — 6 блоков × 1 000 ₽ = 6 000 ₽: шапка (1 блок), подвал (1 блок) и 4 блока копии. Каждый дополнительный блок — 1 000 ₽, как и во вёрстке по макету. Срок и объём согласуем после просмотра исходного сайта.';
     }
     if (mockupBase) {
-      check('figma_mockup', base.value === 'refine' ? 'Дизайн-макет Figma к уникальным блокам' : 'Дизайн-макет Figma ко всем блокам',
-        base.value === 'refine' ? 'дополнительные уникальные блоки с макетом — по 2 000 ₽ вместо 1 500 ₽' : 'добавить макет к каждому блоку: цена блока станет 2 000 ₽ вместо 1 500 ₽',
+      check('figma_mockup', base.value === 'refine' ? 'Дизайн-макет Figma к уникальным блокам' : 'Дизайн-макет Figma для блоков',
+        base.value === 'refine' ? 'Добавить макет к дополнительным уникальным блокам: 1 500 ₽ → 2 000 ₽ за блок. Отметьте, если макет нужен.' : 'Добавить макет к каждому блоку в основе и новым уникальным блокам: шапка, подвал, главный экран, форма заявки, витрины, типовые страницы и другие блоки. Цена блока станет 2 000 ₽ вместо 1 500 ₽.',
         '+500 ₽ / шт.', 'calc-figma-mockup', mockupOn);
       note += (note ? ' ' : '') + 'Дизайн-макет Figma к блоку — +500 ₽: с макетом блок стоит 2 000 ₽ вместо 1 500 ₽. Отдельная отрисовка дизайна в Figma — 1 000 ₽/блок, вёрстка по макету — 1 000 ₽/блок.';
     }
@@ -623,7 +623,11 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       html += '<div class="calc-checks">';
       checks.forEach(function(c){
         var subHidden = c.parent && savedChecks[c.parent] !== true;
-        html += '<label class="calc-check' + (c.parent ? ' calc-check-sub' : '') + '"' + (subHidden ? ' hidden' : '') + '><input type="checkbox" name="' + c.name + '" id="' + c.id + '"' + (c.checked ? ' checked' : '') + (subHidden ? ' disabled' : '') + '><span><b>' + c.title + '</b> — ' + c.desc + ' <em>' + c.hint + '</em></span></label>';
+        if (c.name === 'figma_mockup') {
+          html += '<label class="calc-check calc-check-expand"><input type="checkbox" name="' + c.name + '" id="' + c.id + '" autocomplete="off"' + (c.checked ? ' checked' : '') + '><span><b>' + c.title + '</b> <em>' + c.hint + '</em><span class="calc-check-detail">' + c.desc + '</span></span></label>';
+        } else {
+          html += '<label class="calc-check' + (c.parent ? ' calc-check-sub' : '') + '"' + (subHidden ? ' hidden' : '') + '><input type="checkbox" name="' + c.name + '" id="' + c.id + '"' + (c.checked ? ' checked' : '') + (subHidden ? ' disabled' : '') + '><span><b>' + c.title + '</b> — ' + c.desc + ' <em>' + c.hint + '</em></span></label>';
+        }
         if (refineSimpleExtra && c.name === 'refine_simple') {
           var rsVal = parseInt(savedFields[refineSimpleExtra.name], 10) || 1;
           if (rsVal < 1) rsVal = 1;
