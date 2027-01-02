@@ -585,10 +585,21 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       });
       html += '</ul>';
     }
+    var refineSimpleExtra = null;
+    for (var rse = extras.length - 1; rse >= 0; rse--) {
+      if (extras[rse].name === 'refine_simple_qty') { refineSimpleExtra = extras.splice(rse, 1)[0]; }
+    }
     if (checks.length) {
       html += '<div class="calc-checks">';
       checks.forEach(function(c){
         html += '<label class="calc-check"><input type="checkbox" name="' + c.name + '" id="' + c.id + '"' + (c.checked ? ' checked' : '') + '><span><b>' + c.title + '</b> — ' + c.desc + ' <em>' + c.hint + '</em></span></label>';
+        if (refineSimpleExtra && c.name === 'refine_simple') {
+          var rsVal = parseInt(savedFields[refineSimpleExtra.name], 10) || 1;
+          if (rsVal < 1) rsVal = 1;
+          html += '<div class="calc-field calc-quiz-field" id="refineSimpleQtyField"' + (c.checked ? '' : ' hidden') + '>';
+          html += '<label for="' + refineSimpleExtra.id + '">' + refineSimpleExtra.label + ' <span class="calc-price-hint">' + refineSimpleExtra.hint + '</span></label>';
+          html += '<input id="' + refineSimpleExtra.id + '" name="' + refineSimpleExtra.name + '" type="number" min="1" max="' + refineSimpleExtra.max + '" step="1" value="' + rsVal + '" inputmode="numeric"></div>';
+        }
       });
       html += '</div>';
     }
@@ -991,10 +1002,12 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
     if (!isVisual && base.value === 'refine') {
       var simpleEl = form.elements['refine_simple'];
       var simpleQtyEl = form.elements['refine_simple_qty'];
+      var simpleQtyField = document.getElementById('refineSimpleQtyField');
       if (simpleQtyEl) {
         simpleQtyEl.min = '1';
         simpleQtyEl.disabled = !(simpleEl && simpleEl.checked);
       }
+      if (simpleQtyField) simpleQtyField.hidden = !(simpleEl && simpleEl.checked);
       var topEl = form.elements['refine_top'];
       var bottomEl = form.elements['refine_bottom'];
       var heroEl = form.elements['refine_hero'];
