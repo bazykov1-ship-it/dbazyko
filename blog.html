@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Blog","@id":"https://bazykov1-ship-it.github.io/dbazyko/blog.html#blog","name":"Полезный блог Дмитрия Базыкова","description":"Полезный блог для клиентов: как со мной работать, какие доступы нужны для сайта и рекламы, как добавить сайт в сервисы, что такое SEO и как подготовить задачу.","url":"https://bazykov1-ship-it.github.io/dbazyko/blog.html","inLanguage":"ru-RU","author":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"},"publisher":{"@id":"https://bazykov1-ship-it.github.io/dbazyko/#person"},"isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/blog.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Полезный блог","item":"https://bazykov1-ship-it.github.io/dbazyko/blog.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=583c6c0a">
+<link rel="stylesheet" href="assets/site.css?v=3bd039ce">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -129,6 +129,13 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
         <h2>Статьи и&nbsp;инструкции</h2>
         <p>Все материалы блога по&nbsp;порядку. Они помогают понять, как&nbsp;мы работаем, и&nbsp;экономят время на&nbsp;переписке.</p>
       </div>
+      <div class="blog-tools">
+        <label class="blog-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="blog-q" type="search" placeholder="Поиск по статьям…" autocomplete="off" aria-label="Поиск по статьям">
+        </label>
+        <p class="blog-filter-status" data-blog-status aria-live="polite">Показано 16 статей</p>
+      </div>
       <div class="blog-filter-row">
         <div class="blog-filters" role="group" aria-label="Темы статей">
           <button class="blog-filter is-active" type="button" data-blog-filter="all" aria-pressed="true">Все <span class="blog-filter-num">16</span></button>
@@ -138,7 +145,6 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
           <button class="blog-filter" type="button" data-blog-filter="seo" aria-pressed="false">SEO <span class="blog-filter-num">4</span></button>
           <button class="blog-filter" type="button" data-blog-filter="neural" aria-pressed="false">Нейросети <span class="blog-filter-num">1</span></button>
         </div>
-        <p class="blog-filter-status" data-blog-status aria-live="polite">Показано 16 статей</p>
       </div>
       <div class="articles-grid">
         <a class="blog-card" data-category="services" href="kak-peredat-sayt-i-dostupy-ispolnitelyu.html">
@@ -238,6 +244,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
           <span class="blog-card-more">Читать статью</span>
         </a>
       </div>
+      <p class="blog-empty" data-blog-empty hidden>По&nbsp;запросу ничего не&nbsp;нашлось. Попробуйте другое слово.</p>
     </div>
   </section>
 
@@ -263,30 +270,47 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
   var buttons = [].slice.call(root.querySelectorAll('[data-blog-filter]'));
   var cards = [].slice.call(document.querySelectorAll('.articles-grid .blog-card'));
   var status = document.querySelector('[data-blog-status]');
+  var input = document.getElementById('blog-q');
+  var empty = document.querySelector('[data-blog-empty]');
+  var active = 'all';
   function plural(n){
     var n10 = n % 10, n100 = n % 100;
     if (n10 === 1 && n100 !== 11) return 'статья';
     if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return 'статьи';
     return 'статей';
   }
-  function apply(filter){
+  function apply(){
+    var q = input ? input.value.trim().toLowerCase() : '';
     var shown = 0;
     cards.forEach(function(card){
-      var ok = filter === 'all' || card.getAttribute('data-category') === filter;
+      var h3 = card.querySelector('h3'), p = card.querySelector('p'), tag = card.querySelector('.blog-card-tag');
+      var text = ((h3 ? h3.textContent : '') + ' ' + (p ? p.textContent : '') + ' ' + (tag ? tag.textContent : '')).toLowerCase();
+      var ok = (active === 'all' || card.getAttribute('data-category') === active) && (!q || text.indexOf(q) !== -1);
       card.hidden = !ok;
       if (ok) shown++;
     });
     buttons.forEach(function(btn){
-      var on = btn.getAttribute('data-blog-filter') === filter;
+      var on = btn.getAttribute('data-blog-filter') === active;
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (status) status.textContent = 'Показано ' + shown + ' ' + plural(shown);
+    if (empty) empty.hidden = shown !== 0;
   }
   buttons.forEach(function(btn){
-    btn.addEventListener('click', function(){ apply(btn.getAttribute('data-blog-filter')); });
+    btn.addEventListener('click', function(){ active = btn.getAttribute('data-blog-filter'); apply(); });
   });
-  apply('all');
+  if (input) {
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') { input.value = ''; apply(); }
+    });
+  }
+  try {
+    var q0 = new URLSearchParams(location.search).get('q');
+    if (q0 && input) input.value = q0;
+  } catch (err) {}
+  apply();
 })();
 </script>
 

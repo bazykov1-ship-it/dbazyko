@@ -1650,7 +1650,15 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
 .blog-grid-head{margin-bottom:22px}
 .blog-grid-head h2{margin:0 0 8px}
 .blog-grid-head p{margin:0;max-width:680px;color:var(--ink-2);font-size:17px;line-height:1.6}
-.blog-filter-row{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:22px 0 20px}
+.blog-tools{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin:22px 0 14px}
+.blog-search{display:flex;align-items:center;gap:10px;flex:1 1 320px;max-width:520px;min-height:46px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper-2);color:var(--muted)}
+.blog-search svg{flex:none;color:var(--muted)}
+.blog-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--ink)}
+.blog-search input:focus-visible{outline:none}
+.blog-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.blog-filter-row{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:0 0 20px}
+.blog-empty{margin:0;padding:24px 0 8px;color:var(--muted);font-size:16px;text-align:center}
+.blog-empty[hidden]{display:none}
 .blog-filters{display:flex;flex-wrap:wrap;gap:8px}
 .blog-filter{appearance:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--paper-2);color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;line-height:1.25;cursor:pointer;transition:border-color .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
 .blog-filter:hover{border-color:var(--accent);color:var(--accent-deep)}
@@ -1682,7 +1690,9 @@ mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
 }
 @media (max-width:640px){
   .articles-grid{grid-template-columns:minmax(0,1fr)}
-  .blog-filter-row{align-items:flex-start;flex-direction:column;gap:10px;margin:18px 0 16px}
+  .blog-tools{margin:18px 0 12px}
+  .blog-search{flex-basis:100%;max-width:none}
+  .blog-filter-row{align-items:flex-start;flex-direction:column;gap:10px;margin:0 0 16px}
   .blog-filters{gap:6px}
   .blog-filter{padding:7px 11px;font-size:13.5px}
 }
