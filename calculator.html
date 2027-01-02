@@ -72,7 +72,7 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#webpage","url":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html","name":"Калькулятор стоимости сайта, презентации и карусели — Дмитрий Базыков","description":"Соберите ориентир по стоимости сайта на Tilda или HTML, презентации или карусели: услуга, страницы, блоки, товары, тексты, SEO, семантика, аналитика, пиксели, хостинг, оплата, доставка, анимация и срочность.","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","@id":"https://bazykov1-ship-it.github.io/dbazyko/#website","url":"https://bazykov1-ship-it.github.io/dbazyko/","name":"Дмитрий Базыков"},"about":{"@type":"Person","@id":"https://bazykov1-ship-it.github.io/dbazyko/#person","name":"Дмитрий Базыков","url":"https://bazykov1-ship-it.github.io/dbazyko/"}},{"@type":"BreadcrumbList","@id":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://bazykov1-ship-it.github.io/dbazyko/"},{"@type":"ListItem","position":2,"name":"Калькулятор стоимости","item":"https://bazykov1-ship-it.github.io/dbazyko/calculator.html"}]}]}</script>
 
-<link rel="stylesheet" href="assets/site.css?v=a70a6c96">
+<link rel="stylesheet" href="assets/site.css?v=df7824d5">
 <script>(function(){var m={sites:'sites.html',ai:'ai.html',social:'social.html',brief:'brief.html',privacy:'privacy.html'};var h=(location.hash||'').replace(/^#\/?/,'').replace(/\/+$/,'');if(m[h])location.replace(m[h]);})();</script>
 </head>
 <body>
@@ -602,9 +602,16 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       note = 'Копия сайта — 6 блоков × 1 000 ₽ = 6 000 ₽: шапка (1 блок), подвал (1 блок) и 4 блока копии. Каждый дополнительный блок — 1 000 ₽, как и во вёрстке по макету. Срок и объём согласуем после просмотра исходного сайта.';
     }
     if (mockupBase) {
-      check('figma_mockup', base.value === 'refine' ? 'Дизайн-макет Figma к уникальным блокам' : 'Дизайн-макет Figma для блоков',
-        base.value === 'refine' ? 'Добавить макет к дополнительным уникальным блокам: 1 500 ₽ → 2 000 ₽ за блок. Отметьте, если макет нужен.' : 'Добавить макет к каждому блоку в основе и новым уникальным блокам: шапка, подвал, главный экран, форма заявки, витрины, типовые страницы и другие блоки. Цена блока станет 2 000 ₽ вместо 1 500 ₽.',
-        '+500 ₽ / шт.', 'calc-figma-mockup', mockupOn);
+      var mockupExtra = null;
+      for (var mf = 0; mf < extras.length; mf++) if (extras[mf].name === 'extra_blocks') mockupExtra = extras[mf];
+      if (mockupExtra) {
+        mockupExtra.addon = {
+          title: base.value === 'refine' ? 'Дизайн-макет Figma к уникальным блокам' : 'Дизайн-макет Figma к блокам',
+          desc: 'дополнительно: каждый блок с макетом — 2 000 ₽ вместо 1 500 ₽',
+          hint: '+500 ₽ / шт.',
+          checked: mockupOn
+        };
+      }
       note += (note ? ' ' : '') + 'Дизайн-макет Figma к блоку — +500 ₽: с макетом блок стоит 2 000 ₽ вместо 1 500 ₽. Отдельная отрисовка дизайна в Figma — 1 000 ₽/блок, вёрстка по макету — 1 000 ₽/блок.';
     }
     var html = '<h3>Основа: ' + title + '</h3>';
@@ -642,8 +649,13 @@ src="https://www.facebook.com/tr?id=1763508151859604&ev=PageView&noscript=1"
       html += '<div class="calc-two calc-composition-extra">';
       extras.forEach(function(f){
         var val = parseInt(savedFields[f.name], 10) || 0;
-        html += '<div class="calc-field"><label for="' + f.id + '">' + f.label + ' <span class="calc-price-hint">' + f.hint + '</span></label>';
-        html += '<input id="' + f.id + '" name="' + f.name + '" type="number" min="0" max="' + f.max + '" step="1" value="' + val + '" inputmode="numeric"></div>';
+        html += '<div class="calc-field' + (f.addon ? ' calc-field--with-addon' : '') + '"><label for="' + f.id + '">' + f.label + ' <span class="calc-price-hint">' + f.hint + '</span></label>';
+        html += '<input id="' + f.id + '" name="' + f.name + '" type="number" min="0" max="' + f.max + '" step="1" value="' + val + '" inputmode="numeric">';
+        if (f.addon) {
+          var a = f.addon;
+          html += '<label class="calc-check calc-field-addon"><input type="checkbox" name="figma_mockup" id="calc-figma-mockup" autocomplete="off"' + (a.checked ? ' checked' : '') + '><span><b>' + a.title + '</b> — ' + a.desc + ' <em>' + a.hint + '</em></span></label>';
+        }
+        html += '</div>';
       });
       html += '</div>';
     }
